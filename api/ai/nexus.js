@@ -1,6 +1,7 @@
 "use strict";
 
 const crypto = require("crypto");
+const { selectSkill } = require("../../lib/nexus/skills");
 
 const SYSTEM = [
   "You are QUANT NEXUS, the central intelligence of QUANTSIGNAL AI, an international AI productivity ecosystem.",
@@ -75,9 +76,10 @@ module.exports = async function handler(req, res) {
   if (!apiKey || !base || !model) return send(res, 503, { error: "NEXUS AI provider is not configured in Preview." });
 
   const mode = body.mode === "agent" ? "agent" : "assistant";
+  const skill = selectSkill(prompt);
   const memory = typeof body.memory === "string" ? body.memory.trim().slice(0, 1200) : "";
   const extra = typeof body.systemExtra === "string" ? body.systemExtra.slice(0, 1500) : "";
-  const messages = [{ role: "system", content: SYSTEM + (mode === "agent" ? "\n\nAgent mode: produce a plan, not an execution claim." : "") + (extra ? "\n\nMode guidance: " + extra : "") + (memory ? "\n\nUser-approved memory note: " + memory : "") }];
+  const messages = [{ role: "system", content: SYSTEM + "\n\nActive skill — " + skill.name + ": " + skill.instructions + (mode === "agent" ? "\n\nAgent mode: produce a plan, not an execution claim." : "") + (extra ? "\n\nMode guidance: " + extra : "") + (memory ? "\n\nUser-approved memory note: " + memory : "") }];
   const incoming = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
   incoming.forEach(m => {
     if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string") return;
@@ -98,7 +100,7 @@ module.exports = async function handler(req, res) {
     if (!upstream.ok) return send(res, 502, { error: "AI provider request failed. Please try again." });
     const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
     if (typeof reply !== "string" || !reply.trim()) return send(res, 502, { error: "NEXUS received an empty response." });
-    return send(res, 200, { reply: reply.trim(), mode, model });
+    return send(res, 200, { reply: reply.trim(), mode, skill: skill.id, model });
   } catch (error) {
     return send(res, 502, { error: error && error.name === "AbortError" ? "NEXUS request timed out. Please try again." : "Could not reach the AI provider." });
   } finally {
