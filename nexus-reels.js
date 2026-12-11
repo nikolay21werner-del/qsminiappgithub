@@ -247,7 +247,22 @@ root.querySelectorAll("[data-nr-mode]").forEach(b=>b.addEventListener("click",()
  stages.forEach(x=>invalidate(x));
 }));
 window.addEventListener("nexus:route",e=>{if(e.detail==="reels")void capabilityCheck();});
+const holidayStyles=Object.freeze({
+ gold:"Vertical Christmas film, warm golden fairy lights and ruby ornaments, gentle camera push, natural motion, preserve the subject's likeness and clothing.",
+ night:"Vertical New Year's Eve film with soft snowfall and warm golden fireworks in the distance, subtle motion and a measured camera push, preserve the subject's likeness and clothing."
+});
+const styleButtons=[...root.querySelectorAll("[data-mo-style]")];
+for(const b of styleButtons)b.addEventListener("click",()=>{
+ const picked=b.dataset.moStyle;
+ if(!Object.hasOwn(holidayStyles,picked))return;
+ for(const other of styleButtons)other.setAttribute("aria-pressed",String(other===b));
+ q("nr-video-prompt").value=holidayStyles[picked];
+ // A selected style updates the real generation payload, including in simple mode.
+ preset={...preset,kind:"video",prompt:holidayStyles[picked],motion:"push"};
+ q("nr-motion").value="push";invalidate("video");buttons();
+});
 window.addEventListener("nexus:reels-preset",e=>{
+ for(const b of styleButtons)b.setAttribute("aria-pressed","false");
  const d=e.detail||{};
  const kind=["photo","video","music"].includes(d.kind)?d.kind:"photo";
  preset={kind,title:String(d.title||"Портрет как с iPhone").slice(0,80),subject:["person","vehicle","product"].includes(d.subject)?d.subject:"person",prompt:String(d.prompt||"").slice(0,450),motion:["push","still","pan"].includes(d.motion)?d.motion:"push"};

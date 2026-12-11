@@ -2,7 +2,12 @@
 "use strict";
 const q=id=>document.getElementById(id);
 const tg=window.Telegram?.WebApp;
+const botApp="https://t.me/MONTEIR_AI_BOT?startapp";
 const defs=Object.freeze([
+ {id:"holiday-tree",title:"У ёлки",kind:"photo",art:8,subject:"person",desc:"Портрет у ёлки с золотыми гирляндами. Подойдёт одно чёткое фото.",prompt:"Portrait beside a decorated fir, warm golden fairy lights and ruby red details, cinematic shadows, preserve the subject's likeness.",motion:"push"},
+ {id:"holiday-express",title:"Новогодний экспресс",kind:"video",art:9,subject:"person",desc:"Твоё фото в сцене с красным поездом, снежной станцией и золотыми огнями.",prompt:"Vertical cinematic portrait on a snowy holiday railway platform with red steam train in the background, gentle camera push, warm bokeh, preserve identity and outfit.",motion:"push"},
+ {id:"holiday-letter",title:"Письмо Деду Морозу",kind:"photo",art:10,subject:"person",desc:"Твоя праздничная открытка с еловыми ветками, лентами и тёплым светом.",prompt:"Create an elegant holiday greeting portrait with fir branches, red ribbons and warm fairy lights, no lettering. Preserve the subject's likeness.",motion:"still"},
+ {id:"holiday-midnight",title:"Полночь",kind:"video",art:11,subject:"person",desc:"Кадр под золотым салютом. Загрузи фото героя или пары.",prompt:"Vertical night portrait in snowy town under warm golden fireworks, gentle snowfall and slow camera push, preserve faces and clothing from input.",motion:"push"},
  {id:"iphone",title:"Портрет как с iPhone",kind:"photo",tile:0,subject:"person",desc:"Естественная мобильная фотография с мягким светом. Можно продолжить в видео 9:16.",prompt:"Natural modern smartphone portrait, soft window light, realistic skin detail, simple dark background.",motion:"push"},
  {id:"night-drive",title:"Ночной город",kind:"video",tile:1,subject:"vehicle",desc:"Оживи своё фото машины: отражения мокрого асфальта и плавный проезд камеры.",prompt:"Cinematic night city, subtle purple neon reflections, slow lateral tracking, the car remains unmodified and still.",motion:"pan"},
  {id:"golden-hour",title:"Золотой час",kind:"video",tile:2,subject:"person",desc:"Лёгкое движение камеры и тёплый свет. Подходит для вертикального ролика из одного кадра.",prompt:"Golden-hour light, gentle wind and subtle, realistic motion, editorial styling, no sudden changes.",motion:"push"},
@@ -10,7 +15,7 @@ const defs=Object.freeze([
  {id:"product",title:"Рекламный кадр",kind:"photo",tile:4,subject:"product",desc:"Фото товара с дорогим светом. Загрузить можно собственный снимок продукта.",prompt:"High-end product photography, dark stone display, warm rim lighting, editorial shadows; preserve exact product shape and all original markings.",motion:"still"},
  {id:"deep-g-house",title:"G House для Reels",kind:"music",tile:5,subject:"person",desc:"Инструментальный трек: 124 BPM, глубокий бас и упругие гаражные барабаны.",prompt:"Instrumental dark G House, 124 BPM, deep bouncy bassline, tight garage drums, sparse synth stabs, punchy intro for a short reel, no vocals.",motion:"push"},
  {id:"pair-lipsync",title:"Парные липсинги",kind:"video",art:0,subject:"person",desc:"Два человека в кадре и общий звук. Этот шаблон пока в предпросмотре: синхронизацию губ ещё нужно подключить.",preview:true},
- {id:"video-memes",title:"Видео-мемы",kind:"video",art:1,subject:"person",desc:"Зимняя подборка смешных реакций. Пока доступны карточки, не оригинальные клипы Matrix AI.",preview:true},
+ {id:"video-memes",title:"Видео-мемы",kind:"video",art:1,subject:"person",desc:"Зимняя подборка смешных реакций. Пока доступна карточка, а генерация этого эффекта не подключена.",preview:true},
  {id:"winter-jump",title:"Прыжок в снег",kind:"video",art:2,subject:"person",desc:"Добавь своё фото. Зимний кадр с лёгким прыжком на месте и снежными искрами.",prompt:"Vertical winter film, adult subject makes one small playful hop on snowy level ground, glowing parked trucks and firs in the background, controlled slow motion, preserve identity and clothing.",motion:"push"},
  {id:"drift-collection",title:"Дрифт: подборка",kind:"video",art:3,subject:"vehicle",desc:"Добавь фото машины. Кинематографичный дрифт по закрытой трассе или эффект машинки в снежном шаре.",prompt:"Vertical cinematic view of a miniature car in swirling snow on a tabletop set, tiny colored lights, preserve original car appearance, elegant side-tracking camera.",motion:"pan"},
  {id:"winter-portrait",title:"У зимнего окна",kind:"video",art:4,subject:"person",desc:"Добавь портрет. За окном пойдёт снег, а свет в комнате мягко отразится на стекле.",prompt:"Tight portrait beside a snowy cabin window at blue hour, slight camera push with gentle snow, warm candle reflections and natural eye movement, preserve identity and framing.",motion:"push"},
@@ -21,14 +26,14 @@ const defs=Object.freeze([
 ]);
 const byId=new Map(defs.map(x=>[x.id,x]));
 const kinds={photo:"Фото",video:"Видео",music:"Музыка"};
-let referralsEnabled=false;
+
 const trustedUser=tg?.initData&&Number.isSafeInteger(tg?.initDataUnsafe?.user?.id)?String(tg.initDataUnsafe.user.id):"guest";
 const key="qn-creative-v1:"+trustedUser;
 const list=q("mx-trends"), detail=q("mx-template"), historyBox=q("mx-history");
 if(!list||!detail||!historyBox)return;
 const groups=[
+ {id:"winter",title:"🎄 Новогодние премьеры",ids:["holiday-tree","holiday-express","holiday-letter","holiday-midnight","winter-tree","winter-portrait","winter-drift","winter-jump"]},
  {id:"trending",title:"🔥 Тренды",ids:["pair-lipsync","video-memes","winter-jump","drift-collection"]},
- {id:"winter",title:"🎄 Новый год",ids:["winter-portrait","winter-drift","winter-tree","winter-jump"]},
  {id:"zodiac",title:"♐ Для Стрельцов",ids:["sagittarius-night","winter-birthday"]},
  {id:"birthday",title:"🧁 Видео на день рождения",ids:["winter-birthday","winter-portrait"]}
 ];
@@ -79,7 +84,7 @@ function matches(t,question){
  return !question || (t.title+" "+t.desc+" "+kinds[t.kind]+" "+groups.filter(g=>g.ids.includes(t.id)).map(g=>g.title).join(" ")).toLocaleLowerCase("ru").includes(question);
 }
 function openCollection(id){
- collection=groups.find(g=>g.id===id)||null;filter=id==="videos"?"video":"all";query="";
+ collection=groups.find(g=>g.id===id)||null;filter=id==="videos"?"video":id==="winter"?"winter":"all";query="";
  q("mx-query").value="";
  document.querySelectorAll("[data-mx-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mxFilter===filter)));
  window.NexusUI.screen("gallery");renderGrid();
@@ -91,7 +96,7 @@ function renderWinter(){
  const shelves=input?[{id:"search",title:"Результаты поиска",ids:defs.filter(t=>matches(t,input)).map(t=>t.id)}]:groups;
  for(const g of shelves){
   if(!g.ids.length)continue;
-  const shelf=el("section","qw-shelf"), header=el("header"), grid=el("div","mx-grid"+(g.id!=="trending"&&g.id!=="search"?" qw-row":""));
+  const shelf=el("section","qw-shelf"), header=el("header"), grid=el("div","mx-grid"+(g.id!=="trending"&&g.id!=="search"&&g.id!=="winter"?" qw-row":""));
   header.append(el("h3",null,g.title));
   if(g.id!=="search")header.append(button("Все",null,()=>openCollection(g.id)));
   shelf.append(header,grid);
@@ -103,7 +108,7 @@ function renderWinter(){
  target.replaceChildren(frag);
 }
 function renderGrid(){
- const items=defs.filter(t=>(!collection||collection.ids.includes(t.id))&&(filter==="all"||filter===t.kind||(filter==="saved"&&favorite(t)))&&matches(t,query));
+ const items=defs.filter(t=>(!collection||collection.ids.includes(t.id))&&(filter==="all"||(filter==="winter"&&groups[0].ids.includes(t.id))||filter===t.kind||(filter==="saved"&&favorite(t)))&&matches(t,query));
  paintCards(list,items);renderWinter();q("mx-empty").hidden=items.length>0;
 }
 function highlight(){
@@ -122,7 +127,7 @@ function usePreset(t){
  window.dispatchEvent(new CustomEvent("nexus:reels-preset",{detail:presetInfo(t)}));
 }
 function templateURL(id){
- return "https://t.me/QUANTSIGNAL_AI_BOT?start=trend_"+encodeURIComponent(id);
+ return botApp+"=trend_"+encodeURIComponent(id);
 }
 async function share(url,title,note){
  if(navigator.share){try{await navigator.share({title,url});return;}catch(e){if(e.name==="AbortError")return;}}
@@ -138,7 +143,11 @@ function renderDetail(){
  const actions=el("div","mx-detail-actions");
  actions.append(button("В избранное"+(favorite(t)?" ★":""),"nx-shortcut",()=>toggle(t)),
                 button("Поделиться ›","nx-shortcut",()=>void share(templateURL(t.id),t.title,note)));
- const use=t.preview?el("p","nx-note","Этот режим пока не подключён. Другие шаблоны можно открыть в студии."):button("Использовать шаблон","nx-studio-action",()=>usePreset(t));
+ if(t.art>=8){
+  const example=el("small","mo-example-tag","Иллюстрация · не результат генерации");
+  photo.append(example);
+ }
+ const use=t.preview?el("p","nx-note","Этот режим пока не подключён. Другие шаблоны можно открыть в студии."):button(t.art>=8?"Добавить своё фото":"Использовать шаблон","nx-studio-action",()=>usePreset(t));
  detail.replaceChildren(photo,meta,about,use,actions,note);
 }
 function historyLabel(kind){
@@ -195,34 +204,13 @@ function rootListeners(){
   persist();if(!historyBox.closest("[data-view]").hidden)renderHistory();
  });
 }
-async function refPost(action){
- const r=await fetch("/api/ai/media?view=referrals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,initData:tg?.initData||""}),cache:"no-store"});
- if(!r.ok)throw Error("Реферальные ссылки пока недоступны.");
- return r.json();
-}
-async function loadReferrals(){
- try{
-  const c=await fetch("/api/ai/media?view=referrals",{cache:"no-store"});referralsEnabled=c.ok&&Boolean((await c.json()).enabled);
-  if(!referralsEnabled){q("mx-referral-count").textContent="Обычной ссылкой на бота уже можно поделиться.";return;}
-  if(!tg?.initData){q("mx-referral-count").textContent="Открой Mini App в Telegram, чтобы получить персональную ссылку.";return;}
-  const s=await refPost("status");
-  if(Number.isSafeInteger(s.count)&&s.count>=0)q("mx-referral-count").textContent="Приглашённых: "+s.count+". Бонусы пока не начисляются.";
- }catch(e){q("mx-referral-count").textContent="Не удалось проверить приглашения.";}
+function loadReferrals(){
+ q("mx-referral-count").textContent="Можно поделиться обычной ссылкой на MONTEIR AI. Бонусы пока не подключены.";
 }
 async function shareInvite(){
  const button=q("mx-invite-share"), note=q("mx-share-note");
  button.disabled=true;
- try{
-  let u="https://t.me/QUANTSIGNAL_AI_BOT";
-  if(referralsEnabled&&tg?.initData){
-    const value=await refPost("invite");
-    if(!/^https:\/\/t\.me\/QUANTSIGNAL_AI_BOT\?start=ref_[a-zA-Z0-9_-]{20}$/.test(value.link||""))throw Error("Не получили персональную ссылку.");
-    u=value.link;await navigator.clipboard?.writeText?.(u).catch(()=>{});
-    const p=document.createElement("a");p.href=u;p.textContent="Открыть персональную ссылку ›";note.replaceChildren(p);
-    if(tg?.openTelegramLink)tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(u));
-    else await share(u,"QUANT NEXUS",note);
-  }else await share(u,"QUANT NEXUS",note);
- }catch(e){note.textContent=e.message;}finally{button.disabled=false;}
+ try{await share(botApp,"MONTEIR AI",note);}catch(e){note.textContent=e.message;}finally{button.disabled=false;}
 }
 window.addEventListener("nexus:select-template",e=>select(e.detail));
 renderGrid();

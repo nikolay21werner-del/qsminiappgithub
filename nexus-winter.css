@@ -42,3 +42,66 @@
 .qn-winter .mx-tabbar{background:linear-gradient(150deg,#18294aef,#0c1425f2);border-color:#5375ab}
 .qn-winter .mx-tabbar button.nx-tab-core{background:radial-gradient(circle at 37% 30%,#93e4ff,#2678ee 58%,#253ca2 100%);border-color:#7fdcff;color:#fff}
 .qn-winter .mx-tabbar button[aria-current="page"]{color:#bce8ff;text-shadow:0 0 10px #63baff}
+
+/* MONTEIR AI · holiday production theme. One palette across every view. */
+html:has(.monteir-holiday){background:#071510}
+.monteir-holiday{--bg:#081710;--panel:#10281e;--panel2:#17362a;--white:#fff9ed;--muted:#c0cfc2;--teal:#f5dc97;--gold:#ffdf91;--line:#587353;--qw-text:#fff9ed;--qw-dim:#c5d5c8;--qw-gold:#ffdf91;--qw-line:#ae975f69;color:var(--white);background:radial-gradient(ellipse at 50% 0,#1d3d2c 0%,#091911 29rem,#06110d 65rem);accent-color:#e0bb68}
+.monteir-holiday :focus-visible{outline:2px solid #ffdc84;outline-offset:3px}
+.monteir-holiday #app,.monteir-holiday .nx-view{background:transparent}
+.monteir-holiday #view-studio{background:transparent;color:var(--white)}
+.monteir-holiday #view-studio .mx-header{padding:9px 10px 10px;background:linear-gradient(135deg,#193a2b,#0d241a);border-color:#b89e6269;box-shadow:0 6px 16px #02090660}
+.monteir-holiday #view-studio .mx-header .nx-brand :is(.nx-icon,em,small){color:#f5d485}
+.monteir-holiday #view-studio .mx-header .nx-brand small{letter-spacing:.08em}
+.monteir-holiday .mx-header-actions :is(.nx-round,.mx-wallet){background:#173928;border-color:#b99b5855;color:#ffebbe}
+.monteir-holiday .qw-hero{display:grid;min-height:0;border-color:#a7905b;background:#10261b;border-radius:22px;box-shadow:0 18px 37px #01080595}
+.monteir-holiday .qw-hero::before,.monteir-holiday .qw-hero::after{display:none}
+.mo-hero-image{width:100%;height:auto;max-height:405px;aspect-ratio:1.28;object-fit:cover;object-position:center 55%;display:block}
+.monteir-holiday .qw-hero-copy{position:relative;max-width:none;padding:17px 14px 15px;background:linear-gradient(180deg,#06150f00,#06150ff5 23%,#10281d 100%);margin-top:-62px}
+.monteir-holiday .qw-hero-copy>span{display:inline-block;color:#ffe29e;text-shadow:0 2px 6px #000;letter-spacing:.1em}
+.monteir-holiday .qw-hero h2{color:#fff8e7;margin:5px 0 3px;font-size:clamp(25px,7vw,39px);line-height:1.13}
+.monteir-holiday .qw-hero p{color:#dae9dd;margin:4px 0 12px;max-width:none}
+.monteir-holiday :is(.qw-hero button,.qw-all,.nx-studio-action,.nr-confirm,.nx-login-cta){color:#191205;background:linear-gradient(124deg,#ffedb4,#e8ba60 56%,#fff0bd);border:1px solid #ffe6a3;border-radius:14px;min-height:44px;font-weight:850;box-shadow:0 0 15px #e6bd5152}
+.monteir-holiday .qw-hero button{display:flex;width:100%;justify-content:space-between;align-items:center;padding:9px 14px}
+.monteir-holiday :is(.nx-studio-action,.nr-confirm):disabled{color:#c3caaf;background:#24372c;border-color:#51634c;box-shadow:none;opacity:1;cursor:not-allowed}
+.monteir-holiday .qw-stars{color:#ffe393}.monteir-holiday .qw-stars i{opacity:.83;text-shadow:0 0 8px #f4a940}
+.monteir-holiday :is(.qw-start button,.qw-search,.mx-search,.mx-template-card,.mx-discover,.nx-input,.nx-media-panel,.nx-login,.qx-draft,.qx-project-intro,.nx-shortcut,.nx-row,.setting,.nx-module,.bubble,.nr-step,.nx-round,.mx-detail,.mx-row-history){border-color:#a58d566b;background-color:#122d21}
+.monteir-holiday .qw-start button{background:linear-gradient(140deg,#1d432f,#122c21)}
+.monteir-holiday .qw-start button:first-child{background:linear-gradient(140deg,#7c2d25,#3b211d);border-color:#eebd6c}
+.monteir-holiday .qw-start button :is(span,i){color:#ffe0a2}.monteir-holiday .qw-start button span{background:#ffdf9130}
+.monteir-holiday .qw-start button small,.monteir-holiday :is(.nx-note,.mx-note,.nr-privacy){color:#c3d4c8}
+.monteir-holiday :is(.qw-search input,.mx-search input)::placeholder{color:#c0cebd}
+.monteir-holiday :is(.qw-search button,.qw-shelf header button,.mx-wallet,.mx-link){background:#214432;border-color:#a38950;color:#fff4d0}
+.monteir-holiday .qw-shelf .mx-grid:not(.qw-row){grid-template-columns:repeat(2,minmax(0,1fr))}
+.monteir-holiday :is(.mx-card-txt strong,.nx-subhead h2,.nx-subhead p,.mx-kicker){color:#fff2cb}
+.monteir-holiday .mx-card-txt small{color:#d8e6d5}
+.monteir-holiday .mx-photo[class*="qw-cover"]{background:linear-gradient(0deg,#071c1055,transparent 52%),var(--qw-cover),#123125;background-size:cover;background-position:center}
+.monteir-holiday :is(.mx-grid .mx-photo,.qw-shelf .mx-photo){aspect-ratio:1.05;min-height:108px}
+.monteir-holiday .mx-fave{background:#0d281cf2;color:#fff1b7;border-color:#a78a4c}
+.monteir-holiday .mx-fave[aria-pressed=true]{background:#e8c477;color:#261806}
+.monteir-holiday :is(.mx-filters,.nr-modes) button[aria-pressed=true],.monteir-holiday .nr-step[aria-current=step]{background:linear-gradient(135deg,#742b25,#481c16);border-color:#e8bd6d;color:#fff2cb;box-shadow:0 0 8px #dca54955}
+.monteir-holiday .mx-filters{gap:5px}
+.monteir-holiday .mx-filters button{min-height:38px;white-space:nowrap}
+.monteir-holiday :is(.nx-media-panel,.nx-login,.qx-project-intro,.mo-create-feature){background:radial-gradient(ellipse at 86% 0,#30583a80,transparent 55%),linear-gradient(145deg,#183729,#0e231a);box-shadow:inset 0 1px 0 #e7cd872c}
+.monteir-holiday .nx-media-panel>p,.monteir-holiday .nx-login p{color:#d7e4d8}
+.mo-garland{height:27px;margin:0 0 8px;background:radial-gradient(circle,#fff7c0 0 1.5px,#ffe09555 2px,transparent 5px) 0 center/23px 13px repeat-x,linear-gradient(0deg,transparent 9px,#234d2b88 12px,transparent 21px)}
+.monteir-holiday .nr-hero,.mo-create-feature{background:linear-gradient(90deg,#05100bed 8%,#0b2019a6 56%,#081f1460),url("./assets/monteir-holiday/ornament.webp") center 48%/cover;border-color:#b4995e;color:#fff8e9}
+.mo-create-feature{border:1px solid #a48b56;border-radius:19px;padding:17px 14px;margin:0 0 13px}.mo-create-feature small{color:#f5d47d}.mo-create-feature h3{font-size:clamp(20px,6.1vw,30px);margin:7px 0 12px}
+.monteir-holiday .nr-upload{position:relative;min-height:115px;display:grid;gap:4px;justify-items:center;place-content:center;background:radial-gradient(ellipse at 50% 45%,#294d37,#0a2017 75%);border:1px dashed #e2bc73;color:#fff0c4;border-radius:16px}
+.monteir-holiday .nr-upload small{color:#c9d8c8}
+.monteir-holiday .nx-splash{background:radial-gradient(ellipse at center,#224b34,#071710 65%)}
+.monteir-holiday .nx-splash .nx-icon{color:#f8d78d;filter:drop-shadow(0 0 8px #e9af4722)}
+.monteir-holiday .mx-tabbar{background:linear-gradient(150deg,#224634fa,#081d14f7);border-color:#af9363;box-shadow:0 6px 30px #020804e0}
+.monteir-holiday .mx-tabbar::before{content:"";position:absolute;inset:-1px 12px auto;height:5px;pointer-events:none;background:radial-gradient(circle,#fff3b0 0 1px,#ffbb4b72 2px,transparent 3px) 0 0/19px 6px repeat-x;filter:drop-shadow(0 0 4px #f1b85a)}
+.monteir-holiday .mx-tabbar button{color:#e2edde}.monteir-holiday .mx-tabbar button[aria-current=page]{color:#ffe295;text-shadow:0 0 10px #dca54a}
+.monteir-holiday .mx-tabbar button.nx-tab-core{background:radial-gradient(circle at 35% 30%,#fee7a1,#c78f3b 68%,#895528);border-color:#ffeab3;color:#251604;box-shadow:0 0 13px #d9ab55a0}
+.mo-example-tag{display:inline-block;margin:7px;padding:4px 8px;border-radius:8px;background:#081910db;color:#fff0be}
+.qw-cover-8{--qw-cover:url("./assets/monteir-holiday/tree.webp")}.qw-cover-9{--qw-cover:url("./assets/monteir-holiday/express.webp")}.qw-cover-10{--qw-cover:url("./assets/monteir-holiday/letter.webp")}.qw-cover-11{--qw-cover:url("./assets/monteir-holiday/midnight.webp")}
+@media(max-width:350px){.monteir-holiday .qw-hero-copy{margin-top:-45px}.monteir-holiday .mx-filters button{font-size:11px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.monteir-holiday *, .monteir-holiday *::before,.monteir-holiday *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.mo-film-styles{min-width:0;border:0;margin:13px 0;padding:0}.mo-film-styles legend{padding:0 0 7px;font-size:15px;font-weight:800;color:#fff4d8}
+.mo-film-styles>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.mo-film-styles button{position:relative;display:grid;align-content:end;text-align:left;aspect-ratio:1.55;border:1px solid #a48b56;border-radius:12px;padding:8px;color:#fff8e4;font-weight:850;font-size:12px;background-position:center;background-size:cover}
+.mo-style-gold{background-image:linear-gradient(0deg,#0b1710e8,transparent 65%),url("./assets/monteir-holiday/ornament.webp")}
+.mo-style-night{background-image:linear-gradient(0deg,#0b1710e8,transparent 65%),url("./assets/monteir-holiday/midnight.webp")}
+.mo-film-styles button[aria-pressed=true]{border:2px solid #ffe2a1;box-shadow:0 0 11px #dca54988}.mo-film-styles button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;background:#ffe1a0;color:#292014;border-radius:50%;width:18px;height:18px;text-align:center}
+.mo-profile-top{display:flex;align-items:center;gap:12px;margin:6px 0 12px}.mo-profile-top h3{margin:0;color:#ffe7a4;font-size:23px}.mo-profile-top p{margin:4px 0;color:#d4e5d7}.mo-profile-icon{display:grid;place-items:center;flex:0 0 56px;width:56px;height:56px;background:#d3a44930;border:1px solid #d5ab60;border-radius:18px;color:#ffe296}.mo-profile-icon .nx-icon{width:32px;height:32px}
+.mo-profile-links{display:grid;gap:7px}.mo-profile-links .nx-shortcut{width:100%;text-align:left}

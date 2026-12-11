@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const tg=window.Telegram&&window.Telegram.WebApp;
-try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#0b0813");tg.setBackgroundColor("#0b0813");}}catch(e){}
+try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#081710");tg.setBackgroundColor("#081710");}}catch(e){}
 const $=id=>document.getElementById(id);
 const log=$("log"),prompt=$("prompt"),status=$("status");
 let mode="assistant",messages=[],sending=false;const sendButton=$("send"),memoryFeedback=$("nx-memory-feedback");
@@ -33,12 +33,12 @@ function bubble(text,who){
  }
  log.appendChild(el);log.scrollTop=log.scrollHeight;
 }
-function setMode(next){mode=next;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===next));$("chat-title").textContent=next==="agent"?"Режим планирования":"QUANT NEXUS";}
+function setMode(next){mode=next;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===next));$("chat-title").textContent=next==="agent"?"Режим планирования":"MONTEIR AI";}
 window.addEventListener("nexus:chat-mode",e=>setMode(e.detail==="agent"?"agent":"assistant"));
 const serviceStatus=$("service-status");
 fetch("/api/ai/health",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(data=>{
  const ready=Boolean(data.capabilities&&data.capabilities.chat);
- if(!tg?.initData){serviceStatus.textContent="● ЧАТ В TELEGRAM";serviceStatus.title="Откройте Mini App через @QUANTSIGNAL_AI_BOT.";return;}
+ if(!tg?.initData){serviceStatus.textContent="● ЧАТ В TELEGRAM";serviceStatus.title="Откройте Mini App через @MONTEIR_AI_BOT.";return;}
  serviceStatus.textContent=ready?"● ЧАТ ГОТОВ":"● НУЖНА НАСТРОЙКА";
  
  serviceStatus.title=ready?"Сервер чата настроен.":"Сервер чата ещё нужно настроить.";
@@ -78,7 +78,7 @@ $("detail-action").addEventListener("click",()=>{
  setMode("assistant");
  prompt.value=selectedTool.status==="available"?
   (selectedTool.id==="nexus-writer"?"Help me write: ":selectedTool.id==="nexus-translator"?"Translate this text: ":""):
-  "Help me plan the integration of "+selectedTool.name+" into QUANT NEXUS. Explain the required API, cost considerations and implementation steps.";
+  "Help me plan the integration of "+selectedTool.name+" into MONTEIR AI. Explain the required API, cost considerations and implementation steps.";
  window.dispatchEvent(new Event("nexus:open-chat"));prompt.focus();detail.classList.remove("open");
 });
 $("tool-filters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
@@ -90,7 +90,7 @@ fetch("/api/ai/tools",{headers:{"Accept":"application/json"}}).then(r=>{if(!r.ok
  allTools=data.tools;renderTools();
 }).catch(()=>{
  allTools=[
-  {id:"nexus-chat",name:"NEXUS Chat",category:"assistant",status:"available",description:"Core assistant and reasoning."},
+  {id:"nexus-chat",name:"MONTEIR Chat",category:"assistant",status:"available",description:"Core assistant and reasoning."},
   {id:"nexus-writer",name:"AI Writer",category:"content",status:"available",description:"Writing and content generation."},
   {id:"nexus-translator",name:"AI Translator",category:"language",status:"available",description:"Multilingual translation."},
   {id:"voice-input",name:"Voice Input",category:"voice",status:"preview",description:"Browser speech recognition."},
@@ -101,7 +101,7 @@ fetch("/api/ai/tools",{headers:{"Accept":"application/json"}}).then(r=>{if(!r.ok
 function memoryNote(){try{return memory.checked?localStorage.getItem("qn-memory-note")||"":"";}catch(e){return "";}}
 async function send(){
  const text=prompt.value.trim();if(!text||sending)return;
- if(!tg?.initData){status.textContent="Откройте Mini App через @QUANTSIGNAL_AI_BOT, чтобы отправить сообщение.";return;}
+ if(!tg?.initData){status.textContent="Откройте Mini App через @MONTEIR_AI_BOT, чтобы отправить сообщение.";return;}
  sending=true;sendButton.disabled=true;document.querySelector(".nx-suggestions").hidden=true;
  prompt.value="";bubble(text,"user");status.textContent="Nexus отвечает…";
  const saved=memoryNote();
@@ -125,26 +125,17 @@ $("mic").addEventListener("click",()=>{if(!recognition){status.textContent="Ис
 (()=>{
 "use strict";
 const views=[...document.querySelectorAll("[data-view]")], nav=document.querySelector(".nx-tabbar"), t=window.Telegram?.WebApp, prompt=document.getElementById("prompt"), checks=[...document.querySelectorAll(".nx-switch")];
-const terminal=document.getElementById("nx-terminal");
-const moduleRoutes=new Set(["terminal","market","strategies","portfolio","premium","profile"]);
-const names=new Set([...views.map(v=>v.dataset.view).filter(v=>v!=="workspace"),...moduleRoutes]);
-const aliases={"nexus-chat":"chat","nexus-tools":"tools","nexus-memory":"settings",markets:"market",analysis:"chat",home:"terminal"};
+const names=new Set(views.map(v=>v.dataset.view));
+const aliases={"nexus-chat":"chat","nexus-tools":"tools","nexus-memory":"settings","home":"studio"};
 function getRoute(){
  const p=new URL(location.href), q=p.searchParams.get("screen"), h=p.hash.slice(1);
  const id=aliases[q]||q||aliases[h]||h;
  return names.has(id)?id:"studio";
 }
-const moduleTitles={terminal:"Терминал",market:"Рынок",strategies:"Стратегии",portfolio:"Портфель",premium:"Премиум",profile:"Профиль"};
 function draw(focus){
- const id=getRoute(), isModule=moduleRoutes.has(id), view=views.find(v=>v.dataset.view===(isModule?"workspace":id));
+ const id=getRoute(), view=views.find(v=>v.dataset.view===id);
  for(const v of views)v.hidden=v!==view;
  nav.querySelectorAll("[data-go]").forEach(b=>b.dataset.go===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
- if(!isModule)window.QuantTerminal?.suspend?.();
- if(isModule){
-  document.getElementById("nx-workspace-title").textContent=moduleTitles[id];
-  if(window.QuantTerminal)window.QuantTerminal.show(id);
-  else terminal.textContent="Не удалось загрузить раздел. Попробуйте обновить страницу.";
- }
  window.dispatchEvent(new CustomEvent("nexus:route",{detail:id}));
  if(t?.BackButton){try{id==="studio"?t.BackButton.hide():t.BackButton.show()}catch{}}
  window.scrollTo(0,0);
@@ -190,13 +181,16 @@ if(t?.initData&&user){
  document.getElementById("nx-login-state").textContent="Вы открыли Mini App из Telegram.";
  if(user.first_name)document.getElementById("nx-login-name").textContent=String(user.first_name).slice(0,60);
  document.getElementById("nx-login-bot").hidden=true;
-}else document.getElementById("nx-login-state").textContent="Приложение можно посмотреть без входа. Для чата откройте Mini App через @QUANTSIGNAL_AI_BOT.";
-if(window.QuantTerminal)window.QuantTerminal.mount(terminal,{onNavigate:screen,telegram:t});
+ document.getElementById("mo-login-button").hidden=true;
+ document.getElementById("mo-profile-name").textContent=String(user.first_name||"Участник Telegram").slice(0,60);
+ document.getElementById("mo-profile-status").textContent="Ты открыл студию через Telegram.";
+}else document.getElementById("nx-login-state").textContent="Приложение можно посмотреть без входа. Для чата откройте Mini App через @MONTEIR_AI_BOT.";
+
 counter();draw(false);
 const splash=document.getElementById("nx-splash"), meter=document.getElementById("nx-meter"), pct=document.getElementById("nx-loading-number");
 function stage(value){meter.value=value;pct.textContent=value+"%";}
 stage(60);
-const art=new Image();art.src="./assets/nexus-art.webp";
+const art=new Image();art.src="./assets/monteir-holiday/hero.webp";
 const ready=typeof art.decode==="function"?art.decode().catch(()=>{}):Promise.resolve();
 Promise.race([ready,new Promise(resolve=>setTimeout(resolve,750))]).then(()=>{
  stage(100);
