@@ -55,7 +55,7 @@ main{padding:18px 15px 34px;flex:1}.eyebrow{font-size:9px;letter-spacing:2px;col
 <section class="core"><div class="core-top"><div class="orb">✦</div><div><h2>QUANT NEXUS</h2><div class="sub">THE INTELLIGENCE BEHIND QUANTSIGNAL AI</div></div></div><p>Ready to think with you, help you create and turn complicated requests into clear next steps.</p></section>
 <div class="section"><strong>CHOOSE YOUR WORK MODE</strong><span>CORE EXPERIENCE</span></div>
 <div class="modes"><button class="mode active" data-mode="assistant"><b>✦ AI COMPANION</b><small>Ask, discuss, research and solve.</small></button><button class="mode" data-mode="agent"><b>◈ AGENT MODE</b><small>Break a goal into an actionable plan.</small></button></div>
-<section class="chat"><div class="chat-head"><b id="chat-title">NEXUS / AI COMPANION</b><span class="live">● READY</span></div><div class="log" id="log"><div class="bubble ai">Hello. I'm QUANT NEXUS — the intelligence layer of QUANTSIGNAL AI. Tell me what you want to understand, create or accomplish.</div></div><div class="compose"><button class="mic" id="mic" aria-label="Voice input">⌁</button><textarea id="prompt" rows="1" placeholder="Message QUANT NEXUS..."></textarea><button class="send" id="send" aria-label="Send">↑</button></div><div class="status" id="status"></div></section>
+<section class="chat"><div class="chat-head"><b id="chat-title">NEXUS / AI COMPANION</b><span class="live" id="service-status">● CHECKING</span></div><div class="log" id="log"><div class="bubble ai">Hello. I'm QUANT NEXUS — the intelligence layer of QUANTSIGNAL AI. Tell me what you want to understand, create or accomplish.</div></div><div class="compose"><button class="mic" id="mic" aria-label="Voice input">⌁</button><textarea id="prompt" rows="1" placeholder="Message QUANT NEXUS..."></textarea><button class="send" id="send" aria-label="Send">↑</button></div><div class="status" id="status"></div></section>
 <div class="section"><strong>AI TOOL UNIVERSE</strong><span>ONE COMMAND CENTER</span></div>
 <div class="catalog-tools">
  <input class="catalog-search" id="tool-search" type="search" placeholder="Search AI tools and modules..." aria-label="Search AI tools">
@@ -92,6 +92,14 @@ memory.addEventListener("change",()=>{try{localStorage.setItem("qn-memory-enable
 speak.addEventListener("change",()=>{try{localStorage.setItem("qn-speak",String(speak.checked));}catch(e){}});
 function bubble(text,who){const el=document.createElement("div");el.className="bubble "+who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;}
 function setMode(next){mode=next;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===next));$("chat-title").textContent=next==="agent"?"NEXUS / AGENT MODE":"NEXUS / AI COMPANION";}
+const serviceStatus=$("service-status");
+fetch("/api/ai/health",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(data=>{
+ const ready=Boolean(data.capabilities&&data.capabilities.chat);
+ serviceStatus.textContent=ready?"● READY":"● SETUP REQUIRED";
+ const checks=data.checks||{};
+ serviceStatus.title=ready?"NEXUS chat is configured.":(!checks.telegramAuthentication?"Add the dedicated Preview Telegram bot token in Vercel.":!checks.aiProvider?"Configure the AI provider in Vercel.":"NEXUS setup is incomplete.");
+}).catch(()=>{serviceStatus.textContent="● OFFLINE";serviceStatus.title="Could not reach the NEXUS health endpoint.";});
+
 document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 
 // Load the server-owned catalogue and render honest capability states.
