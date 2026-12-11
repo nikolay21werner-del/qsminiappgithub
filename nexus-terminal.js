@@ -1,6 +1,6 @@
 (function(global){
 "use strict";
-const labels={terminal:"Терминал",signals:"Сигналы",market:"Рынок",strategies:"Стратегии",portfolio:"Портфель",premium:"Премиум",profile:"Профиль",settings:"Настройки"};
+const labels={terminal:"Терминал",market:"Рынок",strategies:"Стратегии",portfolio:"Портфель",premium:"Премиум",profile:"Профиль",settings:"Настройки"};
 const coinNames={BTC:"Bitcoin",ETH:"Ethereum",SOL:"Solana",BNB:"BNB",XRP:"XRP",DOGE:"Dogecoin",ADA:"Cardano",AVAX:"Avalanche",LINK:"Chainlink",DOT:"Polkadot",LTC:"Litecoin",TON:"Toncoin",NEAR:"NEAR",UNI:"Uniswap",SUI:"Sui",TRX:"TRON",BCH:"Bitcoin Cash",ATOM:"Cosmos"};
 const core=Object.keys(coinNames).map(x=>x+"USDT"), tf={"15":"15м","60":"1ч","240":"4ч","D":"1д"};
 const doctrines=[
@@ -25,7 +25,7 @@ function getPrefs(){
   compact:x.compact===true,hideBalances:x.hideBalances===true
  };}catch(_){return def;}
 }
-let shell=null, tg=null, navigate=()=>{}, route="", prefs=getPrefs(), symbol="BTCUSDT", interval="60", signalTf="240", query="", watchOnly=false, sort="volume", epoch=0, stopRefresh=null;
+let shell=null, tg=null, navigate=()=>{}, route="", prefs=getPrefs(), symbol="BTCUSDT", interval="60", query="", watchOnly=false, sort="volume", epoch=0, stopRefresh=null;
 let tick=null,tickAt=0,tickRequest=null; const candles=new Map(), candleRequests=new Map();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(prefs));return true;}catch(_){return false;}}
 function nav(to){navigate(to);}
@@ -129,36 +129,13 @@ function renderMarket(target,run){
  function load(force){tickerData(force).then(next=>{if(epoch!==run)return;d=next;error=false;paint();}).catch(()=>{if(epoch!==run)return;d=null;error=true;summary.replaceChildren();paint();});}
  load(false);stopRefresh=setInterval(()=>{if(!document.hidden)load(true);},45000);
 }
-function renderSignals(target,run){
- const list=el("div","qt-grid"), picked=signalTf;let revision=0;
- target.append(head("Сигналы","Наблюдения по истории цен, без рекомендаций купить или продать.","NEXUS / МОНИТОРИНГ",()=>load(true)),
- chips(Object.entries(tf),picked,x=>{signalTf=x;show(route);},"Интервал наблюдений"),list,
- el("p","qt-note","Метод: средняя цена закрытия за 7 и 21 завершённую свечу. Это описание прошлых данных. Сделки не выполняются."));
- notice(list,"Рассчитываем наблюдения…");
- async function load(force){
-  const rev=++revision, watch=Array.from(new Set(["BTCUSDT","ETHUSDT","SOLUSDT",...prefs.watch])).slice(0,4);
-  const out=await Promise.allSettled(watch.map(s=>kData(s,picked,force)));
-  if(epoch!==run||rev!==revision)return;
-  list.replaceChildren(...out.map((item,i)=>{
-   const s=watch[i], c=card(section(asset(s)+" / USDT",tf[picked]));
-   const ms={15:900000,60:3600000,240:14400000,D:86400000}[picked];
-   const rows=item.status==="fulfilled"?item.value.rows.filter(x=>x[0]+ms<=Date.now()):[];
-   if(rows.length<21){c.append(el("p","qt-note","Недостаточно завершённых свечей."));return c;}
-   const closes=rows.map(o=>o[4]);const avg=n=>closes.slice(-n).reduce((a,b)=>a+b,0)/n;
-   const delta=(avg(7)/avg(21)-1)*100;
-   const name=Math.abs(delta)<.15?"Средние близки":delta>0?"Короткая средняя выше":"Короткая средняя ниже";
-   c.append(el("strong","qt-observation"+tone(delta),name),el("p","qt-note","Разница средних: "+pct(delta)),topSource(item.value),makeButton("Смотреть график →","qt-chip",()=>{interval=picked;selectSym(s);}));return c;
-  }));
- }
- load(false);
-}
 function renderStrategies(target){
  const list=el("div","qt-grid");
  for(const x of doctrines){
   const d=el("details","qt-card qt-details");const sum=el("summary",null);sum.append(el("small","qt-kick-tag",x.tag),el("h3",null,x.title),el("span","qt-note",x.description));
   d.append(sum,el("p","qt-note",x.detail));list.append(d);
  }
- target.append(head("Стратегии","Проверяй идеи на исторических данных.","NEXUS / ОБУЧЕНИЕ"),list,makeButton("Посмотреть рыночные наблюдения →","qt-action",()=>nav("signals")),el("p","qt-note","Примеры учебные. Автоматическая торговля не подключена."));
+ target.append(head("Стратегии","Проверяй идеи на исторических данных.","NEXUS / ОБУЧЕНИЕ"),list,makeButton("Открыть рынок →","qt-action",()=>nav("market")),el("p","qt-note","Примеры учебные. Автоматическая торговля не подключена."));
 }
 function renderPortfolio(target,run){
  const overview=el("div","qt-portfolio"), entries=el("div","qt-grid"), form=el("form","qt-card qt-form"), status=el("p","qt-source");
@@ -216,7 +193,7 @@ function renderSettings(target){
  }
  main.append(message);target.append(head("Настройки","Выбери, как показывать рынок и суммы.","NEXUS / НАСТРОЙКИ"),main,card(section("Подключения","СТАТУС"),el("p","qt-note","Котировки загружаются из публичного источника. Уведомления, торговый доступ и платёжные данные здесь не подключаются.")));
 }
-const screens={terminal:renderTerminal,signals:renderSignals,market:renderMarket,strategies:renderStrategies,portfolio:renderPortfolio,premium:renderPremium,profile:renderProfile,settings:renderSettings};
+const screens={terminal:renderTerminal,market:renderMarket,strategies:renderStrategies,portfolio:renderPortfolio,premium:renderPremium,profile:renderProfile,settings:renderSettings};
 function mount(container,opts={}){
  if(!container||typeof container.replaceChildren!=="function")throw TypeError("QuantTerminal.mount requires an element");
  if(stopRefresh){clearInterval(stopRefresh);stopRefresh=null;}
