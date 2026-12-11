@@ -154,7 +154,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "deploy/timeweb-nexus": false
+      "deploy/timeweb-nexus": false,
+      "design/nexus-winter": false
     }
   }
 }

@@ -8,7 +8,16 @@ const defs=Object.freeze([
  {id:"golden-hour",title:"Золотой час",kind:"video",tile:2,subject:"person",desc:"Лёгкое движение камеры и тёплый свет. Подходит для вертикального ролика из одного кадра.",prompt:"Golden-hour light, gentle wind and subtle, realistic motion, editorial styling, no sudden changes.",motion:"push"},
  {id:"noir",title:"Чёрно-белый нуар",kind:"photo",tile:3,subject:"person",desc:"Контрастный портрет с чётким боковым светом и спокойным фоном.",prompt:"Black-and-white editorial portrait, high contrast, sharply lit cheek and deep shadows, natural facial features.",motion:"still"},
  {id:"product",title:"Рекламный кадр",kind:"photo",tile:4,subject:"product",desc:"Фото товара с дорогим светом. Загрузить можно собственный снимок продукта.",prompt:"High-end product photography, dark stone display, warm rim lighting, editorial shadows; preserve exact product shape and all original markings.",motion:"still"},
- {id:"deep-g-house",title:"G House для Reels",kind:"music",tile:5,subject:"person",desc:"Инструментальный трек: 124 BPM, глубокий бас и упругие гаражные барабаны.",prompt:"Instrumental dark G House, 124 BPM, deep bouncy bassline, tight garage drums, sparse synth stabs, punchy intro for a short reel, no vocals.",motion:"push"}
+ {id:"deep-g-house",title:"G House для Reels",kind:"music",tile:5,subject:"person",desc:"Инструментальный трек: 124 BPM, глубокий бас и упругие гаражные барабаны.",prompt:"Instrumental dark G House, 124 BPM, deep bouncy bassline, tight garage drums, sparse synth stabs, punchy intro for a short reel, no vocals.",motion:"push"},
+ {id:"pair-lipsync",title:"Парные липсинги",kind:"video",art:0,subject:"person",desc:"Два человека в кадре и общий звук. Этот шаблон пока в предпросмотре: синхронизацию губ ещё нужно подключить.",preview:true},
+ {id:"video-memes",title:"Видео-мемы",kind:"video",art:1,subject:"person",desc:"Зимняя подборка смешных реакций. Пока доступны карточки, не оригинальные клипы Matrix AI.",preview:true},
+ {id:"winter-jump",title:"Прыжок в снег",kind:"video",art:2,subject:"person",desc:"Добавь своё фото. Зимний кадр с лёгким прыжком на месте и снежными искрами.",prompt:"Vertical winter film, adult subject makes one small playful hop on snowy level ground, glowing parked trucks and firs in the background, controlled slow motion, preserve identity and clothing.",motion:"push"},
+ {id:"drift-collection",title:"Дрифт: подборка",kind:"video",art:3,subject:"vehicle",desc:"Добавь фото машины. Кинематографичный дрифт по закрытой трассе или эффект машинки в снежном шаре.",prompt:"Vertical cinematic view of a miniature car in swirling snow on a tabletop set, tiny colored lights, preserve original car appearance, elegant side-tracking camera.",motion:"pan"},
+ {id:"winter-portrait",title:"У зимнего окна",kind:"video",art:4,subject:"person",desc:"Добавь портрет. За окном пойдёт снег, а свет в комнате мягко отразится на стекле.",prompt:"Tight portrait beside a snowy cabin window at blue hour, slight camera push with gentle snow, warm candle reflections and natural eye movement, preserve identity and framing.",motion:"push"},
+ {id:"winter-drift",title:"Новогодний дрифт",kind:"video",art:5,subject:"vehicle",desc:"Добавь фото автомобиля. Снежная закрытая трасса, гирлянды и ночная съёмка.",prompt:"Cinematic car sliding slowly on a closed snow-covered track with no traffic or spectators, low tracking camera, violet festive light trails, preserve exact vehicle appearance.",motion:"pan"},
+ {id:"winter-tree",title:"У новогодней ёлки",kind:"photo",art:6,subject:"person",desc:"Добавь фото. Праздничный портрет с подарками, золотистыми огнями и еловыми ветками.",prompt:"Edit the supplied photo into a premium festive portrait next to a decorated fir and linen-wrapped gifts, warm golden fairy lights and midnight blue backdrop. Preserve face, expression and outfit.",motion:"still"},
+ {id:"winter-birthday",title:"День рождения в горах",kind:"video",art:7,subject:"person",desc:"Добавь портрет. Вечерняя терраса, свечи на торте и горные огни.",prompt:"Film-style vertical winter birthday on a terrace, cake with delicate candle sparks, soft mountain lights, gentle camera push, preserve face and outfit from the reference.",motion:"push"},
+ {id:"sagittarius-night",title:"Огни Стрельца",kind:"photo",art:7,subject:"person",desc:"Зимний портрет со свечами и созвездием Стрельца, без текста на кадре.",prompt:"Elegant cinematic winter portrait under the Sagittarius constellation, golden candlelight and indigo snowy skyline, preserve exact facial features, no text.",motion:"still"}
 ]);
 const byId=new Map(defs.map(x=>[x.id,x]));
 const kinds={photo:"Фото",video:"Видео",music:"Музыка"};
@@ -17,7 +26,14 @@ const trustedUser=tg?.initData&&Number.isSafeInteger(tg?.initDataUnsafe?.user?.i
 const key="qn-creative-v1:"+trustedUser;
 const list=q("mx-trends"), detail=q("mx-template"), historyBox=q("mx-history");
 if(!list||!detail||!historyBox)return;
-let filter="all", historyFilter="all", query="", selected="iphone";
+const groups=[
+ {id:"trending",title:"🔥 Тренды",ids:["pair-lipsync","video-memes","winter-jump","drift-collection"]},
+ {id:"winter",title:"🎄 Новый год",ids:["winter-portrait","winter-drift","winter-tree","winter-jump"]},
+ {id:"zodiac",title:"♐ Для Стрельцов",ids:["sagittarius-night","winter-birthday"]},
+ {id:"birthday",title:"🧁 Видео на день рождения",ids:["winter-birthday","winter-portrait"]}
+];
+let filter="all", historyFilter="all", query="", selected="iphone", collection=null;
+const coverClass=t=>t.art===undefined?"mx-tile-"+t.tile:"qw-cover-"+t.art;
 let personal={saved:[],history:[]};
 try{
  const raw=JSON.parse(localStorage.getItem(key)||"{}");
@@ -47,8 +63,8 @@ function paintCards(target,items){
  for(const t of items){
   const card=el("article","mx-template-card");
   const open=button(null,"mx-card-body",()=>select(t.id));open.setAttribute("aria-label","Открыть шаблон: "+t.title);
-  const photo=el("span","mx-photo mx-tile-"+t.tile);photo.setAttribute("aria-hidden","true");
-  const name=el("span","mx-card-txt");name.append(el("strong",null,t.title),el("small",null,kinds[t.kind]+" · "+(t.kind==="music"?"Аудио":"9:16")));
+  const photo=el("span","mx-photo "+coverClass(t));photo.setAttribute("aria-hidden","true");
+  const name=el("span","mx-card-txt");name.append(el("strong",null,t.title),el("small",null,t.preview?"Предпросмотр":kinds[t.kind]+" · "+(t.kind==="music"?"Аудио":"9:16")));
   open.append(photo,name);card.append(open);
   const keep=button(favorite(t)?"★":"☆","mx-fave",()=>{
     toggle(t);target.querySelector('[data-fave="'+t.id+'"]')?.focus({preventScroll:true});
@@ -59,11 +75,36 @@ function paintCards(target,items){
  target.replaceChildren(frag);
 }
 
+function matches(t,question){
+ return !question || (t.title+" "+t.desc+" "+kinds[t.kind]+" "+groups.filter(g=>g.ids.includes(t.id)).map(g=>g.title).join(" ")).toLocaleLowerCase("ru").includes(question);
+}
+function openCollection(id){
+ collection=groups.find(g=>g.id===id)||null;filter=id==="videos"?"video":"all";query="";
+ q("mx-query").value="";
+ document.querySelectorAll("[data-mx-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mxFilter===filter)));
+ window.NexusUI.screen("gallery");renderGrid();
+}
+function renderWinter(){
+ const target=q("qw-collections");if(!target)return;
+ const input=q("qw-search").value.trim().toLocaleLowerCase("ru");
+ const frag=document.createDocumentFragment();
+ const shelves=input?[{id:"search",title:"Результаты поиска",ids:defs.filter(t=>matches(t,input)).map(t=>t.id)}]:groups;
+ for(const g of shelves){
+  if(!g.ids.length)continue;
+  const shelf=el("section","qw-shelf"), header=el("header"), grid=el("div","mx-grid"+(g.id!=="trending"&&g.id!=="search"?" qw-row":""));
+  header.append(el("h3",null,g.title));
+  if(g.id!=="search")header.append(button("Все",null,()=>openCollection(g.id)));
+  shelf.append(header,grid);
+  paintCards(grid,g.ids.map(id=>byId.get(id)));
+  if(g.id==="trending")shelf.append(button("Посмотреть все шаблоны","qw-all",()=>openCollection("all")));
+  frag.append(shelf);
+ }
+ q("qw-empty").hidden=frag.childNodes.length>0;
+ target.replaceChildren(frag);
+}
 function renderGrid(){
- const items=defs.filter(t=>(filter==="all"||filter===t.kind||(filter==="saved"&&favorite(t)))&&
-   (!query||(t.title+" "+t.desc+" "+kinds[t.kind]).toLowerCase().includes(query)));
-
- paintCards(list,items);paintCards(q("mx-home-trends"),defs.slice(0,2));q("mx-empty").hidden=items.length>0;
+ const items=defs.filter(t=>(!collection||collection.ids.includes(t.id))&&(filter==="all"||filter===t.kind||(filter==="saved"&&favorite(t)))&&matches(t,query));
+ paintCards(list,items);renderWinter();q("mx-empty").hidden=items.length>0;
 }
 function highlight(){
  const u=new URL(location.href), fromParam=u.searchParams.get("trend");
@@ -91,13 +132,14 @@ async function share(url,title,note){
 }
 function renderDetail(){
  const t=highlight();selected=t.id;q("mx-template-heading").textContent=t.title;
- const photo=el("div","mx-photo mx-tile-"+t.tile);photo.setAttribute("aria-hidden","true");
+ const photo=el("div","mx-photo "+coverClass(t));photo.setAttribute("aria-hidden","true");
  const about=el("p",null,t.desc), meta=el("small","mx-kicker",kinds[t.kind]+" / "+(t.kind==="music"?"АУДИО":"ВЕРТИКАЛЬНЫЙ ФОРМАТ 9:16"));
  const note=el("p","mx-note");note.setAttribute("role","status");
  const actions=el("div","mx-detail-actions");
  actions.append(button("В избранное"+(favorite(t)?" ★":""),"nx-shortcut",()=>toggle(t)),
                 button("Поделиться ›","nx-shortcut",()=>void share(templateURL(t.id),t.title,note)));
- detail.replaceChildren(photo,meta,about,button("Использовать шаблон","nx-studio-action",()=>usePreset(t)),actions,note);
+ const use=t.preview?el("p","nx-note","Этот режим пока не подключён. Другие шаблоны можно открыть в студии."):button("Использовать шаблон","nx-studio-action",()=>usePreset(t));
+ detail.replaceChildren(photo,meta,about,use,actions,note);
 }
 function historyLabel(kind){
  return ({portrait:"Портрет",image:"Изображение",video:"Видео",music:"Музыка",mix:"Готовый MP4"})[kind]||"Генерация";
@@ -124,9 +166,13 @@ function renderHistory(){
 }
 rootListeners();
 function rootListeners(){
+ q("qw-search").addEventListener("input",renderWinter);
+ q("qw-search-form").addEventListener("submit",e=>{e.preventDefault();renderWinter();q("qw-collections").scrollIntoView({block:"start"});});
+ document.querySelectorAll("[data-mx-collection]").forEach(b=>b.addEventListener("click",()=>openCollection(b.dataset.mxCollection)));
+ document.querySelector('.mx-tabbar [data-go="gallery"]').addEventListener("click",()=>{collection=null;filter="all";query="";q("mx-query").value="";document.querySelectorAll("[data-mx-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mxFilter==="all")));renderGrid();});
  q("mx-query").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGrid();});
  document.querySelectorAll("[data-mx-filter]").forEach(b=>b.addEventListener("click",()=>{
-  filter=b.dataset.mxFilter;document.querySelectorAll("[data-mx-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderGrid();
+  filter=b.dataset.mxFilter;collection=null;document.querySelectorAll("[data-mx-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderGrid();
  }));
  document.querySelectorAll("[data-mx-preset]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.mxPreset)));
  document.querySelectorAll("[data-mx-reels]").forEach(b=>b.addEventListener("click",()=>{

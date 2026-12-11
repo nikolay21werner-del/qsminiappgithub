@@ -118,7 +118,7 @@ function buildWelcomeCaption(firstName) {
   return lines.join("\n");
 }
 
-const TREND_IDS = new Set(["iphone","night-drive","golden-hour","noir","product","deep-g-house"]);
+const TREND_IDS = new Set(["iphone","night-drive","golden-hour","noir","product","deep-g-house","pair-lipsync","video-memes","winter-jump","drift-collection","winter-portrait","winter-drift","winter-tree","winter-birthday","sagittarius-night"]);
 function requestedTrend(text) {
   if(typeof text!=="string")return null;
   const id=text.trim().match(/^\/start(?:@[a-z0-9_]+)?\s+trend_([a-z0-9-]+)$/i)?.[1]?.toLowerCase();
