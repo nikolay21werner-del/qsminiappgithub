@@ -1,6 +1,16 @@
 "use strict";
 
 const {verifyTelegramInitData}=require("../ai/nexus");
+const {createHash}=require("node:crypto");
+const {open}=require("node:fs/promises");
+const {join}=require("node:path");
+const {tmpdir}=require("node:os");
+const testCommand="/test-timeweb";
+async function claimTimewebTest(key){
+ const tag=createHash("sha256").update(key).digest("hex");
+ try{const file=await open(join(tmpdir(),"monteir-timeweb-once-"+tag),"wx",0o600);await file.close();return true;}
+ catch(e){if(e.code==="EEXIST")return false;throw e;}
+}
 const url="https://openrouter.ai/api/v1/chat/completions";
 const model="openrouter/free";
 const maxBody=48*1024;
@@ -16,7 +26,7 @@ async function readBody(req){
  for await(const chunk of req){n+=chunk.length;if(n>maxBody)throw 413;chunks.push(chunk);}
  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
-function create({env=process.env,upstream=globalThis.fetch,now=Date.now}={}){
+function create({env=process.env,upstream=globalThis.fetch,now=Date.now,claimTest=claimTimewebTest}={}){
  let day="",total=0;
  const limits=new Map();
  function config(){
@@ -28,15 +38,44 @@ function create({env=process.env,upstream=globalThis.fetch,now=Date.now}={}){
   const {enabled}=config();
   return reply(res,200,{status:enabled?"configured":"configuration_required",capabilities:{chat:enabled}});
  }
+ async function testTimeweb(res,botToken,user){
+  const key=String(env.MONTEIR_TIMEWEB_TEST_KEY||"").trim();
+  if(!/^[A-Za-z0-9._~+\/=-]{16,512}$/.test(key))return reply(res,503,{error:"not_configured"});
+  try{
+   const member=await upstream("https://api.telegram.org/bot"+botToken+"/getChatMember",{
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:"@MONTEIR_AI",user_id:Number(user.id)}),
+    redirect:"error",signal:AbortSignal.timeout(4500)
+   });
+   const result=await member.json();
+   if(!member.ok||result?.ok!==true||result?.result?.status!=="creator"||result?.result?.user?.id!==Number(user.id))
+    return reply(res,403,{error:"test_owner_required"});
+  }catch{return reply(res,502,{error:"test_owner_unverified"});}
+  try{
+   if(!await claimTest(key))return reply(res,200,{reply:"Тест Timeweb уже запускался. Повторного платного запроса не было."});
+  }catch{return reply(res,503,{error:"test_lock_unavailable"});}
+  try{
+   const result=await upstream("https://api.timeweb.ai/v1/chat/completions",{
+    method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
+    body:JSON.stringify({model:"openai/gpt-4.1-mini",messages:[{role:"user",content:"Проверка соединения. Ответь только: «MONTEIR AI на связи»."}],max_tokens:24,stream:false}),
+    redirect:"error",signal:AbortSignal.timeout(16000)
+   });
+   if(!result.ok)return reply(res,200,{reply:"Тест Timeweb: HTTP "+result.status+". Повторного запроса не было."});
+   const data=await result.json(),answer=data?.choices?.[0]?.message?.content;
+   if(typeof answer!=="string"||!answer.trim())return reply(res,200,{reply:"Тест Timeweb: модель вернула пустой ответ. Повторного запроса не было."});
+   return reply(res,200,{reply:"Тест Timeweb: модель ответила. "+answer.trim().slice(0,200)});
+  }catch{return reply(res,200,{reply:"Тест Timeweb: сервер не получил ответ. Автоматического повтора не было."});}
+ }
  async function chat(req,res){
   if(req.method!=="POST")return reply(res,405,{error:"method_not_allowed"});
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers["content-type"]||""))return reply(res,415,{error:"invalid_content_type"});
   const {botToken,key,enabled}=config();
-  if(!enabled)return reply(res,503,{error:"not_configured"});
+  if(!/^\d{5,20}:[A-Za-z0-9_-]{20,100}$/.test(botToken))return reply(res,503,{error:"not_configured"});
   let b;
   try {b=await readBody(req);}catch(e){return reply(res,e===413?413:400,{error:"invalid_body"});}
+  if(!enabled&&b?.prompt!==testCommand)return reply(res,503,{error:"not_configured"});
   const user=verifyTelegramInitData(b?.initData,botToken);
   if(!user)return reply(res,401,{error:"telegram_auth_required"});
+  if(b?.prompt===testCommand)return testTimeweb(res,botToken,user);
   const prompt=typeof b.prompt==="string"?b.prompt.trim():"";
   if(!prompt||prompt.length>4000)return reply(res,400,{error:"invalid_prompt"});
   const time=now(),today=new Date(time).toISOString().slice(0,10);

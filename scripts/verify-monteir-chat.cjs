@@ -66,3 +66,27 @@ test("provider diagnostics distinguish failures without leaking upstream data",a
   }
  }finally{server.close();}
 });
+test("only owner can explicitly trigger one small Timeweb test; no user content forwarded",async()=>{
+ const calls=[];let used=false;
+ const app=create({env:{MONTEIR_BOT_TOKEN:token,MONTEIR_TIMEWEB_TEST_KEY:"dummy-timeweb-not-a-secret"},claimTest:async()=>{if(used)return false;used=true;return true;},upstream:async(url,request)=>{
+  assert.equal(request.redirect,"error");const data=JSON.parse(request.body);calls.push({url,data});
+  if(url.endsWith("/getChatMember"))return Response.json({ok:true,result:{status:data.user_id===42?"creator":"member",user:{id:data.user_id}}});
+  return Response.json({choices:[{message:{content:"MONTEIR AI на связи"}}]});
+ }});
+ const server=http.createServer(app.chat);
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ try{
+  const post=payload=>fetch("http://127.0.0.1:"+server.address().port,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  assert.equal((await post({prompt:"/test-timeweb"})).status,401);
+  assert.equal((await post({prompt:"обычный чат",initData:signed(42)})).status,503);
+  assert.equal((await post({prompt:"/test-timeweb",initData:signed(33)})).status,403);
+  const a=await post({prompt:"/test-timeweb",initData:signed(42),messages:[{role:"user",content:"Never forward my text"}]});
+  assert.match((await a.json()).reply,/модель ответила/);
+  const b=await post({prompt:"/test-timeweb",initData:signed(42)});
+  assert.match((await b.json()).reply,/Повторного платного запроса не было/);
+  const paid=calls.filter(x=>x.url==="https://api.timeweb.ai/v1/chat/completions");
+  assert.equal(paid.length,1);assert.equal(paid[0].data.max_tokens,24);
+  assert.equal(paid[0].data.model,"openai/gpt-4.1-mini");
+  assert(!JSON.stringify(paid).includes("Never forward"));
+ }finally{server.close();}
+});
