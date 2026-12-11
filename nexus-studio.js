@@ -4,6 +4,7 @@ const tg=window.Telegram?.WebApp;
 const forms=[...document.querySelectorAll(".nx-media-form")];
 const shared={cap:null, capAt:0, request:null};
 const sessions=new Map();
+const freePilot=new WeakSet(), freeUrls=new WeakMap();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function getCapabilities(){
  if(shared.cap && Date.now()-shared.capAt<30000)return shared.cap;
@@ -39,12 +40,42 @@ function result(form,data){
  window.dispatchEvent(new CustomEvent("nexus:creation",{detail:{kind,url}}));
 }
 async function configure(form){
- try{const c=await getCapabilities();
-  if(sessions.get(form)?.job)return;
+ try{
+  if(form.dataset.media==="image"){
+   const flag=await fetch("/api/monteir/free-image",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+   if(sessions.has(form))return;
+   if(flag?.enabled===true){
+    freePilot.add(form);
+    state(form,tg?.initData?"Бесплатный тест Cloudflare только для владельца. Отправляется только описание.":"Открой MONTEIR AI через Telegram.");
+    allow(form,Boolean(tg?.initData));return;
+   }
+   freePilot.delete(form);
+   state(form,"Бесплатная фотогенерация ещё не подключена.");
+   allow(form,false);return;
+  }
+  const c=await getCapabilities();
+  if(sessions.has(form))return;
   const ok=Boolean(c.enabled&&c.kinds?.[form.dataset.media]);
   state(form,ok?(tg?.initData?"Готово к генерации. Описание передаётся провайдеру после нажатия кнопки.":"Откройте Mini App через @QUANTSIGNAL_AI_BOT, чтобы создать файл."):"Генератор ещё не подключён.");
   allow(form,ok&&Boolean(tg?.initData));
  }catch(_){if(!sessions.get(form)?.job){state(form,"Не удалось проверить доступность генерации.");allow(form,false);}}
+}
+async function previewFree(form,prompt){
+ const res=await fetch("/api/monteir/free-image",{
+  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,initData:tg.initData}),cache:"no-store"
+ });
+ if(!res.ok)throw Error(res.status===429?"Пробный лимит исчерпан.":res.status===403?"Тест доступен только владельцу.":res.status===401?"Открой приложение заново через Telegram.":"Бесплатная генерация сейчас недоступна.");
+ const {mimeType,image}=await res.json();
+ if(!["image/png","image/jpeg","image/webp"].includes(mimeType)||typeof image!=="string"||image.length>8*1024*1024)throw Error("Некорректный ответ генератора.");
+ const bytes=Uint8Array.from(atob(image), ch=>ch.charCodeAt(0));
+ const url=URL.createObjectURL(new Blob([bytes],{type:mimeType}));
+ freeUrls.set(form,url);
+ const img=document.createElement("img");
+ img.src=url;img.alt="Изображение, созданное FLUX";
+ const link=document.createElement("a");
+ link.href=url;link.download="MONTEIR."+({"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[mimeType]);
+ link.textContent="Скачать изображение";
+ form.parentElement.querySelector(".nx-media-result").replaceChildren(img,link);
 }
 function addCheck(form,session){
  const host=form.parentElement.querySelector(".nx-media-result"), b=document.createElement("button");
@@ -71,8 +102,16 @@ forms.forEach(form=>form.addEventListener("submit",async e=>{
  e.preventDefault();if(!tg?.initData||sessions.has(form))return;
  const kind=form.dataset.media, fields=new FormData(form), prompt=String(fields.get("prompt")||"").trim(), lyrics=String(fields.get("lyrics")||"").trim();
  if(prompt.length<(kind==="music"?10:1)){state(form,"Добавьте более подробное описание.");return;}
+ if(kind==="image"&&!freePilot.has(form))return;
  const s={job:null};sessions.set(form,s);allow(form,false);state(form,"Отправляем задание…");
+ if(freeUrls.has(form)){URL.revokeObjectURL(freeUrls.get(form));freeUrls.delete(form);}
  form.parentElement.querySelector(".nx-media-result").replaceChildren();
+ if(kind==="image"&&freePilot.has(form)){
+  try{await previewFree(form,prompt);state(form,"Изображение готово.");}
+  catch(err){state(form,err.message||"Не удалось создать изображение.");}
+  finally{sessions.delete(form);allow(form,true);}
+  return;
+ }
  try{const ack=await api({action:"submit",kind,prompt,...(lyrics?{lyrics}:{})});if(typeof ack.job!=="string"||!ack.job)throw Error("Сервер не вернул номер задания.");s.job=ack.job;void poll(form,s,18);}
  catch(err){sessions.delete(form);state(form,err.message||"Не удалось отправить задание.");allow(form,true);}
 }));

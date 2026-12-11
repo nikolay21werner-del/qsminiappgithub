@@ -11,6 +11,7 @@ const env = process.env;
 const monteirChat = require("./api/monteir/chat").create();
 const routes = new Map([
   ["/api/monteir/chat", monteirChat.chat],
+  ["/api/monteir/free-image", require("./api/monteir/free-image")],
   ["/api/monteir/health", monteirChat.health],
   ["/api/ai/chat", require("./api/ai/chat")],
   ["/api/ai/health", require("./api/ai/health")],
