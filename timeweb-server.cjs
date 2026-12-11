@@ -19,6 +19,8 @@ const routes = new Map([
 ]);
 const bybit = require("./api/bybit/[endpoint]");
 const webhook = require("./api/telegram/bot-webhook");
+const {route:monteirRoute,create:createMonteirTelegram}=require("./lib/monteir-telegram.cjs");
+const monteirTelegram=createMonteirTelegram();
 const publicRootFiles = new Set([
   "index.html", "quant-nexus-preview.html", "styles.css", "override.css",
   "premium-theme.css", "nexus-singularity.css", "nexus-terminal.css",
@@ -58,6 +60,25 @@ const server = http.createServer(async (req, res) => {
     if (decoded === "/healthz") {
       if (req.method !== "GET") return json(res, 405, {error:"method_not_allowed"});
       return json(res, 200, {ok:true, host:"timeweb"});
+    }
+    if(decoded === "/api/telegram/monteir-status"){
+      if(req.method!=="GET")return json(res,405,{error:"method_not_allowed"});
+      return json(res,200,monteirTelegram.status());
+    }
+    if(decoded === monteirRoute){
+      if(req.method!=="POST")return json(res,405,{error:"method_not_allowed"});
+      if(!monteirTelegram.authorized(req.headers["x-telegram-bot-api-secret-token"]))return json(res,403,{error:"unauthorized"});
+      if(Number(req.headers["content-length"])>131072)return json(res,413,{error:"request_too_large"});
+      const body=[];let size=0;
+      for await(const chunk of req){
+        size+=chunk.length;
+        if(size>131072)return json(res,413,{error:"request_too_large"});
+        body.push(chunk);
+      }
+      let update;
+      try{update=JSON.parse(Buffer.concat(body).toString("utf8"));}catch{return json(res,400,{error:"invalid_json"});}
+      try{await monteirTelegram.update(update);}catch{return json(res,502,{error:"upstream_unavailable"});}
+      return json(res,200,{ok:true});
     }
     if (decoded === "/api/telegram/bot-webhook") {
       const expected = env.QSI_BOT_WEBHOOK_SECRET;
@@ -115,4 +136,7 @@ const server = http.createServer(async (req, res) => {
 });
 server.requestTimeout = 30_000;
 server.headersTimeout = 10_000;
-server.listen(Number(env.PORT || 3000), "0.0.0.0", () => console.log("QUANT NEXUS server ready"));
+server.listen(Number(env.PORT || 3000), "0.0.0.0", () => {
+  console.log("MONTEIR AI server ready");
+  void monteirTelegram.start();
+});
