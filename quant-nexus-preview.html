@@ -20,7 +20,32 @@ main{padding:18px 15px 34px;flex:1}.eyebrow{font-size:9px;letter-spacing:2px;col
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{border:1px solid rgba(255,255,255,.07);background:var(--panel);border-radius:14px;padding:12px;text-align:left;color:var(--white)}.tile b{display:block;font-size:10px;margin:0 0 4px}.tile small{font-size:9px;color:var(--muted);line-height:1.4}
 .settings{border:1px solid rgba(255,255,255,.07);border-radius:15px;background:var(--panel);padding:13px}#memory-note{width:100%;min-height:68px;resize:vertical;margin-top:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#091519;color:var(--white);padding:10px;font:inherit;font-size:11px;line-height:1.45}#save-memory{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:rgba(85,224,212,.08);color:var(--teal);padding:8px 11px;font-size:10px;font-weight:800}.setting{display:flex;justify-content:space-between;align-items:center;gap:12px}.setting b{font-size:10px}.setting small{display:block;font-size:9px;color:var(--muted);margin-top:4px;line-height:1.4}.switch{appearance:none;width:38px;height:22px;border-radius:20px;background:#34474a;position:relative;flex-shrink:0;outline:none}.switch:checked{background:#238f88}.switch:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:white;transition:.18s}.switch:checked:before{transform:translateX(16px)}
 .status{font-size:10px;color:var(--gold);min-height:17px;margin-top:8px}.notice{font-size:9px;color:var(--muted);line-height:1.5;margin:12px 2px}.footer{font-size:9px;color:#6f8588;text-align:center;padding:12px}
-@media(min-width:620px){body{padding:16px 0}#app{min-height:calc(100dvh - 32px);border:1px solid rgba(255,255,255,.06);border-radius:22px;overflow:hidden}}
+
+.catalog-tools{display:flex;flex-direction:column;gap:10px}
+.catalog-top{display:flex;gap:8px;align-items:center}
+.catalog-search{width:100%;min-width:0;border:1px solid rgba(255,255,255,.1);background:#091519;color:var(--white);border-radius:11px;padding:11px;font-size:11px;outline:none}
+.catalog-search:focus{border-color:rgba(85,224,212,.5)}
+.filters{display:flex;gap:6px;overflow:auto;padding:2px 0 5px;scrollbar-width:none}
+.filter{white-space:nowrap;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:7px 10px;background:var(--panel);color:var(--muted);font-size:9px}
+.filter.active{border-color:var(--teal);color:var(--teal);background:rgba(85,224,212,.08)}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.module{min-height:116px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(145deg,#132329,#0c171b);border-radius:14px;padding:12px;text-align:left;color:var(--white);display:flex;flex-direction:column;gap:7px}
+.module:active{transform:scale(.985)}
+.module-head{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.module-icon{font-size:17px;color:var(--teal)}
+.module-state{font-size:7px;letter-spacing:.5px;border-radius:12px;padding:4px 6px;background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}
+.module-state.available{color:var(--teal);background:rgba(85,224,212,.1)}
+.module-state.preview{color:var(--gold);background:rgba(228,180,92,.1)}
+.module b{font-size:10px}
+.module small{font-size:9px;line-height:1.45;color:var(--muted)}
+.module-detail{display:none;border:1px solid var(--line);border-radius:14px;padding:13px;background:#102126}
+.module-detail.open{display:block}
+.module-detail h3{font-size:13px;margin:0 0 6px}
+.module-detail p{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.module-detail button{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:rgba(85,224,212,.08);color:var(--teal);font-size:9px;font-weight:800}
+.catalog-note{font-size:9px;color:var(--muted);line-height:1.5}
+.catalog-count{font-size:9px;color:var(--muted);text-align:right}
+\n@media(min-width:620px){body{padding:16px 0}#app{min-height:calc(100dvh - 32px);border:1px solid rgba(255,255,255,.06);border-radius:22px;overflow:hidden}}
 </style>
 </head>
 <body><div id="app">
@@ -31,8 +56,21 @@ main{padding:18px 15px 34px;flex:1}.eyebrow{font-size:9px;letter-spacing:2px;col
 <div class="section"><strong>CHOOSE YOUR WORK MODE</strong><span>CORE EXPERIENCE</span></div>
 <div class="modes"><button class="mode active" data-mode="assistant"><b>✦ AI COMPANION</b><small>Ask, discuss, research and solve.</small></button><button class="mode" data-mode="agent"><b>◈ AGENT MODE</b><small>Break a goal into an actionable plan.</small></button></div>
 <section class="chat"><div class="chat-head"><b id="chat-title">NEXUS / AI COMPANION</b><span class="live">● READY</span></div><div class="log" id="log"><div class="bubble ai">Hello. I'm QUANT NEXUS — the intelligence layer of QUANTSIGNAL AI. Tell me what you want to understand, create or accomplish.</div></div><div class="compose"><button class="mic" id="mic" aria-label="Voice input">⌁</button><textarea id="prompt" rows="1" placeholder="Message QUANT NEXUS..."></textarea><button class="send" id="send" aria-label="Send">↑</button></div><div class="status" id="status"></div></section>
-<div class="section"><strong>CONNECTED INTELLIGENCE</strong><span>PHASED ROLLOUT</span></div>
-<div class="tools"><button class="tile" data-task="assistant"><b>✦ AI Assistant</b><small>Questions, reasoning and analysis</small></button><button class="tile" data-task="writer"><b>✎ AI Writer</b><small>Posts, scripts, emails and ideas</small></button><button class="tile" data-task="translator"><b>文 AI Translator</b><small>Natural multilingual translation</small></button><button class="tile" disabled><b>◇ Creative Studio</b><small>Image, video and music modules · planned</small></button></div>
+<div class="section"><strong>AI TOOL UNIVERSE</strong><span>ONE COMMAND CENTER</span></div>
+<div class="catalog-tools">
+ <input class="catalog-search" id="tool-search" type="search" placeholder="Search AI tools and modules..." aria-label="Search AI tools">
+ <div class="filters" id="tool-filters">
+  <button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="assistant">ASSISTANT</button><button class="filter" data-filter="creative">CREATIVE</button><button class="filter" data-filter="voice">VOICE</button><button class="filter" data-filter="development">CODE</button><button class="filter" data-filter="research">RESEARCH</button><button class="filter" data-filter="agents">AGENTS</button><button class="filter" data-filter="productivity">PRODUCTIVITY</button>
+ </div>
+ <div class="catalog-count" id="tool-count">Loading modules…</div>
+ <div class="module-grid" id="module-grid" aria-live="polite">
+  <button class="module" data-tool="nexus-chat"><span class="module-head"><span class="module-icon">✦</span><span class="module-state available">AVAILABLE</span></span><b>NEXUS Chat</b><small>Central assistant and reasoning</small></button>
+  <button class="module" data-tool="nexus-writer"><span class="module-head"><span class="module-icon">✎</span><span class="module-state available">AVAILABLE</span></span><b>AI Writer</b><small>Posts, scripts, emails and ideas</small></button>
+  <button class="module" data-tool="nexus-translator"><span class="module-head"><span class="module-icon">文</span><span class="module-state available">AVAILABLE</span></span><b>AI Translator</b><small>Multilingual translation</small></button>
+ </div>
+ <div class="module-detail" id="module-detail"><h3 id="detail-title">Module</h3><p id="detail-description"></p><button id="detail-action" type="button">OPEN IN NEXUS CHAT</button></div>
+ <p class="catalog-note">Module statuses are loaded from the platform catalogue. Planned tools are shown transparently and are not represented as connected until their integrations are tested.</p>
+</div>
 <div class="section"><strong>PERSONALIZATION</strong><span>YOU CONTROL YOUR DATA</span></div>
 <div class="settings"><div class="setting"><div><b>Local memory</b><small>Save a short preference note on this device for future chats. Off by default.</small></div><input class="switch" id="memory" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div class="setting"><div><b>Read answers aloud</b><small>Use your device's built-in speech voice when available.</small></div><input class="switch" id="speak" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div><b style="font-size:10px">Your memory note</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px;line-height:1.4">Save preferences or project context for this device. Only sent when Local memory is switched on.</small><textarea id="memory-note" maxlength="1200" placeholder="Example: Reply in Russian, explain technical steps simply, keep my QUANTSIGNAL AI project context..."></textarea><button id="save-memory" type="button">SAVE MEMORY NOTE</button></div></div>
 <p class="notice">Preview build. Voice input depends on browser support. Memory is stored locally on this device only. External actions and connected services are not enabled yet; agent mode currently creates plans, not unattended actions.</p>
@@ -55,7 +93,59 @@ speak.addEventListener("change",()=>{try{localStorage.setItem("qn-speak",String(
 function bubble(text,who){const el=document.createElement("div");el.className="bubble "+who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;}
 function setMode(next){mode=next;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===next));$("chat-title").textContent=next==="agent"?"NEXUS / AGENT MODE":"NEXUS / AI COMPANION";}
 document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-document.querySelectorAll("[data-task]").forEach(b=>b.addEventListener("click",()=>{setMode("assistant");prompt.value=b.dataset.task==="assistant"?"":b.dataset.task==="writer"?"Help me write: ":"Translate this into English: ";prompt.focus();}));
+
+// Load the server-owned catalogue and render honest capability states.
+const toolIcons={"nexus-chat":"✦","nexus-writer":"✎","nexus-translator":"文","research":"⌕","image-studio":"▧","video-studio":"▶","voice-input":"⌁","voice-output":"♫","audio-studio":"◖","code-assistant":"</>","document-reader":"▤","memory":"◉","agent-runner":"◇","automation":"⟳","integrations":"⌘"};
+let allTools=[],activeFilter="all",selectedTool=null;
+const grid=$("module-grid"),search=$("tool-search"),detail=$("module-detail");
+function stateLabel(s){return s==="available"?"AVAILABLE":s==="preview"?"PREVIEW":s==="disabled"?"DISABLED":"PLANNED";}
+function renderTools(){
+ const q=(search.value||"").toLowerCase().trim();
+ const items=allTools.filter(t=>(activeFilter==="all"||t.category===activeFilter)&&(!q||(t.name+" "+t.description+" "+t.category).toLowerCase().includes(q)));
+ grid.innerHTML="";
+ items.forEach(t=>{
+  const b=document.createElement("button");b.type="button";b.className="module";b.dataset.tool=t.id;
+  const head=document.createElement("span");head.className="module-head";
+  const ico=document.createElement("span");ico.className="module-icon";ico.textContent=toolIcons[t.id]||"✧";
+  const st=document.createElement("span");st.className="module-state "+t.status;st.textContent=stateLabel(t.status);
+  head.append(ico,st);
+  const name=document.createElement("b");name.textContent=t.name;
+  const desc=document.createElement("small");desc.textContent=t.description;
+  b.append(head,name,desc);b.addEventListener("click",()=>showTool(t));grid.appendChild(b);
+ });
+ $("tool-count").textContent=items.length+" MODULES · "+allTools.filter(t=>t.status==="available").length+" READY";
+ if(!items.length){const empty=document.createElement("p");empty.className="catalog-note";empty.textContent="No modules match this search.";grid.appendChild(empty);}
+}
+function showTool(t){
+ selectedTool=t;$("detail-title").textContent=t.name+" · "+stateLabel(t.status);$("detail-description").textContent=t.description+(t.status==="available"?" This capability is connected to the current assistant provider.":t.status==="preview"?" This feature is available with device/browser limitations.":" This integration is not connected yet.");
+ $("detail-action").textContent=t.status==="available"?"OPEN IN NEXUS CHAT":"ASK NEXUS ABOUT THIS MODULE";
+ detail.classList.add("open");
+}
+$("detail-action").addEventListener("click",()=>{
+ if(!selectedTool)return;
+ setMode("assistant");
+ prompt.value=selectedTool.status==="available"?
+  (selectedTool.id==="nexus-writer"?"Help me write: ":selectedTool.id==="nexus-translator"?"Translate this text: ":""):
+  "Help me plan the integration of "+selectedTool.name+" into QUANT NEXUS. Explain the required API, cost considerations and implementation steps.";
+ prompt.focus();detail.classList.remove("open");
+});
+$("tool-filters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+ activeFilter=b.dataset.filter;$("tool-filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderTools();
+}));
+search.addEventListener("input",renderTools);
+fetch("/api/ai/tools",{headers:{"Accept":"application/json"}}).then(r=>{if(!r.ok)throw new Error("catalog unavailable");return r.json();}).then(data=>{
+ if(!Array.isArray(data.tools))throw new Error("invalid catalogue");
+ allTools=data.tools;renderTools();
+}).catch(()=>{
+ allTools=[
+  {id:"nexus-chat",name:"NEXUS Chat",category:"assistant",status:"available",description:"Core assistant and reasoning."},
+  {id:"nexus-writer",name:"AI Writer",category:"content",status:"available",description:"Writing and content generation."},
+  {id:"nexus-translator",name:"AI Translator",category:"language",status:"available",description:"Multilingual translation."},
+  {id:"voice-input",name:"Voice Input",category:"voice",status:"preview",description:"Browser speech recognition."},
+  {id:"voice-output",name:"Voice Output",category:"voice",status:"preview",description:"Device speech synthesis."}
+ ];renderTools();$("tool-count").textContent="LOCAL FALLBACK · "+allTools.length+" MODULES";
+});
+
 function memoryNote(){try{return memory.checked?localStorage.getItem("qn-memory-note")||"":"";}catch(e){return "";}}
 async function send(){
  const text=prompt.value.trim();if(!text)return;
