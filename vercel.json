@@ -3,6 +3,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
+    "api/ai/nexus.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
     "api/ai/chat.js": {
       "memory": 256,
       "maxDuration": 30
