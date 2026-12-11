@@ -1,9 +1,9 @@
 # Бесплатный пилот фотогенерации MONTEIR AI
 
-FLUX.2 klein через Cloudflare Workers AI, без переноса чата.
+FLUX.2 klein и FLUX.1 Schnell через Cloudflare Workers AI, без переноса чата.
 Маршрут `/api/monteir/free-image` выключен без отдельного разрешения конфигурации.
 В коде нет платных переключений, резервного провайдера и повторов запросов.
-Размер фиксирован: 1024×1024, только текстовый промпт, без загрузки фото.
+Для klein размер фиксирован: 1024×1024. Для Schnell используются размер по умолчанию и 4 шага. Обе модели принимают только текст, без загрузки фото.
 Тестовый лимит — одна попытка владельца в сутки на один процесс; не публичная квота.
 
 До запуска пользователь проверяет, что аккаунт Cloudflare на Workers Free,
@@ -18,3 +18,5 @@ Cloudflare останавливает запросы сверх общей кв�
 - [Модель](https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/)
 - [Формат API](https://developers.cloudflare.com/changelog/post/2026-01-15-flux-2-klein-4b-workers-ai/)
 - [Квота](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+- [FLUX.1 Schnell](https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/)

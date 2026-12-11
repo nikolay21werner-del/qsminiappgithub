@@ -90,3 +90,20 @@ test("photo screen shows a downloadable raster on the mock response and no paid 
  assert.equal(status.textContent,"Изображение готово.");
  URL.revokeObjectURL(out.nodes[0].src);
 });
+
+test("Schnell uses four fixed steps; arbitrary model rejected; cap shared with klein",async t=>{
+ let requests=0;
+ const req=await host(t,{env:cfg,transport:async(url,opts)=>{
+  requests++;
+  assert.match(url, /\/ai\/run\/@cf\/black-forest-labs\/flux-1-schnell$/);
+  assert.equal(opts.headers["Content-Type"],"application/json");
+  assert.deepEqual(JSON.parse(opts.body),{prompt:"Зимний лес",steps:4});
+  return Response.json({success:true,result:{image:png}});
+ }});
+ const body={initData:init(123),prompt:"Зимний лес",steps:99};
+ assert.equal((await req({...body,model:"gpt-image-2"})).status,400);
+ assert.equal(requests,0);
+ assert.equal((await req({...body,model:"schnell"})).status,200);
+ assert.equal((await req({...body,model:"klein"})).status,429);
+ assert.equal(requests,1);
+});

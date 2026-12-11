@@ -1,6 +1,9 @@
 "use strict";
 const { telegramUser, send } = require("../../lib/nexus/media-common");
-const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
+const MODELS = Object.freeze({
+  klein: "@cf/black-forest-labs/flux-2-klein-4b",
+  schnell: "@cf/black-forest-labs/flux-1-schnell"
+});
 const MAX_RESPONSE = 8 * 1024 * 1024;
 
 function create({env=process.env, transport=globalThis.fetch, now=Date.now}={}) {
@@ -34,19 +37,28 @@ function create({env=process.env, transport=globalThis.fetch, now=Date.now}={}) 
     if (id !== owner) return send(res, 403, { error: "owner_only" });
     const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
     if (!prompt || Array.from(prompt).length > 600) return send(res, 400, {error:"invalid_prompt"});
+    const model = body.model ?? "klein";
+    if (typeof model !== "string" || !Object.hasOwn(MODELS, model))
+      return send(res, 400, {error:"invalid_model"});
     if (busy) return send(res, 429, {error:"request_in_progress"});
     const today = new Date(time).toISOString().slice(0, 10);
     if (day !== today) { day = today; used = false; }
     if (used) return send(res, 429, {error:"pilot_limit"});
     used = busy = true;
     try {
-      const form = new FormData();
-      form.set("prompt", prompt);
-      form.set("width", "1024");
-      form.set("height", "1024");
-      const response = await transport("https://api.cloudflare.com/client/v4/accounts/" + account + "/ai/run/" + MODEL, {
-        method:"POST", headers:{Authorization:"Bearer " + token, Accept:"application/json"},
-        body:form, redirect:"error", signal:AbortSignal.timeout(25000)
+      const headers = {Authorization:"Bearer " + token, Accept:"application/json"};
+      let payload;
+      if (model === "schnell") {
+        headers["Content-Type"] = "application/json";
+        payload = JSON.stringify({prompt, steps:4});
+      } else {
+        payload = new FormData();
+        payload.set("prompt", prompt);
+        payload.set("width", "1024");
+        payload.set("height", "1024");
+      }
+      const response = await transport("https://api.cloudflare.com/client/v4/accounts/" + account + "/ai/run/" + MODELS[model], {
+        method:"POST", headers, body:payload, redirect:"error", signal:AbortSignal.timeout(25000)
       });
       if (!response.ok) {
         await response.body?.cancel().catch(() => {});
