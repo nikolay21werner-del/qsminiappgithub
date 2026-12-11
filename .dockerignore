@@ -14,5 +14,7 @@
 !assets/**
 !gallery-parts/
 !gallery-parts/**
+!scripts/
+!scripts/prune-monteir-gallery.cjs
 **/.env*
 **/.git*

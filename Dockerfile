@@ -1,7 +1,9 @@
 FROM node:24-bookworm-slim AS media
 WORKDIR /gallery
 COPY gallery-parts /parts
-RUN cat /parts/gallery-*.part | tar -xf - -C /gallery
+COPY scripts/prune-monteir-gallery.cjs /prune-monteir-gallery.cjs
+RUN cat /parts/gallery-*.part | tar -xf - -C /gallery && \
+    node /prune-monteir-gallery.cjs /gallery/monteir-gallery
 
 FROM node:24-bookworm-slim
 WORKDIR /app
