@@ -13,6 +13,7 @@ COPY --chown=node:node api ./api
 COPY --chown=node:node lib ./lib
 COPY --chown=node:node assets ./assets
 COPY --from=media --chown=node:node /gallery/monteir-gallery ./assets/monteir-gallery
+COPY --chown=node:node gallery-overrides ./assets/monteir-gallery
 USER node
 EXPOSE 3000
 CMD ["node", "timeweb-server.cjs"]

@@ -14,6 +14,8 @@
 !assets/**
 !gallery-parts/
 !gallery-parts/**
+!gallery-overrides/
+!gallery-overrides/**
 !scripts/
 !scripts/prune-monteir-gallery.cjs
 **/.env*

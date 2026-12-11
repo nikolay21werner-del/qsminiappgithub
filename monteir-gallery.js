@@ -8,7 +8,7 @@ const prefix="/assets/monteir-gallery/";
 const sources=new Set(["matrix","goddess"]);
 let catalogue=null, kind="photo", visible=24, inflight=false;
 const valid=i=>i&&sources.has(i.source)&&/^[1-9]\d{0,7}-[1-9]\d{0,2}$/.test(i.id)&&["photo","video"].includes(i.kind);
-function mediaPath(i,poster=false){return prefix+i.source+"/"+i.id+(poster&&i.kind==="video"?"-poster.webp":i.kind==="video"?".mp4":".webp");}
+function mediaPath(i,poster=false){return prefix+i.source+"/"+i.id+(poster&&i.kind==="video"?"-poster.webp":i.kind==="video"?".mp4":".webp?v=4");}
 function open(i,from){
  opener=from;
  const image=i.kind==="photo";
