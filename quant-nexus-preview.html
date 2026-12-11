@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071014">
+<title>QUANT NEXUS — QUANTSIGNAL AI</title>
+<style>
+:root{color-scheme:dark;--bg:#071014;--panel:#101c20;--panel2:#142329;--line:rgba(85,224,212,.18);--teal:#55e0d4;--gold:#e4b45c;--muted:#91a5a8;--white:#f4fbfa}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 75% -8%,rgba(38,155,148,.22),transparent 42%),var(--bg)}
+button,textarea,input{font:inherit}button{cursor:pointer}#app{min-height:100dvh;max-width:620px;margin:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:rgba(7,16,20,.92);backdrop-filter:blur(16px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#174346,#102328);border:1px solid var(--line);display:grid;place-items:center;color:var(--teal);font-size:20px;font-weight:900;box-shadow:0 0 25px rgba(85,224,212,.12)}.brand strong{display:block;font-size:12px;letter-spacing:1.6px}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:1.4px;margin-top:3px}
+.pill{font-size:9px;color:var(--teal);border:1px solid var(--line);border-radius:20px;padding:7px 10px;background:rgba(85,224,212,.06);font-weight:800;letter-spacing:.7px}
+main{padding:18px 15px 34px;flex:1}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--teal);font-weight:900}.hero{padding:9px 2px 17px}.hero h1{font-size:30px;line-height:1.08;letter-spacing:-1px;margin:9px 0}.hero p{font-size:12px;line-height:1.6;color:var(--muted);margin:0;max-width:440px}
+.core{border:1px solid var(--line);border-radius:21px;padding:17px;background:linear-gradient(140deg,rgba(24,66,68,.82),rgba(12,26,31,.96));position:relative;overflow:hidden}.core:after{content:"";position:absolute;width:170px;height:170px;right:-80px;top:-95px;border:1px solid rgba(85,224,212,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(85,224,212,.035),0 0 0 38px rgba(85,224,212,.025)}.core-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.orb{width:48px;height:48px;border-radius:50%;border:1px solid rgba(85,224,212,.45);display:grid;place-items:center;color:var(--teal);font-size:20px;box-shadow:0 0 24px rgba(85,224,212,.15),inset 0 0 18px rgba(85,224,212,.09)}.core h2{font-size:17px;margin:0 0 4px}.core .sub{font-size:10px;color:#a8c4c2}.core p{font-size:11px;line-height:1.5;color:#b5c9c8;max-width:340px;position:relative;z-index:1;margin:13px 0 0}
+.section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section strong{font-size:12px;letter-spacing:.8px}.section span{font-size:9px;color:var(--muted)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode{padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,.08);background:var(--panel);color:var(--white);text-align:left}.mode.active{border-color:rgba(85,224,212,.5);background:rgba(85,224,212,.08)}.mode b{display:block;font-size:11px;margin-bottom:4px}.mode small{display:block;color:var(--muted);font-size:9px;line-height:1.4}
+.chat{border:1px solid rgba(255,255,255,.08);background:rgba(13,25,30,.88);border-radius:18px;padding:12px;margin-top:12px}.chat-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px;border-bottom:1px solid rgba(255,255,255,.06)}.chat-head b{font-size:11px}.live{font-size:9px;color:var(--teal)}.log{display:flex;flex-direction:column;gap:9px;min-height:145px;max-height:42dvh;overflow:auto;padding:12px 0}.bubble{max-width:90%;padding:11px 12px;border-radius:14px;font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.ai{align-self:flex-start;background:#14272c;border:1px solid rgba(85,224,212,.12)}.bubble.user{align-self:flex-end;background:#17413f}.compose{display:flex;gap:7px;align-items:flex-end}.compose textarea{min-width:0;flex:1;min-height:46px;max-height:120px;resize:vertical;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#091519;color:var(--white);padding:12px;font-size:12px;outline:none}.compose textarea:focus{border-color:rgba(85,224,212,.5)}.send,.mic{height:46px;min-width:44px;border-radius:12px;border:0;background:linear-gradient(110deg,var(--teal),#35b9b1);color:#062021;font-weight:900}.mic{background:rgba(85,224,212,.09);border:1px solid var(--line);color:var(--teal);font-size:16px}.mic.listening{background:rgba(228,180,92,.14);border-color:var(--gold);color:var(--gold)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{border:1px solid rgba(255,255,255,.07);background:var(--panel);border-radius:14px;padding:12px;text-align:left;color:var(--white)}.tile b{display:block;font-size:10px;margin:0 0 4px}.tile small{font-size:9px;color:var(--muted);line-height:1.4}
+.settings{border:1px solid rgba(255,255,255,.07);border-radius:15px;background:var(--panel);padding:13px}#memory-note{width:100%;min-height:68px;resize:vertical;margin-top:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#091519;color:var(--white);padding:10px;font:inherit;font-size:11px;line-height:1.45}#save-memory{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:rgba(85,224,212,.08);color:var(--teal);padding:8px 11px;font-size:10px;font-weight:800}.setting{display:flex;justify-content:space-between;align-items:center;gap:12px}.setting b{font-size:10px}.setting small{display:block;font-size:9px;color:var(--muted);margin-top:4px;line-height:1.4}.switch{appearance:none;width:38px;height:22px;border-radius:20px;background:#34474a;position:relative;flex-shrink:0;outline:none}.switch:checked{background:#238f88}.switch:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:white;transition:.18s}.switch:checked:before{transform:translateX(16px)}
+.status{font-size:10px;color:var(--gold);min-height:17px;margin-top:8px}.notice{font-size:9px;color:var(--muted);line-height:1.5;margin:12px 2px}.footer{font-size:9px;color:#6f8588;text-align:center;padding:12px}
+
+.catalog-tools{display:flex;flex-direction:column;gap:10px}
+.catalog-top{display:flex;gap:8px;align-items:center}
+.catalog-search{width:100%;min-width:0;border:1px solid rgba(255,255,255,.1);background:#091519;color:var(--white);border-radius:11px;padding:11px;font-size:11px;outline:none}
+.catalog-search:focus{border-color:rgba(85,224,212,.5)}
+.filters{display:flex;gap:6px;overflow:auto;padding:2px 0 5px;scrollbar-width:none}
+.filter{white-space:nowrap;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:7px 10px;background:var(--panel);color:var(--muted);font-size:9px}
+.filter.active{border-color:var(--teal);color:var(--teal);background:rgba(85,224,212,.08)}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.module{min-height:116px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(145deg,#132329,#0c171b);border-radius:14px;padding:12px;text-align:left;color:var(--white);display:flex;flex-direction:column;gap:7px}
+.module:active{transform:scale(.985)}
+.module-head{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.module-icon{font-size:17px;color:var(--teal)}
+.module-state{font-size:7px;letter-spacing:.5px;border-radius:12px;padding:4px 6px;background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}
+.module-state.available{color:var(--teal);background:rgba(85,224,212,.1)}
+.module-state.preview{color:var(--gold);background:rgba(228,180,92,.1)}
+.module b{font-size:10px}
+.module small{font-size:9px;line-height:1.45;color:var(--muted)}
+.module-detail{display:none;border:1px solid var(--line);border-radius:14px;padding:13px;background:#102126}
+.module-detail.open{display:block}
+.module-detail h3{font-size:13px;margin:0 0 6px}
+.module-detail p{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.module-detail button{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:rgba(85,224,212,.08);color:var(--teal);font-size:9px;font-weight:800}
+.catalog-note{font-size:9px;color:var(--muted);line-height:1.5}
+.catalog-count{font-size:9px;color:var(--muted);text-align:right}
+\n@media(min-width:620px){body{padding:16px 0}#app{min-height:calc(100dvh - 32px);border:1px solid rgba(255,255,255,.06);border-radius:22px;overflow:hidden}}
+
+/* QUANT NEXUS — premium product design layer */
+:root{
+ --bg:#070b0e;--panel:#0d1519;--panel2:#111e23;--line:rgba(132,170,174,.16);
+ --teal:#5ce1d2;--gold:#e5b65e;--muted:#91a3a8;--white:#f2f7f7;
+ --surface:rgba(14,24,29,.88);--hairline:rgba(255,255,255,.075);
+}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{
+ background:
+  radial-gradient(ellipse at 82% -8%,rgba(38,164,154,.16),transparent 38%),
+  radial-gradient(ellipse at 0% 40%,rgba(194,139,62,.055),transparent 32%),
+  linear-gradient(180deg,#070b0e 0%,#080e12 100%);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;
+ background-image:linear-gradient(rgba(144,184,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(144,184,184,.07) 1px,transparent 1px);
+ background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 68%);
+}
+#app{position:relative;z-index:1;max-width:760px}
+header{
+ height:72px;padding:0 22px;background:rgba(7,11,14,.82);
+ border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(22px);
+}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#163d3d,#0c1a20);border:1px solid rgba(92,225,210,.32);box-shadow:0 5px 22px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)}
+.brand strong{font-size:11px;letter-spacing:1.9px}.brand small{font-size:8px;letter-spacing:1.65px}
+.pill{border-radius:8px;padding:7px 9px;font-size:8px;letter-spacing:1px;background:rgba(92,225,210,.055)}
+main{padding:25px 22px 42px}
+.hero{padding:10px 1px 18px}
+.eyebrow{font-size:8px;letter-spacing:2.5px}
+.hero h1{font-size:clamp(34px,7vw,46px);letter-spacing:-1.9px;line-height:1.03;margin:13px 0 10px;font-weight:760}
+.hero p{font-size:12px;line-height:1.75;max-width:490px;color:#9aabad}
+.quick-nav{display:flex;gap:7px;overflow-x:auto;padding:2px 0 18px;scrollbar-width:none}
+.quick-nav a{flex:0 0 auto;text-decoration:none;color:#9baeb0;font-size:8px;font-weight:800;letter-spacing:1.1px;padding:9px 11px;border:1px solid rgba(255,255,255,.075);border-radius:8px;background:rgba(13,22,26,.76)}
+.quick-nav a:first-child{color:var(--teal);border-color:rgba(92,225,210,.25);background:rgba(92,225,210,.055)}
+.core{
+ border:1px solid rgba(92,225,210,.24);border-radius:18px;padding:19px;
+ background:linear-gradient(125deg,rgba(17,54,55,.86),rgba(12,24,29,.96) 62%,rgba(22,28,30,.96));
+ box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.055);
+}
+.core:after{width:210px;height:210px;right:-110px;top:-135px;border-color:rgba(92,225,210,.2);box-shadow:0 0 0 24px rgba(92,225,210,.03),0 0 0 52px rgba(92,225,210,.018)}
+.orb{width:50px;height:50px;border-radius:15px;background:rgba(92,225,210,.075);font-size:22px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 25px rgba(92,225,210,.08)}
+.core h2{font-size:16px;letter-spacing:.3px}.core .sub{font-size:8px;letter-spacing:1.25px}
+.core p{font-size:11px;line-height:1.7;color:#b1c2c2;max-width:420px}
+.section{margin:25px 1px 11px}
+.section strong{font-size:9px;letter-spacing:1.45px}.section span{font-size:8px;letter-spacing:.7px}
+.modes{gap:9px}
+.mode{padding:14px;border-radius:12px;background:rgba(13,22,26,.86);border-color:rgba(255,255,255,.075);transition:border-color .18s,background .18s,transform .18s}
+.mode:active{transform:translateY(1px)}
+.mode.active{border-color:rgba(92,225,210,.42);background:linear-gradient(135deg,rgba(29,82,78,.28),rgba(13,24,28,.96));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.mode b{font-size:9px;letter-spacing:.8px}.mode small{font-size:9px;line-height:1.55;margin-top:3px}
+.chat{border:1px solid rgba(255,255,255,.085);background:rgba(11,19,23,.94);border-radius:16px;padding:14px;box-shadow:0 15px 40px rgba(0,0,0,.16)}
+.chat-head{padding:2px 1px 12px}.chat-head b{font-size:9px;letter-spacing:1px}.live{font-size:8px;letter-spacing:.4px}
+.log{min-height:160px;padding:14px 0;gap:10px}
+.bubble{font-size:11px;line-height:1.7;border-radius:12px;padding:11px 13px}
+.bubble.ai{background:#101f23;border-color:rgba(92,225,210,.12)}
+.bubble.user{background:linear-gradient(135deg,#164541,#123633);border:1px solid rgba(92,225,210,.12)}
+.compose{gap:8px}
+.compose textarea{border-radius:10px;background:#080f13;border-color:rgba(255,255,255,.1);font-size:11px;min-height:46px}
+.compose textarea:focus{border-color:rgba(92,225,210,.48);box-shadow:0 0 0 3px rgba(92,225,210,.06)}
+.send{min-width:46px;border-radius:10px;background:linear-gradient(135deg,#6ce8d7,#3bb8ae);box-shadow:0 5px 18px rgba(60,190,177,.15)}
+.mic{border-radius:10px}
+.catalog-tools{gap:11px}
+.catalog-search{background:#0a1216;border-radius:10px;padding:12px 13px;font-size:10px}
+.filter{border-radius:7px;padding:8px 10px;font-size:8px;letter-spacing:.5px;background:#0d171b}
+.filter.active{background:rgba(92,225,210,.08);border-color:rgba(92,225,210,.48)}
+.module-grid{gap:9px}
+.module{min-height:122px;border-radius:12px;padding:13px;background:linear-gradient(145deg,rgba(17,29,34,.98),rgba(11,19,23,.98));border-color:rgba(255,255,255,.075);transition:transform .18s,border-color .18s,background .18s}
+.module:active{transform:scale(.985);border-color:rgba(92,225,210,.28)}
+.module-icon{font-size:16px}.module-state{font-size:7px;letter-spacing:.7px;border-radius:5px;padding:4px 6px}
+.module b{font-size:10px;letter-spacing:.1px}.module small{font-size:9px;line-height:1.55}
+.module-detail{border-radius:12px;background:#0e1b20;border-color:rgba(92,225,210,.2);padding:15px}
+.module-detail h3{font-size:12px;letter-spacing:.2px}.module-detail p{font-size:10px;line-height:1.65}
+.module-detail button,#save-memory{border-radius:8px;letter-spacing:.6px}
+.settings{border-radius:13px;background:rgba(13,22,26,.9);border-color:rgba(255,255,255,.08);padding:15px}
+.setting b{font-size:10px;letter-spacing:.2px}.setting small{font-size:9px;line-height:1.55}
+#memory-note{border-radius:9px;background:#080f13;font-size:10px;line-height:1.6}
+#save-memory{padding:9px 12px;font-size:8px;letter-spacing:.8px}
+.notice{font-size:9px;line-height:1.7;color:#829498;margin-top:16px}
+.footer{font-size:8px;letter-spacing:1.5px;padding:18px 10px;color:#718487}
+@media(min-width:620px){
+ body{padding:18px 0}
+ #app{min-height:calc(100dvh - 36px);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;box-shadow:0 25px 90px rgba(0,0,0,.38)}
+ main{padding:30px 28px 44px}
+ .hero{padding-top:14px}
+ .modes{grid-template-columns:1fr 1fr}
+ .module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:390px){
+ header{padding:0 15px}main{padding:20px 14px 34px}.hero h1{font-size:32px}
+ .core{padding:16px}.mode{padding:11px}.module-grid{gap:7px}.module{padding:10px;min-height:116px}
+}
+
+
+/* QUANTSIGNAL AI — signature luxury terminal UI */
+:root{
+ --bg:#05090c;--panel:#0b1418;--panel2:#101e22;--teal:#66ead9;--gold:#e8bd70;
+ --line:rgba(102,234,217,.19);--white:#f5faf9;--muted:#91a5a7;
+}
+body{
+ background:
+  radial-gradient(ellipse 75% 34% at 50% -8%,rgba(54,179,164,.22),transparent 72%),
+  radial-gradient(ellipse 48% 28% at 100% 34%,rgba(191,142,67,.075),transparent 70%),
+  #05090c;
+}
+body:before{opacity:.105;background-size:48px 48px}
+header{
+ height:70px;border-bottom-color:rgba(255,255,255,.055);
+ background:rgba(5,9,12,.84);box-shadow:0 10px 35px rgba(0,0,0,.13);
+}
+.mark{
+ position:relative;overflow:hidden;border-radius:13px;
+ background:linear-gradient(145deg,#174c49 0%,#0b2025 75%);
+ border:1px solid rgba(102,234,217,.36);
+ box-shadow:0 0 0 4px rgba(102,234,217,.035),0 8px 26px rgba(0,0,0,.28);
+}
+.mark:after{content:"";position:absolute;inset:1px;border-radius:11px;border-top:1px solid rgba(255,255,255,.18);pointer-events:none}
+.pill{border-color:rgba(232,189,112,.25);color:#e8c783;background:rgba(232,189,112,.065)}
+main{padding-top:27px}
+.hero{position:relative;padding:14px 2px 22px;overflow:hidden}
+.hero:after{
+ content:"";position:absolute;right:-24px;top:5px;width:132px;height:132px;border-radius:50%;
+ border:1px solid rgba(102,234,217,.11);box-shadow:0 0 0 17px rgba(102,234,217,.025),0 0 0 36px rgba(102,234,217,.018);
+ pointer-events:none;
+}
+.hero .eyebrow{display:flex;align-items:center;gap:8px}
+.hero .eyebrow:before{content:"";width:19px;height:1px;background:var(--gold);display:inline-block}
+.hero h1{max-width:510px;font-size:clamp(36px,8vw,49px);line-height:1.02;letter-spacing:-2.2px;margin:15px 0 12px}
+.hero p{max-width:430px;color:#a1b0b2;font-size:12px;line-height:1.8}
+.quick-nav{
+ position:sticky;top:72px;z-index:4;padding:8px;margin:0 0 17px;
+ border:1px solid rgba(255,255,255,.07);border-radius:12px;
+ background:rgba(9,16,20,.82);backdrop-filter:blur(18px);
+ box-shadow:0 10px 28px rgba(0,0,0,.17);
+}
+.quick-nav a{flex:1;text-align:center;padding:10px 8px;border-radius:7px;font-size:8px;letter-spacing:1px}
+.quick-nav a:first-child{background:linear-gradient(135deg,rgba(102,234,217,.13),rgba(102,234,217,.035));border-color:rgba(102,234,217,.23)}
+.core{
+ border-radius:17px;padding:20px;
+ border:1px solid rgba(102,234,217,.25);
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(102,234,217,.12),transparent 47%),
+  linear-gradient(135deg,#102d2d 0%,#0b171c 62%,#11191b 100%);
+ box-shadow:0 20px 50px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+}
+.core:after{border-color:rgba(232,189,112,.16);box-shadow:0 0 0 23px rgba(232,189,112,.025),0 0 0 48px rgba(102,234,217,.02)}
+.orb{border-radius:14px;background:linear-gradient(145deg,rgba(102,234,217,.15),rgba(102,234,217,.035));border-color:rgba(102,234,217,.35);color:#a1fff1}
+.core h2{letter-spacing:.8px;font-size:15px}
+.core .sub{color:#b4d2ce;letter-spacing:1.4px;font-size:8px}
+.section{margin-top:27px;margin-bottom:12px}
+.section strong{color:#dbe8e6;font-size:9px;letter-spacing:1.6px}
+.section span{color:#83979a;font-size:8px;letter-spacing:1px}
+.mode,.module,.settings,.chat{box-shadow:0 10px 28px rgba(0,0,0,.13)}
+.mode{border-radius:11px}
+.mode.active{box-shadow:inset 0 1px rgba(255,255,255,.06),0 7px 22px rgba(30,151,140,.07)}
+.chat{border-radius:15px;padding:14px;background:linear-gradient(155deg,rgba(14,24,29,.97),rgba(8,15,19,.98))}
+.chat-head b{letter-spacing:1.25px}
+.live{color:#82ead8}
+.bubble.ai{background:linear-gradient(145deg,#122329,#0e1b20);border-color:rgba(102,234,217,.14)}
+.bubble.user{background:linear-gradient(135deg,#1b514b,#123b38);border-color:rgba(102,234,217,.18)}
+.compose textarea{background:#070e12;border-color:rgba(255,255,255,.085)}
+.send{background:linear-gradient(135deg,#79f0df,#42c6b8);box-shadow:0 5px 20px rgba(72,203,188,.18)}
+.mic{background:rgba(102,234,217,.055)}
+.catalog-search{background:#080f13;border-color:rgba(255,255,255,.09)}
+.filter{background:#0b1418;border-radius:7px}
+.filter.active{color:#9df6e9;border-color:rgba(102,234,217,.5);background:rgba(102,234,217,.09)}
+.module{
+ position:relative;overflow:hidden;min-height:126px;border-radius:12px;
+ background:linear-gradient(145deg,rgba(18,31,36,.98),rgba(9,16,20,.99));
+ border-color:rgba(255,255,255,.075);padding:14px;
+}
+.module:after{content:"";position:absolute;right:-25px;bottom:-38px;width:88px;height:88px;border-radius:50%;border:1px solid rgba(102,234,217,.075);box-shadow:0 0 0 12px rgba(102,234,217,.018);pointer-events:none}
+.module:active{border-color:rgba(102,234,217,.38);transform:translateY(1px)}
+.module-icon{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:7px;background:rgba(102,234,217,.075);border:1px solid rgba(102,234,217,.11)}
+.module-state{border:1px solid rgba(255,255,255,.055)}
+.module-state.available{border-color:rgba(102,234,217,.15);color:#8ce9d9}
+.module-state.preview{border-color:rgba(232,189,112,.17);color:#e8c783}
+.module b{font-size:10px;letter-spacing:.2px}
+.module small{max-width:95%;line-height:1.6}
+.module-detail{background:linear-gradient(145deg,#102329,#0b171b)}
+.settings{background:linear-gradient(145deg,#101c21,#0b1418)}
+.switch:checked{background:#2c9f94}
+#save-memory{background:rgba(102,234,217,.075);border-color:rgba(102,234,217,.24);color:#8ff2e4}
+.notice{border-left:2px solid rgba(232,189,112,.4);padding-left:10px}
+.footer{letter-spacing:2px;color:#718a8d}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid rgba(102,234,217,.65);outline-offset:3px}
+@media(max-width:390px){
+ main{padding-left:14px;padding-right:14px}
+ .hero h1{font-size:34px}
+ .quick-nav{gap:4px;padding:6px}
+ .quick-nav a{font-size:7px;padding:9px 5px}
+ .core{padding:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mark,.orb{animation:qnGlow 5s ease-in-out infinite alternate}
+ @keyframes qnGlow{from{box-shadow:0 0 0 rgba(102,234,217,0)}to{box-shadow:0 0 26px rgba(102,234,217,.12)}}
+}
+
+
+/* QUANT NEXUS — OBSCURA / cinematic luxury interface */
+:root{
+ --bg:#07070b;--panel:#111117;--panel2:#181821;--line:rgba(193,170,255,.2);
+ --teal:#b49aff;--gold:#e7c58c;--muted:#a19eae;--white:#faf8ff;
+ --surface:rgba(18,17,26,.9);--hairline:rgba(255,255,255,.085);
+}
+html{background:#07070b}
+body{
+ color:var(--white);
+ background:
+  radial-gradient(ellipse 75% 38% at 50% -10%,rgba(119,78,221,.32),transparent 72%),
+  radial-gradient(ellipse 55% 40% at 100% 52%,rgba(181,139,92,.08),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 0% 85%,rgba(87,58,150,.13),transparent 72%),
+  #07070b;
+}
+body:before{
+ opacity:.12;background-image:linear-gradient(rgba(190,177,225,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(190,177,225,.09) 1px,transparent 1px);
+ background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 20%,black,transparent 78%);
+}
+#app{max-width:780px}
+header{
+ height:72px;background:rgba(7,7,11,.76);border-bottom:1px solid rgba(255,255,255,.075);
+ backdrop-filter:blur(26px);padding:0 22px;
+}
+.mark{
+ width:42px;height:42px;border-radius:14px;color:#fff;font-size:22px;
+ background:linear-gradient(145deg,#9c7cff,#51318e 55%,#211631);
+ border:1px solid rgba(220,204,255,.45);
+ box-shadow:0 0 35px rgba(145,105,255,.28),inset 0 1px rgba(255,255,255,.35);
+}
+.brand strong{font-size:11px;letter-spacing:2.2px}.brand small{font-size:8px;letter-spacing:1.7px;color:#a6a0b7}
+.pill{color:#e7c58c;border-color:rgba(231,197,140,.28);background:rgba(231,197,140,.065);letter-spacing:1.2px}
+main{padding:25px 22px 44px}
+.hero{
+ min-height:350px;display:flex;flex-direction:column;justify-content:center;
+ padding:38px 4px 35px;isolation:isolate;overflow:hidden;
+}
+.hero:before{
+ content:"Q";position:absolute;z-index:-1;right:-5px;top:3px;
+ font-family:Georgia,serif;font-size:clamp(250px,55vw,410px);font-weight:400;line-height:1;
+ color:transparent;-webkit-text-stroke:1px rgba(211,190,255,.18);
+ text-shadow:0 0 70px rgba(144,102,255,.12);
+ transform:rotate(-13deg);pointer-events:none;
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;right:5%;top:12%;width:210px;height:210px;border-radius:50%;
+ border:1px solid rgba(196,172,255,.26);
+ box-shadow:0 0 0 14px rgba(170,139,255,.035),0 0 0 33px rgba(170,139,255,.025),inset 0 0 48px rgba(153,115,255,.09);
+ animation:obscuraOrbit 18s linear infinite;
+}
+@keyframes obscuraOrbit{to{transform:rotate(360deg)}}
+.hero .eyebrow{font-size:8px;letter-spacing:3px;color:#c5afff}
+.hero .eyebrow:before{content:"";display:inline-block;width:25px;height:1px;background:var(--gold);vertical-align:middle;margin-right:9px}
+.hero h1{
+ position:relative;max-width:560px;font-size:clamp(42px,10vw,66px);
+ line-height:.98;letter-spacing:-3px;font-weight:720;margin:18px 0 16px;
+ text-shadow:0 8px 40px rgba(0,0,0,.4);
+}
+.hero h1 span{
+ background:linear-gradient(105deg,#fff 5%,#d4c3ff 42%,#9b78f4 75%,#e6c58e 105%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:390px;font-size:12px;line-height:1.85;color:#b1adbd}
+.quick-nav{
+ position:sticky;top:72px;z-index:5;display:flex;gap:7px;padding:8px;margin:0 0 18px;
+ border:1px solid rgba(255,255,255,.09);border-radius:13px;
+ background:rgba(13,12,19,.78);backdrop-filter:blur(24px);
+ box-shadow:0 15px 40px rgba(0,0,0,.22);
+}
+.quick-nav a{flex:1;text-align:center;padding:11px 6px;border-radius:8px;text-decoration:none;color:#b7b1c6;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.quick-nav a:first-child{color:#fff;border-color:rgba(188,162,255,.35);background:linear-gradient(120deg,rgba(139,100,232,.25),rgba(139,100,232,.06))}
+.core{
+ position:relative;overflow:hidden;border-radius:19px;padding:21px;
+ border:1px solid rgba(192,169,255,.28);
+ background:
+  radial-gradient(ellipse at 88% 12%,rgba(153,112,255,.23),transparent 45%),
+  linear-gradient(130deg,rgba(39,29,60,.98),rgba(17,16,24,.98) 62%,rgba(25,21,30,.98));
+ box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12);
+}
+.core:after{width:230px;height:230px;right:-120px;top:-150px;border-color:rgba(222,207,255,.25);box-shadow:0 0 0 22px rgba(175,144,255,.045),0 0 0 48px rgba(175,144,255,.025)}
+.orb{
+ width:54px;height:54px;border-radius:17px;color:#fff;font-size:24px;
+ background:linear-gradient(145deg,#a68aff,#583a9c);border:1px solid rgba(255,255,255,.35);
+ box-shadow:0 0 34px rgba(151,111,255,.28),inset 0 1px rgba(255,255,255,.35);
+}
+.core h2{font-size:16px;letter-spacing:1.1px}.core .sub{font-size:8px;letter-spacing:1.6px;color:#d0c0f6}
+.core p{color:#c3bdce;font-size:11px;line-height:1.8}
+.section{margin:29px 1px 12px}
+.section strong{font-size:9px;letter-spacing:1.8px;color:#e9e4f2}
+.section span{font-size:8px;letter-spacing:1px;color:#928ba1}
+.mode,.chat,.settings{box-shadow:0 14px 40px rgba(0,0,0,.2)}
+.mode{
+ border-radius:13px;background:linear-gradient(145deg,#17151f,#101016);
+ border-color:rgba(255,255,255,.09);padding:15px;
+}
+.mode.active{
+ border-color:rgba(180,151,255,.55);
+ background:linear-gradient(135deg,rgba(94,64,158,.32),rgba(19,17,27,.98));
+ box-shadow:inset 0 1px rgba(255,255,255,.1),0 10px 28px rgba(110,77,190,.12);
+}
+.mode b{font-size:9px;letter-spacing:1px}.mode small{font-size:9px;line-height:1.6;color:#aaa4b7}
+.chat{border-radius:17px;padding:15px;background:linear-gradient(145deg,rgba(19,18,26,.98),rgba(10,10,15,.98));border-color:rgba(255,255,255,.09)}
+.chat-head b{font-size:9px;letter-spacing:1.4px}.live{color:#c0a5ff}
+.bubble.ai{background:linear-gradient(145deg,#211b2e,#15131c);border-color:rgba(185,158,255,.17)}
+.bubble.user{background:linear-gradient(135deg,#6345a2,#3a2a60);border:1px solid rgba(215,195,255,.2)}
+.compose textarea{background:#0b0a10;border-color:rgba(255,255,255,.1)}
+.compose textarea:focus{border-color:rgba(180,151,255,.6);box-shadow:0 0 0 3px rgba(153,112,255,.09)}
+.send{background:linear-gradient(135deg,#c2aaff,#8963dc);color:#171020;box-shadow:0 6px 22px rgba(140,101,220,.25)}
+.mic{background:rgba(175,145,255,.08);border-color:rgba(175,145,255,.25);color:#c5afff}
+.catalog-search{background:#0e0d14;border-color:rgba(255,255,255,.1)}
+.filter{background:#15131c;border-color:rgba(255,255,255,.09);border-radius:8px}
+.filter.active{color:#e2d5ff;background:rgba(144,106,223,.16);border-color:rgba(183,155,255,.5)}
+.module{
+ position:relative;overflow:hidden;min-height:128px;border-radius:14px;padding:14px;
+ background:linear-gradient(145deg,rgba(27,24,36,.98),rgba(13,12,18,.99));
+ border:1px solid rgba(255,255,255,.085);box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.module:after{content:"";position:absolute;width:100px;height:100px;right:-43px;bottom:-48px;border-radius:50%;border:1px solid rgba(188,160,255,.15);box-shadow:0 0 0 13px rgba(188,160,255,.025);pointer-events:none}
+.module:active{border-color:rgba(188,160,255,.55);transform:scale(.987)}
+.module-icon{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;color:#d8c8ff;background:rgba(153,112,255,.13);border:1px solid rgba(183,155,255,.2)}
+.module-state{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.045)}
+.module-state.available{color:#c5afff;border-color:rgba(183,155,255,.23);background:rgba(153,112,255,.09)}
+.module-state.preview{color:#e7c58c;border-color:rgba(231,197,140,.22)}
+.module b{font-size:10px;letter-spacing:.3px}.module small{color:#aaa4b5;line-height:1.6}
+.module-detail{background:linear-gradient(145deg,#211b2e,#111017);border-color:rgba(183,155,255,.3);border-radius:14px}
+.module-detail button,#save-memory{color:#dfd1ff;border-color:rgba(183,155,255,.32);background:rgba(153,112,255,.12)}
+.settings{background:linear-gradient(145deg,#191720,#101016);border-color:rgba(255,255,255,.09);border-radius:15px}
+.switch:checked{background:#805bd0}
+#memory-note{background:#0b0a10;border-color:rgba(255,255,255,.1)}
+.notice{border-left:2px solid rgba(231,197,140,.55);padding-left:11px;color:#a29bad}
+.footer{letter-spacing:2px;color:#81798e}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid rgba(188,160,255,.75);outline-offset:3px}
+@media(min-width:620px){.hero{min-height:420px}.hero:after{right:12%;width:260px;height:260px}.module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:390px){main{padding-left:14px;padding-right:14px}.hero{min-height:310px}.hero h1{font-size:39px;letter-spacing:-2px}.hero:before{right:-36px;top:18px}.quick-nav{gap:4px;padding:6px}.quick-nav a{font-size:7px;padding:10px 3px}.core{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.orb{animation:obscuraPulse 4s ease-in-out infinite alternate}@keyframes obscuraPulse{from{filter:brightness(.92)}to{filter:brightness(1.24);box-shadow:0 0 42px rgba(151,111,255,.4)}}}
+
+
+/* QUANT NEXUS — immersive interactive 3D world */
+.nexus-world{position:relative;isolation:isolate;overflow:hidden;min-height:690px;height:min(82svh,820px);margin:0 -22px 24px;border-bottom:1px solid rgba(198,174,255,.2);background:radial-gradient(ellipse at 68% 39%,rgba(104,67,189,.26),transparent 42%),radial-gradient(ellipse at 22% 78%,rgba(158,112,64,.1),transparent 40%),#07060c}
+.nexus-world:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,6,12,.98) 0%,rgba(7,6,12,.8) 34%,rgba(7,6,12,.12) 76%,rgba(7,6,12,.28) 100%),linear-gradient(0deg,#07060c 0%,transparent 25%,transparent 82%,rgba(7,6,12,.55) 100%)}
+.nexus-world:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(196,174,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(196,174,255,.15) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse at 68% 42%,black,transparent 70%)}
+#nexus-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}
+#nexus-canvas:active{cursor:grabbing}
+.world-grid{position:absolute;z-index:0;right:-20%;top:5%;width:90%;height:85%;border:1px solid rgba(179,147,255,.12);border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 0 30px rgba(179,147,255,.018),0 0 0 80px rgba(179,147,255,.012)}
+.world-topline,.world-bottomline{position:absolute;z-index:3;left:25px;right:25px;display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:2px;color:#a8a0b8;font-weight:800}
+.world-topline{top:25px}.world-live{color:#d8c8ff}.world-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c9a7ff;box-shadow:0 0 12px #a77cff;margin-right:7px}
+.world-bottomline{bottom:20px;font-size:7px;letter-spacing:1.5px;color:#777185}
+.world-copy{position:absolute;z-index:3;left:clamp(22px,6vw,58px);bottom:80px;width:min(410px,78%);pointer-events:none}
+.world-copy .eyebrow{font-size:8px;letter-spacing:2.5px;color:#c6aaff}
+.world-copy h1{font-size:clamp(42px,8vw,72px);line-height:.91;letter-spacing:-3.6px;margin:17px 0 14px;font-weight:760;text-shadow:0 8px 40px #000}
+.world-copy h1 span{background:linear-gradient(100deg,#fff 5%,#d7c8ff 48%,#9e7af4 85%,#e6c58e);color:transparent;background-clip:text;-webkit-background-clip:text}
+.world-copy p{max-width:320px;font-size:11px;line-height:1.8;color:#b8b1c6}
+.world-actions{display:flex;gap:9px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}
+.world-actions button{min-height:43px;padding:0 16px;border-radius:7px;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.world-primary{color:#120d1b;border:1px solid rgba(255,255,255,.5);background:linear-gradient(110deg,#f1e8ff,#b69aff 62%,#d9b77f);box-shadow:0 7px 28px rgba(151,111,255,.24)}
+.world-primary b{font-size:14px;margin-left:12px}
+.world-secondary{color:#e5ddf3;border:1px solid rgba(207,187,255,.3);background:rgba(17,14,25,.5);backdrop-filter:blur(15px)}
+.world-orbit-label{position:absolute;z-index:2;display:flex;gap:7px;align-items:center;color:#c6b7e7;font-size:7px;letter-spacing:1.6px;pointer-events:none;text-shadow:0 2px 12px #000}
+.world-orbit-label b{font-size:8px;color:#e5c994}
+.orbit-label-one{right:11%;top:24%}.orbit-label-two{right:5%;top:57%}.orbit-label-three{right:35%;top:13%}
+.world-fallback{position:absolute;z-index:1;right:5%;top:15%;width:min(65vw,480px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
+.fallback-orb{width:53%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(209,187,255,.7);background:radial-gradient(circle at 32% 26%,#bca5ff 0,#6544a6 18%,#1a1328 58%,#09070f 76%);box-shadow:0 0 65px rgba(151,111,255,.42),inset -18px -20px 35px #050409,inset 12px 10px 24px rgba(255,255,255,.25)}
+.fallback-orb:before,.fallback-orb:after{content:"";position:absolute;width:85%;height:28%;border:1px solid rgba(211,190,255,.6);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 25px rgba(166,129,255,.3)}
+.fallback-orb:after{transform:rotate(57deg);width:98%;height:36%;border-color:rgba(221,190,135,.4)}
+.fallback-orb span{font:italic 100px Georgia;color:#e6dcff;text-shadow:0 0 35px #a783ff}
+#nexus-canvas.ready~.world-fallback{display:none}
+@media(max-width:600px){.nexus-world{margin-left:-14px;margin-right:-14px;min-height:690px;height:calc(88svh - 72px);max-height:790px}.world-topline{left:16px;right:16px;top:18px;font-size:7px}.world-bottomline{left:16px;right:16px;font-size:6px}.world-copy{left:20px;bottom:67px;width:82%}.world-copy h1{font-size:clamp(43px,12vw,60px);letter-spacing:-2.7px}.world-copy p{max-width:270px}.world-orbit-label{font-size:6px}.orbit-label-one{right:7%;top:25%}.orbit-label-two{right:3%;top:51%}.orbit-label-three{right:27%;top:14%}.world-fallback{right:-8%;top:16%;width:84vw}.fallback-orb span{font-size:75px}}
+@media(prefers-reduced-motion:reduce){.nexus-world *{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body><div id="app">
+<header><div class="brand"><div class="mark">Q</div><div><strong>QUANTSIGNAL AI</strong><small>INTELLIGENCE ECOSYSTEM</small></div></div><span class="pill">NEXUS · PREVIEW</span></header>
+<main>
+<section class="nexus-world" id="nexus-world" aria-label="Interactive QUANT NEXUS 3D world">
+ <div class="world-grid"></div><canvas id="nexus-canvas" aria-label="Interactive 3D QUANT NEXUS core"></canvas>
+ <div class="world-topline"><span>QUANTSIGNAL AI</span><span class="world-live"><i></i> INTELLIGENCE ONLINE</span></div>
+ <div class="world-copy"><div class="eyebrow">A NEW DIMENSION OF INTELLIGENCE</div><h1>ENTER THE<br><span>QUANTUM ERA.</span></h1><p>Your universe of intelligence, creation and autonomous workflows.</p>
+  <div class="world-actions"><button type="button" class="world-primary" id="enter-nexus">ENTER NEXUS <b>↗</b></button><button type="button" class="world-secondary" id="explore-tools">EXPLORE MODULES</button></div>
+ </div>
+ <div class="world-orbit-label orbit-label-one"><b>01</b><span>THINK</span></div><div class="world-orbit-label orbit-label-two"><b>02</b><span>CREATE</span></div><div class="world-orbit-label orbit-label-three"><b>03</b><span>EVOLVE</span></div>
+ <div class="world-bottomline"><span>DRAG TO EXPLORE</span><span>Q / NEXUS CORE · 3D INTERFACE</span></div>
+ <div class="world-fallback" aria-hidden="true"><div class="fallback-orb"><span>Q</span></div></div>
+</section>
+<nav class="quick-nav" aria-label="Workspace navigation">
+<a href="#nexus-chat">NEXUS CHAT</a><a href="#nexus-tools">AI TOOLS</a><a href="#nexus-memory">MEMORY</a>
+</nav>
+<section class="core"><div class="core-top"><div class="orb">✦</div><div><h2>QUANT NEXUS</h2><div class="sub">THE INTELLIGENCE BEHIND QUANTSIGNAL AI</div></div></div><p>Ready to think with you, help you create and turn complicated requests into clear next steps.</p></section>
+<div class="section"><strong>CHOOSE YOUR WORK MODE</strong><span>CORE EXPERIENCE</span></div>
+<div class="modes"><button class="mode active" data-mode="assistant"><b>✦ AI COMPANION</b><small>Ask, discuss, research and solve.</small></button><button class="mode" data-mode="agent"><b>◈ AGENT MODE</b><small>Break a goal into an actionable plan.</small></button></div>
+<section class="chat" id="nexus-chat"><div class="chat-head"><b id="chat-title">NEXUS / AI COMPANION</b><span class="live" id="service-status">● CHECKING</span></div><div class="log" id="log"><div class="bubble ai">Hello. I'm QUANT NEXUS — the intelligence layer of QUANTSIGNAL AI. Tell me what you want to understand, create or accomplish.</div></div><div class="compose"><button class="mic" id="mic" aria-label="Voice input">⌁</button><textarea id="prompt" rows="1" placeholder="Message QUANT NEXUS..."></textarea><button class="send" id="send" aria-label="Send">↑</button></div><div class="status" id="status"></div></section>
+<div class="section"><strong>AI TOOL UNIVERSE</strong><span>ONE COMMAND CENTER</span></div>
+<div class="catalog-tools" id="nexus-tools">
+ <input class="catalog-search" id="tool-search" type="search" placeholder="Search AI tools and modules..." aria-label="Search AI tools">
+ <div class="filters" id="tool-filters">
+  <button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="assistant">ASSISTANT</button><button class="filter" data-filter="content">CONTENT</button><button class="filter" data-filter="language">LANGUAGE</button><button class="filter" data-filter="creative">CREATIVE</button><button class="filter" data-filter="voice">VOICE</button><button class="filter" data-filter="development">CODE</button><button class="filter" data-filter="research">RESEARCH</button><button class="filter" data-filter="agents">AGENTS</button><button class="filter" data-filter="productivity">PRODUCTIVITY</button><button class="filter" data-filter="automation">AUTOMATION</button><button class="filter" data-filter="connectors">CONNECTORS</button>
+ </div>
+ <div class="catalog-count" id="tool-count">Loading modules…</div>
+ <div class="module-grid" id="module-grid" aria-live="polite">
+  <button class="module" data-tool="nexus-chat"><span class="module-head"><span class="module-icon">✦</span><span class="module-state available">AVAILABLE</span></span><b>NEXUS Chat</b><small>Central assistant and reasoning</small></button>
+  <button class="module" data-tool="nexus-writer"><span class="module-head"><span class="module-icon">✎</span><span class="module-state available">AVAILABLE</span></span><b>AI Writer</b><small>Posts, scripts, emails and ideas</small></button>
+  <button class="module" data-tool="nexus-translator"><span class="module-head"><span class="module-icon">文</span><span class="module-state available">AVAILABLE</span></span><b>AI Translator</b><small>Multilingual translation</small></button>
+ </div>
+ <div class="module-detail" id="module-detail"><h3 id="detail-title">Module</h3><p id="detail-description"></p><button id="detail-action" type="button">OPEN IN NEXUS CHAT</button></div>
+ <p class="catalog-note">Module statuses are loaded from the platform catalogue. Planned tools are shown transparently and are not represented as connected until their integrations are tested.</p>
+</div>
+<div class="section"><strong>PERSONALIZATION</strong><span>YOU CONTROL YOUR DATA</span></div>
+<div class="settings" id="nexus-memory"><div class="setting"><div><b>Local memory</b><small>Save a short preference note on this device for future chats. Off by default.</small></div><input class="switch" id="memory" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div class="setting"><div><b>Read answers aloud</b><small>Use your device's built-in speech voice when available.</small></div><input class="switch" id="speak" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div><b style="font-size:10px">Your memory note</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px;line-height:1.4">Save preferences or project context for this device. Only sent when Local memory is switched on.</small><textarea id="memory-note" maxlength="1200" placeholder="Example: Reply in Russian, explain technical steps simply, keep my QUANTSIGNAL AI project context..."></textarea><button id="save-memory" type="button">SAVE MEMORY NOTE</button></div></div>
+<p class="notice">Preview build. Voice input depends on browser support. Memory is stored locally on this device only. External actions and connected services are not enabled yet; agent mode currently creates plans, not unattended actions.</p>
+<div class="footer">QUANT NEXUS · A QUANTSIGNAL AI EXPERIENCE</div>
+</main></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+(function(){
+ const canvas=document.getElementById("nexus-canvas");if(!canvas)return;
+ const enter=document.getElementById("enter-nexus"),explore=document.getElementById("explore-tools");
+ enter&&enter.addEventListener("click",()=>document.getElementById("nexus-chat")?.scrollIntoView({behavior:"smooth",block:"start"}));
+ explore&&explore.addEventListener("click",()=>document.getElementById("nexus-tools")?.scrollIntoView({behavior:"smooth",block:"start"}));
+ if(!window.THREE)return;
+ const THREE=window.THREE,host=canvas.parentElement;
+ let renderer,scene,camera,core,ringA,ringB,particles,raf=0,drag=false,lastX=0,lastY=0,targetX=0,targetY=0,active=true;
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:window.devicePixelRatio<2,powerPreference:"high-performance"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth,host.clientHeight,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,0,6.6);
+  scene.add(new THREE.AmbientLight(0xb9a6ff,1.5));
+  const key=new THREE.PointLight(0xb99aff,95,20);key.position.set(2.8,2.4,3.8);scene.add(key);
+  const gold=new THREE.PointLight(0xe5bd83,42,18);gold.position.set(-3,-1,2);scene.add(gold);
+  const group=new THREE.Group();group.position.set(host.clientWidth<600?.8:.9,.45,0);scene.add(group);core=group;
+  const sphere=new THREE.Mesh(new THREE.SphereGeometry(1.02,72,72),new THREE.MeshPhysicalMaterial({color:0x5d3d9b,metalness:.48,roughness:.2,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.94}));
+  group.add(sphere);
+  const inner=new THREE.Mesh(new THREE.SphereGeometry(.91,48,48),new THREE.MeshBasicMaterial({color:0x120c20,wireframe:true,transparent:true,opacity:.13}));group.add(inner);
+  ringA=new THREE.Mesh(new THREE.TorusGeometry(1.42,.012,10,180),new THREE.MeshStandardMaterial({color:0xc9aaff,metalness:.8,roughness:.25,emissive:0x6f42b5,emissiveIntensity:.65}));ringA.rotation.set(.95,.18,-.42);group.add(ringA);
+  ringB=new THREE.Mesh(new THREE.TorusGeometry(1.67,.008,8,180),new THREE.MeshStandardMaterial({color:0xe1bd86,metalness:.85,roughness:.22,emissive:0x8c6338,emissiveIntensity:.4}));ringB.rotation.set(1.35,-.65,.55);group.add(ringB);
+  const ringC=new THREE.Mesh(new THREE.TorusGeometry(1.19,.006,8,160),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.36}));ringC.rotation.set(.2,1.05,.2);group.add(ringC);
+  const qRing=new THREE.Mesh(new THREE.TorusGeometry(.43,.045,16,96),new THREE.MeshPhysicalMaterial({color:0xe7d9ff,metalness:.82,roughness:.18,clearcoat:1,emissive:0x7d55c9,emissiveIntensity:.25}));qRing.position.z=1.0;group.add(qRing);
+  const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(.26,-.25,1.03),new THREE.Vector3(.55,-.58,1.17),new THREE.Vector3(.78,-.72,1.22));
+  const tail=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.045,10,false),new THREE.MeshStandardMaterial({color:0xe7d9ff,metalness:.85,roughness:.18,emissive:0x8b63d2,emissiveIntensity:.4}));group.add(tail);
+  const count=1050,positions=new Float32Array(count*3),sizes=new Float32Array(count);
+  for(let i=0;i<count;i++){const radius=2.1+Math.random()*3.8,a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);positions[i*3]=radius*Math.sin(b)*Math.cos(a);positions[i*3+1]=radius*Math.sin(b)*Math.sin(a);positions[i*3+2]=(Math.random()-.5)*5;sizes[i]=Math.random();}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(positions,3));geo.setAttribute("size",new THREE.BufferAttribute(sizes,1));
+  particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xc6aaff,size:.018,transparent:true,opacity:.72,sizeAttenuation:true}));scene.add(particles);
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clock=new THREE.Clock();
+  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();group.position.x=w<600?.72:1.0;group.position.y=w<600?.52:.32;}
+  const observer=new ResizeObserver(resize);observer.observe(host);
+  const visibility=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!raf)animate();},{threshold:.03});visibility.observe(host);
+  function animate(){if(!active){raf=0;return;}raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!drag){group.rotation.y+=reduced?0:.0018;group.rotation.x+=(targetY-group.rotation.x)*.025;group.rotation.y+=(targetX-group.rotation.y)*.025;}else{group.rotation.y+=(targetX-group.rotation.y)*.08;group.rotation.x+=(targetY-group.rotation.x)*.08;}ringA.rotation.z+=reduced?0:.0013;ringB.rotation.y+=reduced?0:-.001;ringC.rotation.x+=reduced?0:.0008;sphere.rotation.y=t*.045;particles.rotation.z+=reduced?0:.00012;renderer.render(scene,camera);}
+  canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;targetX=Math.max(-.7,Math.min(.7,targetX+dy*.004));targetY+=dx*.004;});
+  const stop=()=>{drag=false;};canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);canvas.classList.add("ready");animate();
+ }catch(err){console.warn("QUANT NEXUS 3D scene unavailable; visual fallback active.",err);}
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const tg=window.Telegram&&window.Telegram.WebApp;
+try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#071014");tg.setBackgroundColor("#071014");}}catch(e){}
+const $=id=>document.getElementById(id);
+const log=$("log"),prompt=$("prompt"),status=$("status");
+let mode="assistant",messages=[];
+const memory=$("memory"),speak=$("speak"),memoryInput=$("memory-note");
+try{memory.checked=localStorage.getItem("qn-memory-enabled")==="true";speak.checked=localStorage.getItem("qn-speak")==="true";memoryInput.value=localStorage.getItem("qn-memory-note")||"";}catch(e){}
+$("save-memory").addEventListener("click",()=>{try{if(!memory.checked){status.textContent="Turn on Local memory before saving a note.";return;}localStorage.setItem("qn-memory-note",memoryInput.value.trim().slice(0,1200));status.textContent="Memory note saved on this device.";}catch(e){status.textContent="Could not save memory on this device.";}});
+memory.addEventListener("change",()=>{try{localStorage.setItem("qn-memory-enabled",String(memory.checked));if(!memory.checked)localStorage.removeItem("qn-memory-note");}catch(e){}});
+speak.addEventListener("change",()=>{try{localStorage.setItem("qn-speak",String(speak.checked));}catch(e){}});
+function bubble(text,who){const el=document.createElement("div");el.className="bubble "+who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;}
+function setMode(next){mode=next;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===next));$("chat-title").textContent=next==="agent"?"NEXUS / AGENT MODE":"NEXUS / AI COMPANION";}
+const serviceStatus=$("service-status");
+fetch("/api/ai/health",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(data=>{
+ const ready=Boolean(data.capabilities&&data.capabilities.chat);
+ serviceStatus.textContent=ready?"● READY":"● SETUP REQUIRED";
+ const checks=data.checks||{};
+ serviceStatus.title=ready?"NEXUS chat is configured.":(!checks.telegramAuthentication?"Add the dedicated Preview Telegram bot token in Vercel.":!checks.aiProvider?"Configure the AI provider in Vercel.":"NEXUS setup is incomplete.");
+}).catch(()=>{serviceStatus.textContent="● OFFLINE";serviceStatus.title="Could not reach the NEXUS health endpoint.";});
+
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+
+// Load the server-owned catalogue and render honest capability states.
+const toolIcons={"nexus-chat":"✦","nexus-writer":"✎","nexus-translator":"文","research":"⌕","image-studio":"▧","video-studio":"▶","voice-input":"⌁","voice-output":"♫","audio-studio":"◖","code-assistant":"</>","document-reader":"▤","memory":"◉","agent-runner":"◇","automation":"⟳","integrations":"⌘"};
+let allTools=[],activeFilter="all",selectedTool=null;
+const grid=$("module-grid"),search=$("tool-search"),detail=$("module-detail");
+function stateLabel(s){return s==="available"?"AVAILABLE":s==="preview"?"PREVIEW":s==="disabled"?"DISABLED":"PLANNED";}
+function renderTools(){
+ const q=(search.value||"").toLowerCase().trim();
+ const items=allTools.filter(t=>(activeFilter==="all"||t.category===activeFilter)&&(!q||(t.name+" "+t.description+" "+t.category).toLowerCase().includes(q)));
+ grid.innerHTML="";
+ items.forEach(t=>{
+  const b=document.createElement("button");b.type="button";b.className="module";b.dataset.tool=t.id;
+  const head=document.createElement("span");head.className="module-head";
+  const ico=document.createElement("span");ico.className="module-icon";ico.textContent=toolIcons[t.id]||"✧";
+  const st=document.createElement("span");st.className="module-state "+t.status;st.textContent=stateLabel(t.status);
+  head.append(ico,st);
+  const name=document.createElement("b");name.textContent=t.name;
+  const desc=document.createElement("small");desc.textContent=t.description;
+  b.append(head,name,desc);b.addEventListener("click",()=>showTool(t));grid.appendChild(b);
+ });
+ $("tool-count").textContent=items.length+" MODULES · "+allTools.filter(t=>t.status==="available").length+" READY";
+ if(!items.length){const empty=document.createElement("p");empty.className="catalog-note";empty.textContent="No modules match this search.";grid.appendChild(empty);}
+}
+function showTool(t){
+ selectedTool=t;$("detail-title").textContent=t.name+" · "+stateLabel(t.status);$("detail-description").textContent=t.description+(t.status==="available"?" This capability is connected to the current assistant provider.":t.status==="preview"?" This feature is available with device/browser limitations.":" This integration is not connected yet.");
+ $("detail-action").textContent=t.status==="available"?"OPEN IN NEXUS CHAT":"ASK NEXUS ABOUT THIS MODULE";
+ detail.classList.add("open");
+}
+$("detail-action").addEventListener("click",()=>{
+ if(!selectedTool)return;
+ setMode("assistant");
+ prompt.value=selectedTool.status==="available"?
+  (selectedTool.id==="nexus-writer"?"Help me write: ":selectedTool.id==="nexus-translator"?"Translate this text: ":""):
+  "Help me plan the integration of "+selectedTool.name+" into QUANT NEXUS. Explain the required API, cost considerations and implementation steps.";
+ prompt.focus();detail.classList.remove("open");
+});
+$("tool-filters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+ activeFilter=b.dataset.filter;$("tool-filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderTools();
+}));
+search.addEventListener("input",renderTools);
+fetch("/api/ai/tools",{headers:{"Accept":"application/json"}}).then(r=>{if(!r.ok)throw new Error("catalog unavailable");return r.json();}).then(data=>{
+ if(!Array.isArray(data.tools))throw new Error("invalid catalogue");
+ allTools=data.tools;renderTools();
+}).catch(()=>{
+ allTools=[
+  {id:"nexus-chat",name:"NEXUS Chat",category:"assistant",status:"available",description:"Core assistant and reasoning."},
+  {id:"nexus-writer",name:"AI Writer",category:"content",status:"available",description:"Writing and content generation."},
+  {id:"nexus-translator",name:"AI Translator",category:"language",status:"available",description:"Multilingual translation."},
+  {id:"voice-input",name:"Voice Input",category:"voice",status:"preview",description:"Browser speech recognition."},
+  {id:"voice-output",name:"Voice Output",category:"voice",status:"preview",description:"Device speech synthesis."}
+ ];renderTools();$("tool-count").textContent="LOCAL FALLBACK · "+allTools.length+" MODULES";
+});
+
+function memoryNote(){try{return memory.checked?localStorage.getItem("qn-memory-note")||"":"";}catch(e){return "";}}
+async function send(){
+ const text=prompt.value.trim();if(!text)return;
+ prompt.value="";bubble(text,"user");messages.push({role:"user",content:text});status.textContent="NEXUS is thinking…";
+ const systemExtra=mode==="agent"?"You are in AGENT PLANNING mode. Convert the user's goal into a practical sequence: objective, assumptions, steps, dependencies, risks, and the next action. Do not claim to execute external actions. Ask for approval before any consequential action.":"You are QUANT NEXUS, the central AI intelligence of QUANTSIGNAL AI. Be a capable, calm, proactive personal assistant. Clarify ambiguity only when necessary. Help with reasoning, writing, planning and analysis. Never claim access to apps, files, accounts or devices unless actually provided.";
+ const saved=memoryNote();
+ try{
+  const res=await fetch("/api/ai/nexus",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text,mode:mode,memory:saved,messages:messages.slice(-8),initData:tg&&tg.initData?tg.initData:""})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||"NEXUS is temporarily unavailable.");
+  const answer=String(data.reply||"").trim();if(!answer)throw new Error("Empty response. Please try again.");
+  bubble(answer,"ai");messages.push({role:"assistant",content:answer});
+  if(speak.checked&&"speechSynthesis"in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(answer));}
+  status.textContent="";
+ }catch(e){status.textContent=e.message||"Connection error. Please try again.";}
+}
+$("send").addEventListener("click",send);prompt.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+let recognition=null,listening=false;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||"en-US";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>{prompt.value=(prompt.value+" "+e.results[0][0].transcript).trim();};recognition.onerror=()=>{status.textContent="Voice input stopped. You can type or use your device keyboard microphone.";};recognition.onend=()=>{$("mic").classList.remove("listening");listening=false;};}
+$("mic").addEventListener("click",()=>{if(!recognition){status.textContent="This browser does not support voice capture. Use the microphone on your device keyboard.";return;}if(listening){recognition.stop();return;}try{recognition.start();listening=true;$("mic").classList.add("listening");status.textContent="Listening…";}catch(e){status.textContent="Voice input is not available right now."; }});
+})();
+</script></body></html>
