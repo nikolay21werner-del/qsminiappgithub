@@ -1,0 +1,96 @@
+(()=>{
+"use strict";
+const tg=window.Telegram?.WebApp;
+const forms=[...document.querySelectorAll(".nx-media-form")];
+const shared={cap:null, capAt:0, request:null};
+const sessions=new Map();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function getCapabilities(){
+ if(shared.cap && Date.now()-shared.capAt<30000)return shared.cap;
+ if(shared.request)return shared.request;
+ shared.request=fetch("/api/ai/media",{headers:{Accept:"application/json"},cache:"no-store"})
+  .then(async r=>{if(!r.ok)throw Error("unavailable");shared.cap=await r.json();shared.capAt=Date.now();return shared.cap;})
+  .finally(()=>{shared.request=null;});
+ return shared.request;
+}
+function state(form,msg){form.querySelector(".nx-media-status").textContent=msg;}
+function allow(form,yes){form.querySelector('button[type="submit"]').disabled=!yes;}
+function api(body){return fetch("/api/ai/media",{
+ method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},
+ body:JSON.stringify({...body,initData:tg?.initData||""}),cache:"no-store",credentials:"same-origin"
+}).then(async r=>{
+ const value=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(r.status===401?"Откройте приложение заново через Telegram.":r.status===403?"Генерация пока доступна только участникам теста.":r.status===429?"Лимит запросов. Попробуйте позже.":r.status===503?"Генератор пока не подключён.":r.status===400?"Проверьте описание и попробуйте ещё раз.":"Не удалось выполнить запрос к генератору.");
+ return value;
+});}
+function mediaURL(raw){
+ try{const u=new URL(String(raw));return u.protocol==="https:"&&(!u.port||u.port==="443")&&!u.username&&!u.password&&(u.hostname==="fal.media"||u.hostname.endsWith(".fal.media"))&&u.pathname.startsWith("/files/")?u.href:null;}catch(_){return null;}
+}
+function result(form,data){
+ const url=mediaURL(data.url), kind=form.dataset.media;
+ if(data.kind!==kind||!url)throw Error("Генератор не вернул подходящий файл.");
+ const host=form.parentElement.querySelector(".nx-media-result");
+ const element=document.createElement(kind==="image"?"img":"audio");
+ element.src=url;
+ if(kind==="image"){element.alt="Сгенерированное изображение";element.decoding="async";element.loading="lazy";}
+ else{element.controls=true;element.preload="metadata";element.setAttribute("aria-label","Прослушать сгенерированный трек");}
+ const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=kind==="image"?"Открыть изображение ↗":"Открыть аудиофайл ↗";
+ host.replaceChildren(element,link);
+}
+async function configure(form){
+ try{const c=await getCapabilities();
+  if(sessions.get(form)?.job)return;
+  const ok=Boolean(c.enabled&&c.kinds?.[form.dataset.media]);
+  state(form,ok?(tg?.initData?"Готово к генерации. Описание передаётся провайдеру после нажатия кнопки.":"Откройте Mini App через @QUANTSIGNAL_AI_BOT, чтобы создать файл."):"Генератор ещё не подключён.");
+  allow(form,ok&&Boolean(tg?.initData));
+ }catch(_){if(!sessions.get(form)?.job){state(form,"Не удалось проверить доступность генерации.");allow(form,false);}}
+}
+function addCheck(form,session){
+ const host=form.parentElement.querySelector(".nx-media-result"), b=document.createElement("button");
+ b.type="button";b.className="nx-shortcut";b.textContent="Проверить готовность";
+ b.addEventListener("click",()=>{b.disabled=true;void poll(form,session,4);});
+ host.replaceChildren(b);
+}
+async function poll(form,session,attempts){
+ for(let i=0;i<attempts;i++){
+  if(sessions.get(form)!==session)return;
+  if(i)await wait(4500);
+  try{
+   const value=await api({action:"check",job:session.job});
+   if(value.status==="complete"){
+    result(form,value);state(form,"Файл готов.");sessions.delete(form);allow(form,true);return;
+   }
+   if(value.status==="failed"){state(form,"Генерация не завершилась. Попробуйте другое описание.");sessions.delete(form);allow(form,true);return;}
+   state(form,value.status==="running"?"Создаём файл…":"Задание в очереди…");
+  }catch(e){state(form,e.message);addCheck(form,session);return;}
+ }
+ state(form,"Задание ещё выполняется. Можно проверить готовность позже.");addCheck(form,session);
+}
+forms.forEach(form=>form.addEventListener("submit",async e=>{
+ e.preventDefault();if(!tg?.initData||sessions.has(form))return;
+ const kind=form.dataset.media, fields=new FormData(form), prompt=String(fields.get("prompt")||"").trim(), lyrics=String(fields.get("lyrics")||"").trim();
+ if(prompt.length<(kind==="music"?10:1)){state(form,"Добавьте более подробное описание.");return;}
+ const s={job:null};sessions.set(form,s);allow(form,false);state(form,"Отправляем задание…");
+ form.parentElement.querySelector(".nx-media-result").replaceChildren();
+ try{const ack=await api({action:"submit",kind,prompt,...(lyrics?{lyrics}:{})});if(typeof ack.job!=="string"||!ack.job)throw Error("Сервер не вернул номер задания.");s.job=ack.job;void poll(form,s,18);}
+ catch(err){sessions.delete(form);state(form,err.message||"Не удалось отправить задание.");allow(form,true);}
+}));
+window.addEventListener("nexus:route",e=>{const form=forms.find(x=>x.dataset.media===e.detail);if(form)void configure(form);});
+const current=new URL(location.href).searchParams.get("screen");
+const active=forms.find(x=>x.dataset.media===current||!x.closest("[data-view]").hidden);
+if(active)void configure(active);
+const tasks={write:"Напиши код для этой задачи. Дай короткую инструкцию запуска и один способ проверить результат.",explain:"Объясни этот код по шагам и приведи пример.",debug:"Найди причину проблемы и предложи минимальное исправление. Если контекста не хватает, уточни.",tests:"Предложи и напиши тесты для этого кода. Выдели граничные случаи."};
+document.querySelectorAll("[data-code-task]").forEach(b=>b.addEventListener("click",()=>{
+ const field=document.getElementById("nx-code-prompt"), text=field.value.trim();
+ if(!text){document.getElementById("nx-code-status").textContent="Добавь описание или вставь код.";field.focus();return;}
+ window.NexusUI.openChat(tasks[b.dataset.codeTask]+"\n\n"+text);
+}));
+document.getElementById("nx-voice-chat").addEventListener("click",()=>{
+ const speak=document.getElementById("speak");
+ if("speechSynthesis" in window){
+  speak.checked=true;speak.dispatchEvent(new Event("change"));
+ }
+ window.NexusUI.openChat();
+ if(!("speechSynthesis" in window))document.getElementById("status").textContent="На этом устройстве озвучивание недоступно.";
+});
+})();

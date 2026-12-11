@@ -1,0 +1,205 @@
+
+(function(){
+"use strict";
+const tg=window.Telegram&&window.Telegram.WebApp;
+try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#0b0813");tg.setBackgroundColor("#0b0813");}}catch(e){}
+const $=id=>document.getElementById(id);
+const log=$("log"),prompt=$("prompt"),status=$("status");
+let mode="assistant",messages=[],sending=false;const sendButton=$("send"),memoryFeedback=$("nx-memory-feedback");
+const memory=$("memory"),speak=$("speak"),memoryInput=$("memory-note");
+try{memory.checked=localStorage.getItem("qn-memory-enabled")==="true";speak.checked=localStorage.getItem("qn-speak")==="true";memoryInput.value=localStorage.getItem("qn-memory-note")||"";}catch(e){}
+$("save-memory").addEventListener("click",()=>{try{if(!memory.checked){memoryFeedback.textContent="Сначала включите локальную память.";return;}localStorage.setItem("qn-memory-note",memoryInput.value.trim().slice(0,1200));memoryFeedback.textContent="Заметка сохранена на этом устройстве.";}catch(e){memoryFeedback.textContent="Не удалось сохранить заметку.";}});
+memory.addEventListener("change",()=>{try{localStorage.setItem("qn-memory-enabled",String(memory.checked));if(!memory.checked)localStorage.removeItem("qn-memory-note");}catch(e){}});
+speak.addEventListener("change",()=>{try{localStorage.setItem("qn-speak",String(speak.checked));}catch(e){}});
+function bubble(text,who){
+ const el=document.createElement("div");el.className="bubble "+who;
+ const source=String(text);const fence=/```([^\n]*)\n([\s\S]*?)```/g;
+ if(who!=="ai"||!source.includes("```"))el.textContent=source;
+ else{
+  let cursor=0;
+  for(const match of source.matchAll(fence)){
+   if(match.index>cursor)el.append(document.createTextNode(source.slice(cursor,match.index)));
+   const block=document.createElement("div");block.className="nx-code-block";
+   const pre=document.createElement("pre"), code=document.createElement("code");
+   code.textContent=match[2];pre.append(code);
+   const b=document.createElement("button");b.type="button";b.className="nx-shortcut";b.textContent="Скопировать код";
+   b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(code.textContent);b.textContent="Код скопирован";}
+    catch(_){const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(code);selection?.removeAllRanges();selection?.addRange(range);b.textContent="Код выделен";}
+   });
+   block.append(pre,b);el.append(block);cursor=match.index+match[0].length;
+  }
+  if(cursor<source.length)el.append(document.createTextNode(source.slice(cursor)));
+ }
+ log.appendChild(el);log.scrollTop=log.scrollHeight;
+}
+function setMode(next){mode=next;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===next));$("chat-title").textContent=next==="agent"?"Режим планирования":"QUANT NEXUS";}
+window.addEventListener("nexus:chat-mode",e=>setMode(e.detail==="agent"?"agent":"assistant"));
+const serviceStatus=$("service-status");
+fetch("/api/ai/health",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(data=>{
+ const ready=Boolean(data.capabilities&&data.capabilities.chat);
+ if(!tg?.initData){serviceStatus.textContent="● ЧАТ В TELEGRAM";serviceStatus.title="Откройте Mini App через @QUANTSIGNAL_AI_BOT.";return;}
+ serviceStatus.textContent=ready?"● ЧАТ ГОТОВ":"● НУЖНА НАСТРОЙКА";
+ 
+ serviceStatus.title=ready?"Сервер чата настроен.":"Сервер чата ещё нужно настроить.";
+}).catch(()=>{serviceStatus.textContent="● НЕТ СОЕДИНЕНИЯ";serviceStatus.title="Could not reach the NEXUS health endpoint.";});
+
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+
+// Load the server-owned catalogue and render honest capability states.
+const toolIcons={"nexus-chat":"✦","nexus-writer":"✎","nexus-translator":"文","research":"⌕","image-studio":"▧","video-studio":"▶","voice-input":"⌁","voice-output":"♫","audio-studio":"◖","code-assistant":"</>","document-reader":"▤","memory":"◉","agent-runner":"◇","automation":"⟳","integrations":"⌘"};
+let allTools=[],activeFilter="all",selectedTool=null;
+const grid=$("module-grid"),search=$("tool-search"),detail=$("module-detail");
+function stateLabel(s){return s==="available"?"AVAILABLE":s==="preview"?"PREVIEW":s==="disabled"?"DISABLED":"PLANNED";}
+function renderTools(){
+ const q=(search.value||"").toLowerCase().trim();
+ const items=allTools.filter(t=>(activeFilter==="all"||t.category===activeFilter)&&(!q||(t.name+" "+t.description+" "+t.category).toLowerCase().includes(q)));
+ grid.innerHTML="";
+ items.forEach(t=>{
+  const b=document.createElement("button");b.type="button";b.className="module";b.dataset.tool=t.id;
+  const head=document.createElement("span");head.className="module-head";
+  const ico=document.createElement("span");ico.className="module-icon";ico.textContent=toolIcons[t.id]||"✧";
+  const st=document.createElement("span");st.className="module-state "+t.status;st.textContent=stateLabel(t.status);
+  head.append(ico,st);
+  const name=document.createElement("b");name.textContent=t.name;
+  const desc=document.createElement("small");desc.textContent=t.description;
+  b.append(head,name,desc);b.addEventListener("click",()=>showTool(t));grid.appendChild(b);
+ });
+ $("tool-count").textContent=items.length+" MODULES · "+allTools.filter(t=>t.status==="available").length+" READY";
+ if(!items.length){const empty=document.createElement("p");empty.className="catalog-note";empty.textContent="No modules match this search.";grid.appendChild(empty);}
+}
+function showTool(t){
+ selectedTool=t;$("detail-title").textContent=t.name+" · "+stateLabel(t.status);$("detail-description").textContent=t.description+(t.status==="available"?" This capability is connected to the current assistant provider.":t.status==="preview"?" This feature is available with device/browser limitations.":" This integration is not connected yet.");
+ $("detail-action").textContent=t.status==="available"?"OPEN IN NEXUS CHAT":"ASK NEXUS ABOUT THIS MODULE";
+ detail.classList.add("open");
+}
+$("detail-action").addEventListener("click",()=>{
+ if(!selectedTool)return;
+ setMode("assistant");
+ prompt.value=selectedTool.status==="available"?
+  (selectedTool.id==="nexus-writer"?"Help me write: ":selectedTool.id==="nexus-translator"?"Translate this text: ":""):
+  "Help me plan the integration of "+selectedTool.name+" into QUANT NEXUS. Explain the required API, cost considerations and implementation steps.";
+ window.dispatchEvent(new Event("nexus:open-chat"));prompt.focus();detail.classList.remove("open");
+});
+$("tool-filters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+ activeFilter=b.dataset.filter;$("tool-filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderTools();
+}));
+search.addEventListener("input",renderTools);
+fetch("/api/ai/tools",{headers:{"Accept":"application/json"}}).then(r=>{if(!r.ok)throw new Error("catalog unavailable");return r.json();}).then(data=>{
+ if(!Array.isArray(data.tools))throw new Error("invalid catalogue");
+ allTools=data.tools;renderTools();
+}).catch(()=>{
+ allTools=[
+  {id:"nexus-chat",name:"NEXUS Chat",category:"assistant",status:"available",description:"Core assistant and reasoning."},
+  {id:"nexus-writer",name:"AI Writer",category:"content",status:"available",description:"Writing and content generation."},
+  {id:"nexus-translator",name:"AI Translator",category:"language",status:"available",description:"Multilingual translation."},
+  {id:"voice-input",name:"Voice Input",category:"voice",status:"preview",description:"Browser speech recognition."},
+  {id:"voice-output",name:"Voice Output",category:"voice",status:"preview",description:"Device speech synthesis."}
+ ];renderTools();$("tool-count").textContent="LOCAL FALLBACK · "+allTools.length+" MODULES";
+});
+
+function memoryNote(){try{return memory.checked?localStorage.getItem("qn-memory-note")||"":"";}catch(e){return "";}}
+async function send(){
+ const text=prompt.value.trim();if(!text||sending)return;
+ if(!tg?.initData){status.textContent="Откройте Mini App через @QUANTSIGNAL_AI_BOT, чтобы отправить сообщение.";return;}
+ sending=true;sendButton.disabled=true;document.querySelector(".nx-suggestions").hidden=true;
+ prompt.value="";bubble(text,"user");status.textContent="Nexus отвечает…";
+ const saved=memoryNote();
+ try{
+  const res=await fetch("/api/ai/nexus",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text,mode:mode,memory:saved,messages:messages.slice(-8),initData:tg&&tg.initData?tg.initData:""})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(res.status===401?"Закройте Mini App и откройте его заново из бота.":res.status===429?"Слишком много запросов. Попробуйте через минуту.":res.status===503?"Сервер ИИ пока не настроен.":"Не удалось получить ответ от ИИ. Попробуйте ещё раз.");
+  const answer=String(data.reply||"").trim();if(!answer)throw new Error("Empty response. Please try again.");
+  bubble(answer,"ai");messages.push({role:"user",content:text},{role:"assistant",content:answer});
+  if(speak.checked&&"speechSynthesis"in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(answer));}
+  status.textContent="";
+ }catch(e){if(!prompt.value)prompt.value=text;status.textContent=e.message||"Ошибка соединения. Попробуйте ещё раз.";}finally{sending=false;sendButton.disabled=false;}
+}
+$("send").addEventListener("click",send);prompt.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+let recognition=null,listening=false;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||"ru-RU";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>{prompt.value=(prompt.value+" "+e.results[0][0].transcript).trim();};recognition.onerror=()=>{status.textContent="Voice input stopped. You can type or use your device keyboard microphone.";};recognition.onend=()=>{$("mic").classList.remove("listening");listening=false;};}
+$("mic").addEventListener("click",()=>{if(!recognition){status.textContent="Используйте микрофон на клавиатуре телефона.";return;}if(listening){recognition.stop();return;}try{recognition.start();listening=true;$("mic").classList.add("listening");status.textContent="Слушаю…";}catch(e){status.textContent="Voice input is not available right now."; }});
+})();
+
+(()=>{
+"use strict";
+const views=[...document.querySelectorAll("[data-view]")], nav=document.querySelector(".nx-tabbar"), t=window.Telegram?.WebApp, prompt=document.getElementById("prompt"), checks=[...document.querySelectorAll(".nx-switch")];
+const terminal=document.getElementById("nx-terminal");
+const moduleRoutes=new Set(["terminal","market","strategies","portfolio","premium","profile"]);
+const names=new Set([...views.map(v=>v.dataset.view).filter(v=>v!=="workspace"),...moduleRoutes]);
+const aliases={"nexus-chat":"chat","nexus-tools":"tools","nexus-memory":"settings",markets:"market",analysis:"chat",home:"terminal"};
+function getRoute(){
+ const p=new URL(location.href), q=p.searchParams.get("screen"), h=p.hash.slice(1);
+ const id=aliases[q]||q||aliases[h]||h;
+ return names.has(id)?id:"nexus";
+}
+const moduleTitles={terminal:"Терминал",market:"Рынок",strategies:"Стратегии",portfolio:"Портфель",premium:"Премиум",profile:"Профиль"};
+function draw(focus){
+ const id=getRoute(), isModule=moduleRoutes.has(id), view=views.find(v=>v.dataset.view===(isModule?"workspace":id));
+ for(const v of views)v.hidden=v!==view;
+ nav.querySelectorAll("[data-go]").forEach(b=>b.dataset.go===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ if(!isModule)window.QuantTerminal?.suspend?.();
+ if(isModule){
+  document.getElementById("nx-workspace-title").textContent=moduleTitles[id];
+  if(window.QuantTerminal)window.QuantTerminal.show(id);
+  else terminal.textContent="Не удалось загрузить раздел. Попробуйте обновить страницу.";
+ }
+ window.dispatchEvent(new CustomEvent("nexus:route",{detail:id}));
+ if(t?.BackButton){try{id==="nexus"?t.BackButton.hide():t.BackButton.show()}catch{}}
+ window.scrollTo(0,0);
+ if(focus)view.querySelector("h1,h2")?.focus({preventScroll:true});
+}
+function screen(id,{focus=true}={}){
+ if(!names.has(id))return;
+ if(getRoute()!==id){
+  const u=new URL(location.href);u.searchParams.set("screen",id);
+  history.pushState({nexusView:true},"",u);
+ }
+ draw(focus);
+}
+function back(){
+ if(getRoute()==="nexus")return;
+ if(history.state?.nexusView){history.back();return;}
+ const u=new URL(location.href);u.searchParams.set("screen","nexus");history.replaceState(null,"",u);draw(true);
+}
+function openChat(text, mode="assistant"){
+ screen("chat",{focus:false});
+ window.dispatchEvent(new CustomEvent("nexus:chat-mode",{detail:mode}));
+ if(typeof text==="string")prompt.value=text;
+ prompt.focus({preventScroll:true});
+}
+document.addEventListener("click",e=>{
+ const go=e.target.closest("[data-go]"), preset=e.target.closest("[data-prompt]");
+ if(go){screen(go.dataset.go);if(go.dataset.category)document.querySelector(".filter[data-filter="+go.dataset.category+"]")?.click();else if(go.dataset.go==="tools")document.querySelector(".filter[data-filter=all]")?.click();}
+ else if(preset)openChat(preset.dataset.prompt);
+ else if(e.target.closest("[data-back]"))back();
+});
+window.addEventListener("popstate",()=>draw(false));window.addEventListener("hashchange",()=>draw(false));
+window.addEventListener("nexus:open-chat",()=>screen("chat",{focus:false}));
+window.NexusUI=Object.freeze({screen,openChat});
+if(t?.BackButton){try{t.BackButton.onClick(back)}catch{}}
+function counter(){const el=document.getElementById("nx-agent-count");el.firstChild.nodeValue=checks.filter(i=>i.checked).length+" ";}
+checks.forEach(i=>i.addEventListener("change",counter));
+document.getElementById("nx-create-agent").addEventListener("click",()=>{
+ const picked=checks.filter(i=>i.checked).map(i=>i.value);
+ openChat(picked.length?"Помоги спроектировать агента. Учитывай выбранные роли: "+picked.join(", ")+". Сначала уточни цель и ограничения.":"Помоги спроектировать нового агента. Сначала уточни его цель и задачи.","agent");
+});
+const user=t?.initDataUnsafe?.user;
+if(t?.initData&&user){
+ document.getElementById("nx-login-state").textContent="Вы открыли Mini App из Telegram.";
+ if(user.first_name)document.getElementById("nx-login-name").textContent=String(user.first_name).slice(0,60);
+ document.getElementById("nx-login-bot").hidden=true;
+}else document.getElementById("nx-login-state").textContent="Приложение можно посмотреть без входа. Для чата откройте Mini App через @QUANTSIGNAL_AI_BOT.";
+if(window.QuantTerminal)window.QuantTerminal.mount(terminal,{onNavigate:screen,telegram:t});
+counter();draw(false);
+const splash=document.getElementById("nx-splash"), meter=document.getElementById("nx-meter"), pct=document.getElementById("nx-loading-number");
+function stage(value){meter.value=value;pct.textContent=value+"%";}
+stage(60);
+const art=new Image();art.src="./assets/nexus-art.webp";
+const ready=typeof art.decode==="function"?art.decode().catch(()=>{}):Promise.resolve();
+Promise.race([ready,new Promise(resolve=>setTimeout(resolve,750))]).then(()=>{
+ stage(100);
+ setTimeout(()=>{splash.hidden=true;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:140);
+});
+})();

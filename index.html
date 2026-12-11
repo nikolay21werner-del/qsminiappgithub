@@ -1,853 +1,101 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
-<title>QUANTSIGNAL AI</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{width:100%;height:100%;overflow:hidden;background:#030d1a;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;color:#fff;}
-
-/* ══ VARS ══ */
-:root{
-  --teal:#00D4FF;--orange:#FF6B00;--green:#00E676;--red:#FF3B3B;--yellow:#FFB800;
-  --bg:#030d1a;--card:rgba(255,255,255,0.05);--border:rgba(0,212,255,0.15);
-  --nav-h:60px;--safe-bottom:env(safe-area-inset-bottom,0px);
-  --safe-top:env(safe-area-inset-top,0px);
-}
-
-/* ══ LOADING ══ */
-#loading{
-  position:fixed;inset:0;z-index:9999;background:var(--bg);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
-  transition:opacity .5s;
-}
-#loading.out{opacity:0;pointer-events:none;}
-#ld-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:0;}
-#ld-overlay{position:absolute;inset:0;z-index:1;background:rgba(3,13,26,0.5);}
-#ld-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;width:80%;}
-#ld-bar-wrap{width:100%;height:3px;background:rgba(0,212,255,0.15);border-radius:4px;overflow:hidden;}
-#ld-bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--orange));border-radius:4px;transition:width .3s ease;}
-#ld-label{font-size:11px;color:rgba(0,212,255,0.7);letter-spacing:1.5px;font-weight:700;text-transform:uppercase;}
-
-/* ══ APP ROOT ══ */
-#app{position:fixed;inset:0;overflow:hidden;display:flex;flex-direction:column;}
-
-/* ══ PHASES ══ */
-.phase{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s ease;}
-.phase.active{opacity:1;pointer-events:all;}
-
-/* ══ SPLASH ══ */
-#splash img{width:100%;height:100%;object-fit:cover;}
-
-/* ══ ONBOARDING ══ */
-#onboard{background:var(--bg);display:flex;flex-direction:column;overflow:hidden;}
-.ob-slides{flex:1;overflow:hidden;position:relative;}
-.ob-track{display:flex;height:100%;transition:transform .4s cubic-bezier(.4,0,.2,1);}
-.ob-slide{min-width:100%;height:100%;flex-shrink:0;position:relative;overflow:hidden;}
-.ob-slide img{width:100%;height:100%;object-fit:cover;object-position:center top;}
-#ob-skip{
-  position:absolute;top:calc(var(--safe-top) + 16px);right:18px;z-index:10;
-  font-size:13px;font-weight:700;color:rgba(255,255,255,0.4);background:none;border:none;cursor:pointer;padding:6px 10px;
-}
-.ob-footer{
-  position:absolute;bottom:0;left:0;right:0;z-index:5;
-  padding:0 20px calc(var(--safe-bottom) + 28px);
-  background:linear-gradient(to top,var(--bg) 60%,transparent);
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-}
-.ob-dots{display:flex;gap:7px;align-items:center;}
-.ob-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2);transition:all .25s;}
-.ob-dot.on{width:22px;border-radius:3px;background:var(--teal);box-shadow:0 0 8px var(--teal);}
-#ob-btn{
-  width:100%;padding:16px;border-radius:16px;border:none;cursor:pointer;
-  background:linear-gradient(135deg,var(--teal),#007fa3);
-  font-size:16px;font-weight:800;color:var(--bg);letter-spacing:.5px;
-  box-shadow:0 0 28px rgba(0,212,255,0.4);transition:transform .12s;
-}
-#ob-btn:active{transform:scale(.97);}
-
-/* ══ MAIN ══ */
-#main{background:var(--bg);display:flex;flex-direction:column;}
-#screens{flex:1;position:relative;overflow:hidden;}
-.scr{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden;}
-.scr.on{opacity:1;pointer-events:all;}
-
-/* Full-bleed screen image */
-.scr-bg{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
-
-/* ══ LIVE OVERLAY on HOME ══ */
-#home-live{
-  position:absolute;bottom:0;left:0;right:0;z-index:20;
-  background:linear-gradient(to top,rgba(3,13,26,0.97) 70%,transparent);
-  padding:14px 14px calc(var(--safe-bottom)+10px);
-  pointer-events:none;
-}
-.hl-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:8px;}
-.hl-coin{display:flex;flex-direction:column;gap:2px;}
-.hl-lbl{font-size:9px;color:rgba(255,255,255,0.35);font-weight:700;letter-spacing:.8px;text-transform:uppercase;}
-.hl-price{font-size:16px;font-weight:900;color:#fff;letter-spacing:-.3px;}
-.hl-chg{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;display:inline-block;}
-.up{color:var(--green);background:rgba(0,230,118,0.12);}
-.dn{color:var(--red);background:rgba(255,59,59,0.12);}
-.hl-fg{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
-.hl-fg .fg-num{font-size:22px;font-weight:900;line-height:1;}
-.hl-fg .fg-txt{font-size:10px;font-weight:700;letter-spacing:.3px;}
-.hl-live{display:flex;align-items:center;gap:7px;}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.2s ease-in-out infinite;flex-shrink:0;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.live-txt{font-size:10px;font-weight:800;color:var(--red);letter-spacing:1px;text-transform:uppercase;}
-.live-time{font-size:10px;color:rgba(255,255,255,0.3);margin-left:auto;}
-
-/* ══ SIGNALS OVERLAY ══ */
-#signals-live{
-  position:absolute;bottom:0;left:0;right:0;z-index:20;
-  padding:12px 12px calc(var(--safe-bottom)+10px);
-  background:linear-gradient(to top,rgba(3,13,26,0.96) 75%,transparent);
-  pointer-events:none;
-}
-.sig-card{
-  background:rgba(10,20,35,0.9);border-radius:14px;padding:11px 13px;margin-bottom:8px;
-  border:1px solid rgba(0,212,255,0.15);
-}
-.sig-card:last-child{margin:0;}
-.sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
-.sc-name{font-size:14px;font-weight:800;color:#fff;}
-.sc-badge{font-size:10px;font-weight:800;padding:3px 12px;border-radius:7px;letter-spacing:.5px;}
-.sc-badge.long{color:var(--green);background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.3);}
-.sc-badge.short{color:var(--red);background:rgba(255,59,59,0.15);border:1px solid rgba(255,59,59,0.3);}
-.sc-badge.hold{color:var(--yellow);background:rgba(255,184,0,0.15);border:1px solid rgba(255,184,0,0.3);}
-.sc-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:7px;}
-.sc-lvl{background:rgba(255,255,255,0.04);border-radius:8px;padding:5px 4px;text-align:center;}
-.sc-lvl .k{font-size:8px;color:rgba(255,255,255,0.35);font-weight:700;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:2px;}
-.sc-lvl .v{font-size:12px;font-weight:800;}
-.v.entry{color:var(--teal);}
-.v.tp{color:var(--green);}
-.v.sl{color:var(--red);}
-.sc-conf{display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.sc-bar-bg{flex:1;height:3px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;}
-.sc-bar-fill{height:100%;border-radius:4px;transition:width 1s ease;}
-.sc-conf-val{font-size:11px;font-weight:800;color:var(--teal);white-space:nowrap;}
-
-/* ══ ANALYSIS OVERLAY ══ */
-#analysis-live{
-  position:absolute;bottom:0;left:0;right:0;z-index:20;
-  padding:14px 14px calc(var(--safe-bottom)+10px);
-  background:linear-gradient(to top,rgba(3,13,26,0.97) 75%,transparent);
-  pointer-events:none;
-}
-.an-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
-.an-header span{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.5px;}
-.an-rows{}
-.an-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:12px;margin-bottom:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);}
-.an-row:last-child{margin:0;}
-.an-row-left{display:flex;align-items:center;gap:8px;}
-.an-row-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(0,212,255,0.1);}
-.an-row-key{font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);}
-.an-row-val{font-size:14px;font-weight:900;}
-.val-bull{color:var(--green);}
-.val-bear{color:var(--red);}
-.val-neutral{color:var(--yellow);}
-.val-teal{color:var(--teal);}
-.an-live-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
-
-/* ══ MARKETS OVERLAY ══ */
-#markets-live{
-  position:absolute;bottom:0;left:0;right:0;z-index:20;
-  padding:8px 12px calc(var(--safe-bottom)+8px);
-  background:linear-gradient(to top,rgba(3,13,26,0.98) 80%,transparent);
-  pointer-events:none;
-}
-.mk-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:11px;margin-bottom:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);}
-.mk-row:last-child{margin:0;}
-.mk-left{display:flex;align-items:center;gap:9px;}
-.mk-icon{width:30px;height:30px;border-radius:50%;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--teal);}
-.mk-sym{font-size:13px;font-weight:800;color:#fff;}
-.mk-name{font-size:9.5px;color:rgba(255,255,255,0.35);font-weight:600;}
-.mk-right{text-align:right;}
-.mk-price{font-size:13px;font-weight:800;color:#fff;display:block;}
-.mk-chg{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;display:inline-block;}
-
-/* ══ PLANS OVERLAY ══ */
-#plans-live{
-  position:absolute;bottom:0;left:0;right:0;z-index:20;
-  padding:12px 12px calc(var(--safe-bottom)+10px);
-  background:linear-gradient(to top,rgba(3,13,26,0.97) 80%,transparent);
-  pointer-events:none;
-}
-.pl-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;}
-.pl-card{border-radius:14px;padding:10px 8px;border:1px solid rgba(255,255,255,0.1);background:rgba(10,18,30,0.9);text-align:center;}
-.pl-card.popular{border-color:var(--orange);box-shadow:0 0 16px rgba(255,107,0,0.25);position:relative;}
-.pl-card.trader{border-color:var(--teal);}
-.pl-popular-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--orange);color:#000;font-size:8px;font-weight:900;padding:2px 8px;border-radius:4px;letter-spacing:.5px;white-space:nowrap;}
-.pl-icon{font-size:18px;margin-bottom:4px;}
-.pl-name{font-size:11px;font-weight:800;color:#fff;margin-bottom:2px;}
-.pl-price{font-size:14px;font-weight:900;margin-bottom:6px;}
-.pl-price.free{color:var(--teal);}
-.pl-price.trader{color:var(--teal);}
-.pl-price.pro{color:var(--orange);}
-.pl-feat{font-size:8.5px;color:rgba(255,255,255,0.5);margin-bottom:2px;line-height:1.4;}
-.pl-btn{width:100%;padding:7px 4px;border-radius:8px;border:none;cursor:pointer;font-size:10px;font-weight:800;margin-top:6px;letter-spacing:.3px;pointer-events:all;}
-.pl-btn.grey{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);}
-.pl-btn.teal{background:linear-gradient(135deg,var(--teal),#007fa3);color:var(--bg);}
-.pl-btn.orange{background:linear-gradient(135deg,var(--orange),#cc4400);color:#fff;}
-.pl-tagline{display:flex;align-items:center;gap:8px;justify-content:center;}
-.pl-tagline span{font-size:11px;color:rgba(255,255,255,0.5);font-weight:600;}
-
-/* ══ PROFILE OVERLAY ══ */
-#profile-live{
-  position:absolute;bottom:0;left:0;right:0;z-index:20;
-  padding:14px 14px calc(var(--safe-bottom)+10px);
-  background:linear-gradient(to top,rgba(3,13,26,0.97) 80%,transparent);
-  pointer-events:all;
-}
-.pf-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
-.pf-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#004466);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--bg);border:2px solid rgba(0,212,255,0.4);box-shadow:0 0 16px rgba(0,212,255,0.3);flex-shrink:0;}
-.pf-name{font-size:16px;font-weight:800;color:#fff;}
-.pf-plan{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.4px;}
-.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;}
-.pf-stat{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:9px 6px;text-align:center;}
-.pf-stat .sv{font-size:17px;font-weight:900;color:var(--teal);}
-.pf-stat .sk{font-size:8.5px;color:rgba(255,255,255,0.35);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:2px;}
-.pf-settings{display:flex;flex-direction:column;gap:5px;}
-.pf-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:9px 12px;cursor:pointer;}
-.pf-row-info .rl{font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);}
-.pf-row-info .rd{font-size:9.5px;color:rgba(255,255,255,0.3);margin-top:1px;}
-.toggle{width:40px;height:22px;border-radius:11px;background:rgba(255,255,255,0.08);position:relative;transition:background .2s;flex-shrink:0;}
-.toggle.on{background:rgba(0,212,255,0.25);}
-.toggle::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.4);transition:transform .2s,background .2s;}
-.toggle.on::after{transform:translateX(18px);background:var(--teal);}
-
-/* ══ BOTTOM NAV ══ */
-#nav{
-  flex-shrink:0;height:calc(var(--nav-h) + var(--safe-bottom));
-  background:rgba(3,10,20,0.97);border-top:1px solid rgba(0,212,255,0.1);
-  display:flex;align-items:stretch;backdrop-filter:blur(16px);
-  position:relative;z-index:10;padding-bottom:var(--safe-bottom);
-}
-.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:none;cursor:pointer;padding:8px 4px;transition:opacity .12s;}
-.nb:active{opacity:.6;}
-.nb svg{transition:all .2s;}
-.nb span{font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:rgba(122,155,181,0.65);transition:color .2s;}
-.nb.on span{color:var(--teal);}
-.nb.on svg .s{stroke:var(--teal)!important;}
-#nav-ind{position:absolute;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent);box-shadow:0 0 8px var(--teal);transition:left .3s cubic-bezier(.4,0,.2,1),width .3s cubic-bezier(.4,0,.2,1);}
-
-/* ══ TICKER ══ */
-#ticker{
-  position:absolute;top:0;left:0;right:0;z-index:30;height:26px;
-  background:rgba(3,10,20,0.92);border-bottom:1px solid rgba(0,212,255,0.1);
-  overflow:hidden;backdrop-filter:blur(8px);
-}
-#tk-inner{display:flex;align-items:center;height:100%;white-space:nowrap;animation:tk-scroll 50s linear infinite;}
-@keyframes tk-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tk-item{display:inline-flex;align-items:center;gap:5px;padding:0 14px;font-size:10px;font-weight:700;letter-spacing:.3px;}
-.tk-sym{color:var(--teal);}
-.tk-sep{color:rgba(255,255,255,0.12);padding:0 3px;}
-
-/* ══ HEADER TIME ══ */
-#htime{position:absolute;top:calc(26px + var(--safe-top) + 8px);right:12px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.3);z-index:25;pointer-events:none;letter-spacing:.4px;}
-
-/* ══ TOAST ══ */
-#toast{
-  position:fixed;bottom:calc(var(--safe-bottom) + 72px);left:50%;
-  transform:translateX(-50%) translateY(12px);z-index:999;opacity:0;
-  background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.3);
-  backdrop-filter:blur(12px);border-radius:12px;padding:9px 20px;
-  font-size:13px;font-weight:700;color:var(--teal);white-space:nowrap;
-  transition:opacity .28s,transform .28s;pointer-events:none;
-}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-/* QUANTSIGNAL AI 2026: accessible neon interface */
-:root{--teal:#00e4db;--orange:#ff8900;--bg:#03080e;--border:rgba(0,228,219,.27)}
-#main{background:radial-gradient(ellipse at top,rgba(255,137,0,.11),transparent 48%),#03080e}
-#nav{border-top:1px solid rgba(0,228,219,.38)!important;box-shadow:0 -8px 30px rgba(0,228,219,.08)}
-.nb.on{color:#ff9b0b!important}
-.qs-extra{position:absolute;inset:0;overflow:auto;padding:18px 16px 24px;background:radial-gradient(circle at 85% 0%,rgba(255,128,0,.14),transparent 42%),#03080e;color:#f4f8fb;z-index:3}
-.qs-extra h2{font-size:22px;margin:12px 0 18px}.qs-extra h3{font-size:16px;margin:0 0 12px}.qs-extra .qs-card{background:linear-gradient(135deg,rgba(12,27,35,.98),rgba(6,11,20,.98));border:1px solid rgba(0,228,219,.35);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 0 18px rgba(0,228,219,.06)}
-.qs-extra .qs-gold{border-color:rgba(255,137,0,.55)}.qs-extra .qs-muted{color:#91a6b3;font-size:12px}.qs-extra .qs-price{font-size:26px;font-weight:800;margin:8px 0}.qs-extra button{border:1px solid rgba(255,137,0,.65);background:linear-gradient(130deg,#ff9d00,#ef6100);border-radius:12px;color:#101010;font-weight:800;padding:12px 14px;cursor:pointer}.qs-extra .qs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0}.qs-extra .qs-secondary{background:#0b1a23;color:#e9f7fa;border-color:#00e4db}.qs-extra input{width:100%;padding:12px;border-radius:10px;border:1px solid #28616b;background:#08141c;color:white;margin:10px 0}.qs-extra .qs-back{background:transparent;color:#00e4db;border:0;padding:6px 0}.qs-extra .qs-pill{display:inline-block;border:1px solid #ff8900;border-radius:30px;padding:5px 9px;font-size:11px;color:#ffb43d}.qs-extra .qs-cat{font-size:65px;text-align:center;filter:drop-shadow(0 0 14px #ff8900)}
-</style>
-<link rel="stylesheet" href="./premium-theme.css?v=3"/>
-</head>
-<body>
-
-<!-- ══ LOADING ══ -->
-<div id="loading">
-  <img id="ld-img" src="screens2/s01_splash.png" alt=""/>
-  <div id="ld-overlay"></div>
-  <div id="ld-content">
-    <div id="ld-bar-wrap"><div id="ld-bar"></div></div>
-    <div id="ld-label">ЗАГРУЗКА ДАННЫХ РЫНКА...</div>
-  </div>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0813">
+<title>QUANT NEXUS — QUANTSIGNAL AI</title>
+<link rel="preload" href="./assets/nexus-art.webp" as="image">
+<link rel="stylesheet" href="./nexus-singularity.css?v=3"><link rel="stylesheet" href="./nexus-terminal.css?v=2">
+</head><body><a class="nx-skip" href="#nx-main">К основному содержимому</a><div id="app">
+<svg xmlns="http://www.w3.org/2000/svg" class="nx-symbols" aria-hidden="true"><defs>
+<symbol id="i-inf" viewBox="0 0 32 20"><path d="M16 10c-3-4-5.3-7-8.5-7a7 7 0 0 0 0 14c3.2 0 5.5-3 8.5-7s5.3-7 8.5-7a7 7 0 0 1 0 14c-3.2 0-5.5-3-8.5-7Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M5 18v-6h3v6m3 0V7h3v11m3 0V3h3v15"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12l10 3 10-3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 6 5 4 4-7 4 7 5-4-2 12H5zm2 15h14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</symbol></defs></svg>
+<div id="nx-splash" class="nx-splash" inert aria-hidden="true"><div><svg class="nx-icon"><use href="#i-inf"></use></svg><strong>QUANT NEXUS</strong><progress id="nx-meter" max="100" value="0"></progress><small id="nx-loading-number">0%</small></div></div><noscript><p class="nx-notice">Для работы QUANT NEXUS нужен JavaScript. Откройте приложение в Telegram.</p></noscript>
+<main class="nx-main" id="nx-main">
+<section class="nx-view nx-home" id="view-nexus" data-view="nexus">
+<header class="nx-brandbar"><div class="nx-brand"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg><b>QUANTSIGNAL AI</b></div><span class="nx-pro"><svg class="nx-icon" aria-hidden="true"><use href="#i-crown"></use></svg> SINGULARITY V2</span></header>
+<div class="nx-heading"><h1 tabindex="-1">QUANT NEXUS</h1><p>Единая экосистема искусственного интеллекта</p></div>
+<div class="nx-art nx-art--earth" aria-hidden="true"><span class="nx-earth-fallback"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg></span></div>
+<div class="nx-modules">
+<button type="button" class="nx-module" data-go="studio"><span><svg class="nx-icon" aria-hidden="true"><use href="#i-cube"></use></svg> <b>QUANT STUDIO</b></span><small>Генерация контента<br>изображения · музыка</small></button>
+<button type="button" class="nx-module" data-go="voice"><span><svg class="nx-icon" aria-hidden="true"><use href="#i-wave"></use></svg> <b>QUANT VOICE</b></span><small>Голосовые технологии<br>диктовка · озвучка</small></button>
+<button type="button" class="nx-module" data-go="code"><span><svg class="nx-icon" aria-hidden="true"><use href="#i-code"></use></svg> <b>QUANT CODE</b></span><small>Разработка и автоматизация<br>код · боты · интеграции</small></button>
+<button type="button" class="nx-module" data-go="agents"><span><svg class="nx-icon" aria-hidden="true"><use href="#i-layers"></use></svg> <b>QUANT AGENTS</b></span><small>AI-агенты и планирование<br>цели · задачи · сценарии</small></button>
 </div>
+<button type="button" class="nx-enter" data-go="chat">ENTER NEXUS <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button><section class="nx-worklinks" aria-label="БЫСТРЫЙ СТАРТ"><p>БЫСТРЫЙ СТАРТ</p><div><button type="button" class="nx-shortcut" data-go="image">Изображения <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="music">Музыка <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="code">Программирование <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="login">Вход в Telegram <span aria-hidden="true">›</span></button></div></section>
+</section>
+<section class="nx-view" id="view-chat" data-view="chat" hidden>
+<header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">AI-Чат</h2><p id="chat-title">QUANT NEXUS</p></div><button type="button" class="nx-round" data-go="settings" aria-label="Настройки"><svg class="nx-icon" aria-hidden="true"><use href="#i-settings"></use></svg></button></header>
+<div class="nx-art nx-art--android" aria-hidden="true"><span class="nx-android-fallback"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg></span></div>
+<section class="chat nx-chat" id="nexus-chat" aria-label="Беседа">
+<div class="log" id="log" role="log" aria-live="polite"><div class="bubble ai">Чем могу помочь сегодня?</div></div>
+<div class="nx-suggestions">
+<button type="button" class="nx-row" data-prompt="Помоги создать контент. Начни с вопросов о теме, аудитории и формате."><svg class="nx-icon" aria-hidden="true"><use href="#i-star"></use></svg><span>Создать контент</span><em>›</em></button>
+<button type="button" class="nx-row" data-prompt="Помоги проанализировать крипторынок. Уточни актив, таймфрейм и какие актуальные данные тебе нужны. Не выдумывай котировки."><svg class="nx-icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>Проанализировать рынок</span><em>›</em></button>
+<button type="button" class="nx-row" data-prompt="Помоги спланировать задачи. Уточни мою цель и сроки, затем предложи приоритеты."><svg class="nx-icon" aria-hidden="true"><use href="#i-list"></use></svg><span>Спланировать задачи</span><em>›</em></button>
+<button type="button" class="nx-row" data-prompt="Помоги автоматизировать процесс. Сначала уточни, какие шаги сейчас выполняются вручную."><svg class="nx-icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Автоматизировать процесс</span><em>›</em></button>
+</div>
+<div class="nx-chat-meta"><span class="live" id="service-status">● ПРОВЕРКА</span><span class="status" id="status" role="status"></span></div>
+<div class="compose"><button type="button" class="mic" id="mic" aria-label="Голосовой ввод"><svg class="nx-icon" aria-hidden="true"><use href="#i-mic"></use></svg></button><textarea id="prompt" rows="1" maxlength="4000" aria-label="Сообщение" placeholder="Напишите сообщение…"></textarea><button type="button" class="send" id="send" aria-label="Отправить">↑</button></div>
+</section>
+</section>
+<section class="nx-view" id="view-agents" data-view="agents" hidden>
+<header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">AI-Агенты</h2><p>Настрой задачи для Nexus</p></div><div></div></header>
+<div class="nx-agent-card"><span class="nx-agent-orb"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg></span><div><small>Выбранные сценарии</small><strong id="nx-agent-count" aria-live="polite">0 <span>/ 4</span></strong><p>Режим планирования</p></div></div>
+<div class="nx-agents">
+<label class="nx-row"><svg class="nx-icon" aria-hidden="true"><use href="#i-chart"></use></svg><span><b>Агент рынка</b><small>Анализ рынка · идеи для проверки</small></span><input type="checkbox" class="nx-switch" value="Агент рынка"></label>
+<label class="nx-row"><svg class="nx-icon" aria-hidden="true"><use href="#i-play"></use></svg><span><b>Контент-агент</b><small>Идеи · генерация · план публикаций</small></span><input type="checkbox" class="nx-switch" value="Контент-агент"></label>
+<label class="nx-row"><svg class="nx-icon" aria-hidden="true"><use href="#i-case"></use></svg><span><b>Бизнес-агент</b><small>Задачи · стратегия · рост</small></span><input type="checkbox" class="nx-switch" value="Бизнес-агент"></label>
+<label class="nx-row"><svg class="nx-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><b>Личный ассистент</b><small>План · напоминания · фокус</small></span><input type="checkbox" class="nx-switch" value="Личный ассистент"></label>
+</div>
+<button type="button" class="nx-agent-create" id="nx-create-agent">Создать нового агента <strong>+</strong></button>
+<p class="nx-note">Агенты пока составляют планы в чате. Фоновые действия не запущены.</p>
+<div class="nx-terrain" aria-hidden="true"></div>
+</section>
+<section class="nx-view" id="view-tools" data-view="tools" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Инструменты</h2><p>Каталог QUANT NEXUS</p></div><div></div></header><section class="nx-worklinks" aria-label="СОЗДАТЬ ИЛИ НАСТРОИТЬ"><p>СОЗДАТЬ ИЛИ НАСТРОИТЬ</p><div><button type="button" class="nx-shortcut" data-go="image">Изображения <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="music">Музыка <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="code">Программирование <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="voice">Озвучивание <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="agents">AI-агенты <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="settings">Настройки <span aria-hidden="true">›</span></button></div></section><div class="catalog-tools" id="nexus-tools">
+ <input class="catalog-search" id="tool-search" type="search" placeholder="Найти инструмент…" aria-label="Поиск инструментов">
+ <div class="filters" id="tool-filters">
+  <button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="assistant">ASSISTANT</button><button class="filter" data-filter="content">CONTENT</button><button class="filter" data-filter="language">LANGUAGE</button><button class="filter" data-filter="creative">CREATIVE</button><button class="filter" data-filter="voice">VOICE</button><button class="filter" data-filter="development">CODE</button><button class="filter" data-filter="research">RESEARCH</button><button class="filter" data-filter="agents">AGENTS</button><button class="filter" data-filter="productivity">PRODUCTIVITY</button><button class="filter" data-filter="automation">AUTOMATION</button><button class="filter" data-filter="connectors">CONNECTORS</button>
+ </div>
+ <div class="catalog-count" id="tool-count">Загрузка…</div>
+ <div class="module-grid" id="module-grid" aria-live="polite">
+  <button class="module" data-tool="nexus-chat"><span class="module-head"><span class="module-icon">✦</span><span class="module-state available">AVAILABLE</span></span><b>NEXUS Chat</b><small>Central assistant and reasoning</small></button>
+  <button class="module" data-tool="nexus-writer"><span class="module-head"><span class="module-icon">✎</span><span class="module-state available">AVAILABLE</span></span><b>AI Writer</b><small>Posts, scripts, emails and ideas</small></button>
+  <button class="module" data-tool="nexus-translator"><span class="module-head"><span class="module-icon">文</span><span class="module-state available">AVAILABLE</span></span><b>AI Translator</b><small>Multilingual translation</small></button>
+ </div>
+ <div class="module-detail" id="module-detail"><h3 id="detail-title">Module</h3><p id="detail-description"></p><button id="detail-action" type="button">OPEN IN NEXUS CHAT</button></div>
+ <p class="catalog-note">Каталог показывает состояние инструментов. Запланированные интеграции ещё не подключены.</p>
+</div><section class="nx-worklinks" aria-label="ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ"><p>ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ</p><div><button type="button" class="nx-shortcut" data-go="terminal">Терминал <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="market">Рынок <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="strategies">Стратегии <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="portfolio">Учебный портфель <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="premium">Премиум <span aria-hidden="true">›</span></button></div></section></section>
+<section class="nx-view" id="view-settings" data-view="settings" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Настройки</h2><p>Персонализация Nexus</p></div><div></div></header><div class="settings" id="nexus-memory"><div class="setting"><div><b>Локальная память</b><small>Хранить заметку на этом устройстве. Изначально выключено.</small></div><input class="switch" id="memory" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div class="setting"><div><b>Озвучивать ответы</b><small>Использовать встроенный голос устройства.</small></div><input class="switch" id="speak" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div><b style="font-size:10px">Твоя заметка</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px;line-height:1.4">Заметка отправляется в чат только при включённой локальной памяти.</small><textarea id="memory-note" maxlength="1200" placeholder="Например: отвечай по-русски и объясняй простыми словами…"></textarea><button id="save-memory" type="button">Сохранить заметку</button><p class="nx-feedback" id="nx-memory-feedback" role="status"></p></div></div><p class="nx-note">Доступность голосового ввода зависит от браузера. Заметка памяти хранится на этом устройстве.</p></section>
+<section class="nx-view" id="view-login" data-view="login" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Вход</h2><p>QUANTSIGNAL AI</p></div><div></div></header><div class="nx-login"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg><h3 id="nx-login-name">Telegram</h3><p id="nx-login-state" aria-live="polite"></p><a id="nx-login-bot" class="nx-login-cta" href="https://t.me/QUANTSIGNAL_AI_BOT">Открыть бота</a><button type="button" class="nx-login-more" data-go="nexus">На главную</button></div></section>
+<section class="nx-view" id="view-workspace" data-view="workspace" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1" id="nx-workspace-title">Терминал</h2><p>QUANTSIGNAL / РАБОЧЕЕ ПРОСТРАНСТВО</p></div><div></div></header><div id="nx-terminal"></div></section><section class="nx-view" id="view-studio" data-view="studio" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">QUANT STUDIO</h2><p>Твоя творческая студия</p></div><div></div></header><div class="nx-studio-intro"><strong>Опиши идею. Nexus превратит её в файл.</strong><p>Генерация изображений и музыки доступна, когда владелец подключит провайдера.</p></div><section class="nx-worklinks" aria-label="СОЗДАТЬ"><p>СОЗДАТЬ</p><div><button type="button" class="nx-shortcut" data-go="image">Изображение <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="music">Музыку <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="code">Код <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-go="voice">Голосовой чат <span aria-hidden="true">›</span></button></div></section></section><section class="nx-view" id="view-code" data-view="code" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">QUANT CODE</h2><p>Генерация, объяснение и проверка кода</p></div><div></div></header><div class="nx-media-panel"><label for="nx-code-prompt">Опиши задачу или вставь код</label><textarea id="nx-code-prompt" class="nx-input" rows="7" maxlength="3400" placeholder="Например: сделай на Python Telegram-бота с кнопкой «Назад»"></textarea><p class="nx-note">Код попадёт в чат. Nexus не запускает команды и не меняет репозитории без отдельной интеграции.</p><div class="nx-worklinks"><div><button type="button" class="nx-shortcut" data-code-task="write">Написать код ›</button><button type="button" class="nx-shortcut" data-code-task="explain">Объяснить ›</button><button type="button" class="nx-shortcut" data-code-task="debug">Найти проблему ›</button><button type="button" class="nx-shortcut" data-code-task="tests">Сделать тесты ›</button></div></div><p id="nx-code-status" role="status" class="nx-note"></p></div></section><section class="nx-view" id="view-voice" data-view="voice" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">QUANT VOICE</h2><p>Диктовка и озвучивание ответов</p></div><div></div></header><div class="nx-media-panel"><strong>Говори с Nexus</strong><p>В чате можно диктовать через микрофон клавиатуры. Если браузер разрешает, доступна и кнопка микрофона в приложении.</p><button class="nx-studio-action" id="nx-voice-chat" type="button">Открыть чат с озвучиванием</button><p class="nx-note">Озвучивает встроенный голос телефона, если он доступен.</p></div></section><section class="nx-view" id="view-image" data-view="image" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Изображения</h2><p>QUANT STUDIO / ГЕНЕРАЦИЯ</p></div><div></div></header><div class="nx-media-panel nx-media--image"><div aria-hidden="true" class="nx-media-emblem">✧</div><form class="nx-media-form" data-media="image"><label for="nx-image-prompt">Какую картинку создать?</label><textarea class="nx-input" id="nx-image-prompt" name="prompt" required maxlength="600" rows="4" placeholder="Например: космический город в фиолетовых тонах, золотые огни, вид сверху"></textarea><button type="submit" class="nx-studio-action" disabled>Создать изображение</button><p class="nx-media-status nx-note" role="status">Проверяем доступность генерации…</p></form><div class="nx-media-result" aria-live="polite"></div></div></section><section class="nx-view" id="view-music" data-view="music" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Музыка</h2><p>QUANT STUDIO / ГЕНЕРАЦИЯ</p></div><div></div></header><div class="nx-media-panel nx-media--music"><div aria-hidden="true" class="nx-media-emblem">♫</div><form class="nx-media-form" data-media="music"><label for="nx-music-prompt">Какой трек сделать?</label><textarea class="nx-input" id="nx-music-prompt" name="prompt" required minlength="10" maxlength="600" rows="4" placeholder="Например: атмосферный G House, 124 BPM, глубокий бас, инструментал"></textarea><label for="nx-music-lyrics">Текст песни <small>(необязательно)</small></label><textarea class="nx-input" id="nx-music-lyrics" name="lyrics" maxlength="3500" rows="3" placeholder="Без текста получится инструментал"></textarea><button type="submit" class="nx-studio-action" disabled>Создать музыку</button><p class="nx-media-status nx-note" role="status">Проверяем доступность генерации…</p></form><div class="nx-media-result" aria-live="polite"></div></div></section></main>
+<nav class="nx-tabbar" aria-label="Навигация Nexus">
+<button type="button" data-go="nexus" aria-current="page"><svg class="nx-icon" aria-hidden="true"><use href="#i-home"></use></svg><span>NEXUS</span></button>
+<button type="button" data-go="tools"><svg class="nx-icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Инструменты</span></button>
+<button type="button" data-go="chat" class="nx-tab-core" aria-label="AI-Чат"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg></button>
+<button type="button" data-go="studio"><svg class="nx-icon" aria-hidden="true"><use href="#i-cube"></use></svg><span>Студия</span></button>
+<button type="button" data-go="profile"><svg class="nx-icon" aria-hidden="true"><use href="#i-user"></use></svg><span>Профиль</span></button>
+</nav>
+</div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-<!-- ══ APP ══ -->
-<div id="app">
 
-  <!-- SPLASH -->
-  <div class="phase" id="splash">
-    <img src="screens2/s01_splash.png" style="width:100%;height:100%;object-fit:cover;" alt=""/>
-  </div>
-
-  <!-- ONBOARDING -->
-  <div class="phase" id="onboard">
-    <button id="ob-skip">Пропустить</button>
-    <div class="ob-slides">
-      <div class="ob-track" id="ob-track">
-        <div class="ob-slide"><img src="screens2/s02_ob1.png" alt=""/></div>
-        <div class="ob-slide"><img src="screens2/s03_ob2.png" alt=""/></div>
-        <div class="ob-slide"><img src="screens2/s04_ob3.png" alt=""/></div>
-      </div>
-    </div>
-    <div class="ob-footer">
-      <div class="ob-dots">
-        <div class="ob-dot on"></div>
-        <div class="ob-dot"></div>
-        <div class="ob-dot"></div>
-      </div>
-      <button id="ob-btn">Далее</button>
-    </div>
-  </div>
-
-  <!-- MAIN -->
-  <div class="phase" id="main">
-
-    <!-- Ticker -->
-    <div id="ticker"><div id="tk-inner"></div></div>
-    <!-- Time -->
-    <div id="htime">--:--</div>
-
-    <div id="screens">
-
-      <!-- HOME -->
-      <div class="scr on" data-s="home">
-        <img class="scr-bg" src="screens2/s05_home.png" alt=""/>
-        <!-- tap zone → signals screen -->
-        <div style="position:absolute;top:5%;right:0;width:45%;height:25%;cursor:pointer;" onclick="goScreen('analysis',document.querySelector('.nb[data-t=analysis]'))"></div>
-        <div id="home-live">
-          <div class="hl-row">
-            <div class="hl-coin">
-              <span class="hl-lbl">Bitcoin</span>
-              <span class="hl-price" id="btc-p">$—</span>
-              <span class="hl-chg" id="btc-c">—</span>
-            </div>
-            <div class="hl-coin">
-              <span class="hl-lbl">Ethereum</span>
-              <span class="hl-price" id="eth-p">$—</span>
-              <span class="hl-chg" id="eth-c">—</span>
-            </div>
-            <div class="hl-fg">
-              <span class="hl-lbl">Индекс страха</span>
-              <span class="fg-num" id="fg-n" style="color:var(--teal)">—</span>
-              <span class="fg-txt" id="fg-t" style="color:var(--teal)">Загрузка...</span>
-            </div>
-          </div>
-          <div class="hl-live">
-            <div class="live-dot"></div>
-            <span class="live-txt">РЫНОК</span>
-            <span class="live-time" id="ltime">обновление...</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SIGNALS -->
-      <div class="scr" data-s="signals">
-        <img class="scr-bg" src="screens2/s06_signals.png" alt=""/>
-        <div id="signals-live"><div class="qs-section-title">ТОРГОВЫЕ СИГНАЛЫ <small>КРИПТО · РАСЧЁТНЫЕ УРОВНИ</small></div>
-          <div class="sig-card">
-            <div class="sc-top">
-              <span class="sc-name">BTC/USDT</span>
-              <span class="sc-badge long" id="s-btc-badge">LONG</span>
-            </div>
-            <div class="sc-levels">
-              <div class="sc-lvl"><span class="k">Вход</span><span class="v entry" id="s-btc-entry">—</span></div>
-              <div class="sc-lvl"><span class="k">Цель</span><span class="v tp" id="s-btc-tp">—</span></div>
-              <div class="sc-lvl"><span class="k">Стоп</span><span class="v sl" id="s-btc-sl">—</span></div>
-            </div>
-            <div class="sc-conf">
-              <span style="font-size:9px;color:rgba(255,255,255,0.35);font-weight:700;">Уверенность</span>
-              <div class="sc-bar-bg" style="flex:1;margin:0 8px;"><div class="sc-bar-fill" id="s-btc-bar" style="width:0%;background:linear-gradient(90deg,var(--teal),var(--green));"></div></div>
-              <span class="sc-conf-val" id="s-btc-conf">—%</span>
-            </div>
-          </div>
-          <div class="sig-card">
-            <div class="sc-top">
-              <span class="sc-name">ETH/USDT</span>
-              <span class="sc-badge hold" id="s-eth-badge">HOLD</span>
-            </div>
-            <div class="sc-levels">
-              <div class="sc-lvl"><span class="k">Вход</span><span class="v entry" id="s-eth-entry">—</span></div>
-              <div class="sc-lvl"><span class="k">Цель</span><span class="v tp" id="s-eth-tp">—</span></div>
-              <div class="sc-lvl"><span class="k">Стоп</span><span class="v sl" id="s-eth-sl">—</span></div>
-            </div>
-            <div class="sc-conf">
-              <span style="font-size:9px;color:rgba(255,255,255,0.35);font-weight:700;">Уверенность</span>
-              <div class="sc-bar-bg" style="flex:1;margin:0 8px;"><div class="sc-bar-fill" id="s-eth-bar" style="width:0%;background:linear-gradient(90deg,var(--yellow),var(--orange));"></div></div>
-              <span class="sc-conf-val" id="s-eth-conf">—%</span>
-            </div>
-          </div>
-          <div class="sig-card">
-            <div class="sc-top">
-              <span class="sc-name">SOL/USDT</span>
-              <span class="sc-badge short" id="s-sol-badge">SHORT</span>
-            </div>
-            <div class="sc-levels">
-              <div class="sc-lvl"><span class="k">Вход</span><span class="v entry" id="s-sol-entry">—</span></div>
-              <div class="sc-lvl"><span class="k">Цель</span><span class="v tp" id="s-sol-tp">—</span></div>
-              <div class="sc-lvl"><span class="k">Стоп</span><span class="v sl" id="s-sol-sl">—</span></div>
-            </div>
-            <div class="sc-conf">
-              <span style="font-size:9px;color:rgba(255,255,255,0.35);font-weight:700;">Уверенность</span>
-              <div class="sc-bar-bg" style="flex:1;margin:0 8px;"><div class="sc-bar-fill" id="s-sol-bar" style="width:0%;background:linear-gradient(90deg,var(--red),#cc0000);"></div></div>
-              <span class="sc-conf-val" id="s-sol-conf">—%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ANALYSIS -->
-      <div class="scr" data-s="analysis">
-        <img class="scr-bg" src="screens2/s07_analysis.png" alt=""/>
-        <div id="analysis-live"><div class="qs-disclaimer">Предварительная оценка по изменению цены за 24 часа, не прогноз ИИ.</div>
-          <div class="an-header">
-            <span>🧠</span>
-            <span>AI АНАЛИЗ</span>
-          </div>
-          <div class="an-rows">
-            <div class="an-row">
-              <div class="an-row-left">
-                <div class="an-row-icon">₿</div>
-                <span class="an-row-key">ТРЕНД BTC</span>
-              </div>
-              <span class="an-row-val" id="an-trend">—</span>
-            </div>
-            <div class="an-row">
-              <div class="an-row-left">
-                <div class="an-row-icon">📈</div>
-                <span class="an-row-key">НАПРАВЛЕНИЕ</span>
-              </div>
-              <span class="an-row-val" id="an-signal">—</span>
-            </div>
-            <div class="an-row">
-              <div class="an-row-left">
-                <div class="an-row-icon">🛡</div>
-                <span class="an-row-key">УВЕРЕННОСТЬ</span>
-              </div>
-              <span class="an-row-val val-teal" id="an-conf">—%</span>
-            </div>
-          </div>
-          <div class="an-live-row">
-            <div style="display:flex;align-items:center;gap:6px;"><div class="live-dot"></div><span class="live-txt">РЫНОК</span></div>
-            <span style="font-size:10px;color:rgba(255,255,255,0.3);">@QUANTSIGNAL_AI</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- MARKETS -->
-      <div class="scr" data-s="markets">
-        <img class="scr-bg" src="screens2/s08_markets.png" alt=""/>
-        <div id="markets-live"><div class="qs-section-title">КРИПТОРЫНОК <small>ЦЕНЫ В USD</small></div>
-          <div id="mk-list"></div>
-        </div>
-      </div>
-
-      <!-- PROFILE (with plans tap zone) -->
-      <div class="scr" data-s="profile">
-        <img class="scr-bg" src="screens2/s09_plans.png" alt=""/>
-        <!-- tap zone on middle plans area  -->
-        <div style="position:absolute;top:55%;left:0;right:0;height:30%;cursor:pointer;" onclick="showToast('Тарифы — скоро!')"></div>
-        <div id="profile-live">
-          <div class="pf-header">
-            <div class="pf-avatar" id="pf-av">Q</div>
-            <div>
-              <div class="pf-name" id="pf-name">QUANTSIGNAL</div>
-              <div class="pf-plan">БАЗОВЫЙ · Демо-интерфейс</div>
-            </div>
-          </div>
-          <div class="pf-stats">
-            <div class="pf-stat"><div class="sv">—</div><div class="sk">Точность не проверена</div></div>
-            <div class="pf-stat"><div class="sv" id="pf-sigs">—</div><div class="sk">Сигналов</div></div>
-            <div class="pf-stat"><div class="sv" id="pf-fg">—</div><div class="sk">Fear&amp;Greed</div></div>
-          </div>
-          <div class="pf-settings">
-            <div class="pf-row" onclick="togRow(this)">
-              <div class="pf-row-info"><div class="rl">Уведомления</div><div class="rd">Push-алерты при сигналах</div></div>
-              <div class="toggle on"></div>
-            </div>
-            <div class="pf-row" onclick="togRow(this)">
-              <div class="pf-row-info"><div class="rl">Звук сигналов</div><div class="rd">Звуковые оповещения</div></div>
-              <div class="toggle on"></div>
-            </div>
-            <div class="pf-row" onclick="togRow(this)">
-              <div class="pf-row-info"><div class="rl">Ночной режим</div><div class="rd">Тихие часы 23:00–08:00</div></div>
-              <div class="toggle"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /screens -->
-
-    <!-- BOTTOM NAV -->
-    <nav id="nav">
-      <div id="nav-ind"></div>
-      <button class="nb on" data-t="home" onclick="goScreen('home',this)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path class="s" d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="var(--teal)"/>
-          <polyline class="s" points="9 22 9 12 15 12 15 22" stroke="var(--teal)"/>
-        </svg>
-        <span>Главная</span>
-      </button>
-      <button class="nb" data-t="signals" onclick="goScreen('signals',this)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-          <polyline class="s" points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="rgba(122,155,181,0.65)"/>
-        </svg>
-        <span>Сигналы</span>
-      </button>
-      <button class="nb" data-t="analysis" onclick="goScreen('analysis',this)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-          <circle class="s" cx="12" cy="12" r="3" stroke="rgba(122,155,181,0.65)"/>
-          <path class="s" d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" stroke="rgba(122,155,181,0.65)"/>
-        </svg>
-        <span>Анализ</span>
-      </button>
-      <button class="nb" data-t="markets" onclick="goScreen('markets',this)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-          <rect class="s" x="2" y="3" width="20" height="14" rx="2" stroke="rgba(122,155,181,0.65)"/>
-          <path class="s" d="M8 21h8M12 17v4" stroke="rgba(122,155,181,0.65)"/>
-          <polyline class="s" points="6 8 10 12 14 8 18 12" stroke="rgba(122,155,181,0.65)"/>
-        </svg>
-        <span>Рынки</span>
-      </button>
-      <button class="nb" data-t="profile" onclick="goScreen('profile',this)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-          <path class="s" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="rgba(122,155,181,0.65)"/>
-          <circle class="s" cx="12" cy="7" r="4" stroke="rgba(122,155,181,0.65)"/>
-        </svg>
-        <span>Профиль</span>
-      </button>
-    </nav>
-  </div><!-- /main -->
-</div><!-- /app -->
-
-<div id="toast"></div>
-
-<script>
-// ═══════════════ TELEGRAM SDK ═══════════════
-(function(){
-  const tg = window.Telegram?.WebApp;
-  if(!tg) return;
-  tg.ready(); tg.expand();
-  const u = tg.initDataUnsafe?.user;
-  if(u){
-    const n = (u.first_name || u.username || 'Трейдер').toUpperCase();
-    document.getElementById('pf-name').textContent = n;
-    document.getElementById('pf-av').textContent = n.charAt(0);
-  }
-})();
-
-// ═══════════════ LOADING ═══════════════
-let started = false;
-const ldBar = document.getElementById('ld-bar');
-let prog = 0;
-const ldTimer = setInterval(() => {
-  prog = Math.min(prog + 8, 95);
-  ldBar.style.width = prog + '%';
-}, 120);
-
-setTimeout(startApp, 1800);
-
-function startApp(){
-  if(started) return; started = true;
-  clearInterval(ldTimer);
-  ldBar.style.width = '100%';
-  setTimeout(() => {
-    document.getElementById('loading').classList.add('out');
-    setTimeout(() => {
-      document.getElementById('loading').style.display = 'none';
-      showPhase('splash');
-    }, 500);
-  }, 300);
-}
-
-// ═══════════════ PHASES ═══════════════
-function showPhase(id){
-  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
-  document.getElementById(id)?.classList.add('active');
-  if(id==='splash') setTimeout(() => showPhase('onboard'), 2200);
-  if(id==='main'){ initMain(); }
-}
-document.getElementById('splash').addEventListener('click', () => showPhase('onboard'));
-
-// ═══════════════ ONBOARDING ═══════════════
-let obStep = 0;
-const OB_N = 3;
-const obTrack = document.getElementById('ob-track');
-const obBtn = document.getElementById('ob-btn');
-
-function updateOb(){
-  document.querySelectorAll('.ob-dot').forEach((d,i) => d.classList.toggle('on', i===obStep));
-  obBtn.textContent = obStep < OB_N-1 ? 'Далее' : 'Начать →';
-}
-obBtn.addEventListener('click', () => {
-  if(obStep < OB_N-1){ obStep++; obTrack.style.transform=`translateX(-${obStep*100}%)`; updateOb(); }
-  else showPhase('main');
-});
-document.getElementById('ob-skip').addEventListener('click', () => showPhase('main'));
-
-let obSX = 0;
-obTrack.addEventListener('touchstart', e=>{obSX=e.touches[0].clientX;},{passive:true});
-obTrack.addEventListener('touchend', e=>{
-  const dx = e.changedTouches[0].clientX - obSX;
-  if(dx<-50 && obStep<OB_N-1){obStep++;obTrack.style.transform=`translateX(-${obStep*100}%)`;updateOb();}
-  if(dx>50 && obStep>0){obStep--;obTrack.style.transform=`translateX(-${obStep*100}%)`;updateOb();}
-});
-
-// ═══════════════ MAIN INIT ═══════════════
-function initMain(){
-  updateInd(document.querySelector('.nb.on'));
-  clock();
-  fetchData();
-  setInterval(fetchData, 60000);
-}
-
-// ═══════════════ CLOCK ═══════════════
-function clock(){
-  const tick = ()=>{
-    const n=new Date();
-    document.getElementById('htime').textContent =
-      String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
-  };
-  tick(); setInterval(tick, 10000);
-}
-
-// ═══════════════ DATA ═══════════════
-async function fetchData(){
-  try{
-    const r = await fetch(
-      'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,ripple,the-open-network,dogecoin,avalanche-2&vs_currencies=usd&include_24hr_change=true',
-      {signal:AbortSignal.timeout(9000)}
-    );
-    const d = await r.json();
-    renderHome(d); renderSignals(d); renderAnalysis(d); renderMarkets(d);
-    buildTicker(d);
-    const now=new Date();
-    document.getElementById('ltime').textContent='обновлено '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  }catch(e){}
-  try{
-    const r = await fetch('https://api.alternative.me/fng/?limit=1',{signal:AbortSignal.timeout(7000)});
-    const d = await r.json();
-    const v = parseInt(d.data[0].value);
-    const col = v<25?'var(--red)':v<50?'var(--yellow)':v<75?'var(--green)':'var(--teal)';
-    document.getElementById('fg-n').textContent=v;
-    document.getElementById('fg-n').style.color=col;
-    document.getElementById('fg-t').textContent=fgLabel(v);
-    document.getElementById('fg-t').style.color=col;
-    document.getElementById('pf-fg').textContent=v;
-    document.getElementById('pf-fg').style.color=col;
-    renderAnalysisFG(v);
-  }catch(e){}
-}
-
-function fgLabel(v){
-  return v<=20?'Крайний страх':v<=40?'Страх':v<=60?'Нейтрально':v<=80?'Жадность':'Крайняя жадность';
-}
-
-function fmt(n){
-  if(n>=1000) return '$'+Math.round(n).toLocaleString('ru-RU');
-  if(n>=1)    return '$'+n.toFixed(2);
-  return '$'+n.toFixed(4);
-}
-function fmtC(c){ return (c>=0?'+':'')+c.toFixed(2)+'%'; }
-
-// ═══════════════ RENDER HOME ═══════════════
-function renderHome(d){
-  const b=d['bitcoin'], e=d['ethereum'];
-  if(b){
-    document.getElementById('btc-p').textContent=fmt(b.usd);
-    const el=document.getElementById('btc-c');
-    el.textContent=fmtC(b.usd_24h_change);
-    el.className='hl-chg '+(b.usd_24h_change>=0?'up':'dn');
-  }
-  if(e){
-    document.getElementById('eth-p').textContent=fmt(e.usd);
-    const el=document.getElementById('eth-c');
-    el.textContent=fmtC(e.usd_24h_change);
-    el.className='hl-chg '+(e.usd_24h_change>=0?'up':'dn');
-  }
-}
-
-// ═══════════════ RENDER TICKER ═══════════════
-const TK = {bitcoin:'BTC',ethereum:'ETH',solana:'SOL',binancecoin:'BNB',ripple:'XRP','the-open-network':'TON',dogecoin:'DOGE','avalanche-2':'AVAX'};
-function buildTicker(d){
-  let html='';
-  for(const [id,sym] of Object.entries(TK)){
-    const c=d[id]; if(!c) continue;
-    const up=c.usd_24h_change>=0;
-    html+=`<span class="tk-item"><span class="tk-sym">${sym}</span><span style="color:#fff">${fmt(c.usd)}</span><span style="color:${up?'var(--green)':'var(--red)'}">${fmtC(c.usd_24h_change)}</span></span><span class="tk-sep">·</span>`;
-  }
-  document.getElementById('tk-inner').innerHTML=html+html;
-}
-
-// ═══════════════ RENDER SIGNALS ═══════════════
-function renderSignals(d){
-  const coins = [
-    ['bitcoin','btc','BTC/USDT'],
-    ['ethereum','eth','ETH/USDT'],
-    ['solana','sol','SOL/USDT'],
-  ];
-  coins.forEach(([id,key,pair])=>{
-    const c=d[id]; if(!c) return;
-    const p=c.usd, ch=c.usd_24h_change;
-    let type='hold', conf=65;
-    if(ch < -2.5){type='short';conf=78;}
-    else if(ch > 1.5){type='long';conf=82;}
-    else if(ch > 0.3){type='long';conf=70;}
-    const badge=document.getElementById(`s-${key}-badge`);
-    badge.textContent=type.toUpperCase();
-    badge.className=`sc-badge ${type}`;
-    document.getElementById(`s-${key}-entry`).textContent=fmt(p);
-    document.getElementById(`s-${key}-tp`).textContent=fmt(p*(type==='short'?0.94:1.065));
-    document.getElementById(`s-${key}-sl`).textContent=fmt(p*(type==='short'?1.025:0.962));
-    document.getElementById(`s-${key}-conf`).textContent='Индикатор '+conf+'%';
-    setTimeout(()=>{ document.getElementById(`s-${key}-bar`).style.width=conf+'%'; },400);
-  });
-}
-
-// ═══════════════ RENDER ANALYSIS ═══════════════
-function renderAnalysis(d){
-  const b=d['bitcoin']; if(!b) return;
-  const ch=b.usd_24h_change;
-  const tEl=document.getElementById('an-trend');
-  const sEl=document.getElementById('an-signal');
-  const cEl=document.getElementById('an-conf');
-  if(ch>1.5){
-    tEl.textContent='РОСТ'; tEl.className='an-row-val val-bull';
-    sEl.textContent='ПОКУПКА'; sEl.className='an-row-val val-bull';
-    cEl.textContent='Расчёт';
-  } else if(ch < -2){
-    tEl.textContent='ПАДЕНИЕ'; tEl.className='an-row-val val-bear';
-    sEl.textContent='ПРОДАЖА'; sEl.className='an-row-val val-bear';
-    cEl.textContent='Расчёт';
-  } else {
-    tEl.textContent='БОКОВИК'; tEl.className='an-row-val val-neutral';
-    sEl.textContent='ОЖИДАНИЕ'; sEl.className='an-row-val val-neutral';
-    cEl.textContent='Расчёт';
-  }
-}
-function renderAnalysisFG(v){
-  const sEl=document.getElementById('an-signal');
-  if(!sEl||sEl.textContent!=='—') return; // don't overwrite if already set
-  if(v<=25){sEl.textContent='ПОКУПКА';sEl.className='an-row-val val-bull';}
-  else if(v>=75){sEl.textContent='ОСТОРОЖНО';sEl.className='an-row-val val-bear';}
-}
-
-// ═══════════════ RENDER MARKETS ═══════════════
-const MK_ORDER = [
-  ['bitcoin','BTC','Bitcoin'],
-  ['ethereum','ETH','Ethereum'],
-  ['solana','SOL','Solana'],
-  ['binancecoin','BNB','BNB Chain'],
-  ['ripple','XRP','Ripple'],
-  ['the-open-network','TON','TON'],
-  ['dogecoin','DOGE','Dogecoin'],
-  ['avalanche-2','AVAX','Avalanche'],
-];
-function renderMarkets(d){
-  let html='';
-  for(const [id,sym,name] of MK_ORDER){
-    const c=d[id]; if(!c) continue;
-    const up=c.usd_24h_change>=0;
-    html+=`<div class="mk-row">
-      <div class="mk-left">
-        <div class="mk-icon">${sym.charAt(0)}</div>
-        <div><div class="mk-sym">${sym}</div><div class="mk-name">${name}</div></div>
-      </div>
-      <div class="mk-right">
-        <span class="mk-price">${fmt(c.usd)}</span>
-        <span class="mk-chg ${up?'up':'dn'}">${fmtC(c.usd_24h_change)}</span>
-      </div>
-    </div>`;
-  }
-  document.getElementById('mk-list').innerHTML=html;
-}
-
-// ═══════════════ SCREEN NAV ═══════════════
-const SCR_ORDER=['home','signals','analysis','markets','profile'];
-function goScreen(id,btn){
-  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
-  document.querySelector(`.scr[data-s="${id}"]`)?.classList.add('on');
-  document.querySelectorAll('.nb').forEach(b=>{
-    b.classList.remove('on');
-    b.querySelectorAll('.s').forEach(el=>el.setAttribute('stroke','rgba(122,155,181,0.65)'));
-  });
-  btn.classList.add('on');
-  btn.querySelectorAll('.s').forEach(el=>el.setAttribute('stroke','var(--teal)'));
-  updateInd(btn);
-}
-function updateInd(btn){
-  if(!btn) return;
-  const nav=document.getElementById('nav');
-  const ind=document.getElementById('nav-ind');
-  const br=btn.getBoundingClientRect(), nr=nav.getBoundingClientRect();
-  ind.style.left=(br.left-nr.left+br.width*.18)+'px';
-  ind.style.width=(br.width*.64)+'px';
-}
-window.addEventListener('resize',()=>updateInd(document.querySelector('.nb.on')));
-
-// swipe between screens
-let swX=0;
-document.getElementById('screens').addEventListener('touchstart',e=>{swX=e.touches[0].clientX;},{passive:true});
-document.getElementById('screens').addEventListener('touchend',e=>{
-  const dx=e.changedTouches[0].clientX-swX;
-  if(Math.abs(dx)<45) return;
-  const cur=document.querySelector('.scr.on')?.dataset.s;
-  const idx=SCR_ORDER.indexOf(cur);
-  if(dx<-60 && idx<SCR_ORDER.length-1){
-    const btn=document.querySelector(`.nb[data-t="${SCR_ORDER[idx+1]}"]`);
-    if(btn) goScreen(SCR_ORDER[idx+1],btn);
-  }
-  if(dx>60 && idx>0){
-    const btn=document.querySelector(`.nb[data-t="${SCR_ORDER[idx-1]}"]`);
-    if(btn) goScreen(SCR_ORDER[idx-1],btn);
-  }
-});
-
-// ═══════════════ PROFILE TOGGLES ═══════════════
-function togRow(row){
-  const t=row.querySelector('.toggle');
-  t.classList.toggle('on');
-  showToast(t.classList.contains('on')?'Включено':'Выключено');
-}
-
-// ═══════════════ TOAST ═══════════════
-let toastT;
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200);
-}
-</script>
-
-<!-- Extra functional screens: premium, strategies, portfolio, settings -->
-<script>
-(function(){
- const pages={
- strategies:{title:'⚡ ИИ-стратегии',body:`<div class="qs-card qs-gold"><h3>Стратегии QUANTSIGNAL AI</h3><div class="qs-muted">Обучающие инструменты — не торговые рекомендации</div></div><div class="qs-card"><h3>⚡ Скальпинг</h3><p>Короткие сделки и контроль риска.</p><button onclick="qsNotify('Демо-режим стратегии')">Подробнее</button></div><div class="qs-card"><h3>📈 Свинг-трейдинг</h3><p>Анализ движения на горизонте нескольких дней.</p><button onclick="qsNotify('Демо-режим стратегии')">Подробнее</button></div><div class="qs-card"><h3>🪙 Долгосрочная</h3><p>Планирование портфеля и распределение активов.</p><button onclick="qsOpen('portfolio')">Открыть портфель</button></div>`},
- portfolio:{title:'◈ Мой портфель',body:`<div class="qs-card qs-gold"><div class="qs-muted">ДЕМОНСТРАЦИОННЫЙ ПОРТФЕЛЬ</div><div class="qs-price" id="qs-total">$0.00</div><div class="qs-muted">Без подключения биржи реальные активы не отображаются</div></div><div class="qs-card"><h3>Добавить демо-позицию</h3><input id="qs-coin" placeholder="Монета, например BTC" maxlength="12"><input id="qs-amount" type="number" min="0" step="any" placeholder="Количество"><button onclick="qsAddPosition()">Добавить</button></div><div class="qs-card"><h3>Мои позиции</h3><div id="qs-positions" class="qs-muted">Пока нет позиций</div></div>`},
- premium:{title:'👑 QUANTSIGNAL PREMIUM',body:`<div class="qs-cat">🐈‍⬛</div><div class="qs-card qs-gold"><h3>Возможности Premium</h3><p>✓ Расширенная аналитика</p><p>✓ Уведомления о событиях</p><p>✓ Сохранённые стратегии</p><p>✓ Приоритетная поддержка</p><p class="qs-muted">Подключение функций и оплаты находится в разработке</p></div><div class="qs-card"><div class="qs-row"><b>1 месяц</b><span class="qs-pill">СКОРО</span></div><div class="qs-row"><b>3 месяца</b><span class="qs-pill">СКОРО</span></div><div class="qs-row"><b>12 месяцев</b><span class="qs-pill">СКОРО</span></div><button onclick="qsNotify('Оплата пока не подключена')">Узнать о запуске</button></div>`},
- settings:{title:'⚙ Настройки',body:`<div class="qs-card"><div class="qs-row"><span>Язык</span><b>Русский</b></div><div class="qs-row"><span>Тема</span><b>Тёмная / Неон</b></div><div class="qs-row"><span>Уведомления</span><input style="width:22px" type="checkbox" id="qs-alerts" onchange="localStorage.setItem('qs-alerts',this.checked)"></div></div><div class="qs-card"><h3>Аккаунт</h3><div class="qs-muted">Telegram Mini App</div><button onclick="qsOpen('premium')">Premium</button></div>`}
- };
- window.qsNotify=function(m){if(typeof showToast==='function')showToast(m);else alert(m)};
- window.qsOpen=function(name){const old=document.getElementById('qs-extra');if(old)old.remove();if(!pages[name])return;const layer=document.createElement('section');layer.id='qs-extra';layer.className='qs-extra';layer.innerHTML='<button class="qs-back" onclick="qsClose()">← Назад</button><h2>'+pages[name].title+'</h2>'+pages[name].body;document.getElementById('screens').appendChild(layer);if(name==='portfolio')qsRenderPositions();if(name==='settings'){document.getElementById('qs-alerts').checked=localStorage.getItem('qs-alerts')==='true'}};
- window.qsClose=function(){document.getElementById('qs-extra')?.remove()};
- window.qsAddPosition=function(){const coin=document.getElementById('qs-coin').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12),amount=Number(document.getElementById('qs-amount').value);if(!coin||!Number.isFinite(amount)||amount<=0){qsNotify('Укажите монету и количество');return}const items=JSON.parse(localStorage.getItem('qs-demo-positions')||'[]');items.push({coin,amount});localStorage.setItem('qs-demo-positions',JSON.stringify(items));qsRenderPositions();qsNotify('Демо-позиция добавлена')};
- window.qsRenderPositions=function(){const el=document.getElementById('qs-positions');if(!el)return;const items=JSON.parse(localStorage.getItem('qs-demo-positions')||'[]');el.textContent=items.length?items.map(p=>p.coin+' — '+p.amount).join(' | '):'Пока нет позиций'};
- const nav=document.getElementById('nav');if(nav){const more=document.createElement('button');more.className='nb';more.innerHTML='<span style="font-size:23px;color:#ff8900">◈</span><span>Ещё</span>';more.onclick=function(){qsOpen('strategies')};nav.appendChild(more)};
- const profile=document.querySelector('.scr[data-s="profile"]');if(profile){const menu=document.createElement('div');menu.style.cssText='position:absolute;top:12px;right:12px;z-index:30;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:95%';menu.innerHTML='<button onclick="qsOpen(\'portfolio\')">Портфель</button><button onclick="qsOpen(\'premium\')">Premium</button><button onclick="qsOpen(\'settings\')">⚙</button>';menu.querySelectorAll('button').forEach(b=>b.style.cssText='background:#071b22;color:#fff;border:1px solid #ff8900;border-radius:10px;padding:9px');profile.appendChild(menu)};
- const oldGo=window.goScreen;if(typeof oldGo==='function'){window.goScreen=function(id,btn){qsClose();return oldGo(id,btn)}};
-})();
-</script>
-</body>
-</html>
+<script src="./nexus-terminal.js?v=2"></script><script src="./nexus-app.js?v=3"></script><script src="./nexus-studio.js?v=3"></script></body></html>
