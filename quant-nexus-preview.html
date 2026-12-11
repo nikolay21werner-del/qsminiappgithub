@@ -139,6 +139,112 @@ main{padding:25px 22px 42px}
  .core{padding:16px}.mode{padding:11px}.module-grid{gap:7px}.module{padding:10px;min-height:116px}
 }
 
+
+/* QUANTSIGNAL AI — signature luxury terminal UI */
+:root{
+ --bg:#05090c;--panel:#0b1418;--panel2:#101e22;--teal:#66ead9;--gold:#e8bd70;
+ --line:rgba(102,234,217,.19);--white:#f5faf9;--muted:#91a5a7;
+}
+body{
+ background:
+  radial-gradient(ellipse 75% 34% at 50% -8%,rgba(54,179,164,.22),transparent 72%),
+  radial-gradient(ellipse 48% 28% at 100% 34%,rgba(191,142,67,.075),transparent 70%),
+  #05090c;
+}
+body:before{opacity:.105;background-size:48px 48px}
+header{
+ height:70px;border-bottom-color:rgba(255,255,255,.055);
+ background:rgba(5,9,12,.84);box-shadow:0 10px 35px rgba(0,0,0,.13);
+}
+.mark{
+ position:relative;overflow:hidden;border-radius:13px;
+ background:linear-gradient(145deg,#174c49 0%,#0b2025 75%);
+ border:1px solid rgba(102,234,217,.36);
+ box-shadow:0 0 0 4px rgba(102,234,217,.035),0 8px 26px rgba(0,0,0,.28);
+}
+.mark:after{content:"";position:absolute;inset:1px;border-radius:11px;border-top:1px solid rgba(255,255,255,.18);pointer-events:none}
+.pill{border-color:rgba(232,189,112,.25);color:#e8c783;background:rgba(232,189,112,.065)}
+main{padding-top:27px}
+.hero{position:relative;padding:14px 2px 22px;overflow:hidden}
+.hero:after{
+ content:"";position:absolute;right:-24px;top:5px;width:132px;height:132px;border-radius:50%;
+ border:1px solid rgba(102,234,217,.11);box-shadow:0 0 0 17px rgba(102,234,217,.025),0 0 0 36px rgba(102,234,217,.018);
+ pointer-events:none;
+}
+.hero .eyebrow{display:flex;align-items:center;gap:8px}
+.hero .eyebrow:before{content:"";width:19px;height:1px;background:var(--gold);display:inline-block}
+.hero h1{max-width:510px;font-size:clamp(36px,8vw,49px);line-height:1.02;letter-spacing:-2.2px;margin:15px 0 12px}
+.hero p{max-width:430px;color:#a1b0b2;font-size:12px;line-height:1.8}
+.quick-nav{
+ position:sticky;top:72px;z-index:4;padding:8px;margin:0 0 17px;
+ border:1px solid rgba(255,255,255,.07);border-radius:12px;
+ background:rgba(9,16,20,.82);backdrop-filter:blur(18px);
+ box-shadow:0 10px 28px rgba(0,0,0,.17);
+}
+.quick-nav a{flex:1;text-align:center;padding:10px 8px;border-radius:7px;font-size:8px;letter-spacing:1px}
+.quick-nav a:first-child{background:linear-gradient(135deg,rgba(102,234,217,.13),rgba(102,234,217,.035));border-color:rgba(102,234,217,.23)}
+.core{
+ border-radius:17px;padding:20px;
+ border:1px solid rgba(102,234,217,.25);
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(102,234,217,.12),transparent 47%),
+  linear-gradient(135deg,#102d2d 0%,#0b171c 62%,#11191b 100%);
+ box-shadow:0 20px 50px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+}
+.core:after{border-color:rgba(232,189,112,.16);box-shadow:0 0 0 23px rgba(232,189,112,.025),0 0 0 48px rgba(102,234,217,.02)}
+.orb{border-radius:14px;background:linear-gradient(145deg,rgba(102,234,217,.15),rgba(102,234,217,.035));border-color:rgba(102,234,217,.35);color:#a1fff1}
+.core h2{letter-spacing:.8px;font-size:15px}
+.core .sub{color:#b4d2ce;letter-spacing:1.4px;font-size:8px}
+.section{margin-top:27px;margin-bottom:12px}
+.section strong{color:#dbe8e6;font-size:9px;letter-spacing:1.6px}
+.section span{color:#83979a;font-size:8px;letter-spacing:1px}
+.mode,.module,.settings,.chat{box-shadow:0 10px 28px rgba(0,0,0,.13)}
+.mode{border-radius:11px}
+.mode.active{box-shadow:inset 0 1px rgba(255,255,255,.06),0 7px 22px rgba(30,151,140,.07)}
+.chat{border-radius:15px;padding:14px;background:linear-gradient(155deg,rgba(14,24,29,.97),rgba(8,15,19,.98))}
+.chat-head b{letter-spacing:1.25px}
+.live{color:#82ead8}
+.bubble.ai{background:linear-gradient(145deg,#122329,#0e1b20);border-color:rgba(102,234,217,.14)}
+.bubble.user{background:linear-gradient(135deg,#1b514b,#123b38);border-color:rgba(102,234,217,.18)}
+.compose textarea{background:#070e12;border-color:rgba(255,255,255,.085)}
+.send{background:linear-gradient(135deg,#79f0df,#42c6b8);box-shadow:0 5px 20px rgba(72,203,188,.18)}
+.mic{background:rgba(102,234,217,.055)}
+.catalog-search{background:#080f13;border-color:rgba(255,255,255,.09)}
+.filter{background:#0b1418;border-radius:7px}
+.filter.active{color:#9df6e9;border-color:rgba(102,234,217,.5);background:rgba(102,234,217,.09)}
+.module{
+ position:relative;overflow:hidden;min-height:126px;border-radius:12px;
+ background:linear-gradient(145deg,rgba(18,31,36,.98),rgba(9,16,20,.99));
+ border-color:rgba(255,255,255,.075);padding:14px;
+}
+.module:after{content:"";position:absolute;right:-25px;bottom:-38px;width:88px;height:88px;border-radius:50%;border:1px solid rgba(102,234,217,.075);box-shadow:0 0 0 12px rgba(102,234,217,.018);pointer-events:none}
+.module:active{border-color:rgba(102,234,217,.38);transform:translateY(1px)}
+.module-icon{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:7px;background:rgba(102,234,217,.075);border:1px solid rgba(102,234,217,.11)}
+.module-state{border:1px solid rgba(255,255,255,.055)}
+.module-state.available{border-color:rgba(102,234,217,.15);color:#8ce9d9}
+.module-state.preview{border-color:rgba(232,189,112,.17);color:#e8c783}
+.module b{font-size:10px;letter-spacing:.2px}
+.module small{max-width:95%;line-height:1.6}
+.module-detail{background:linear-gradient(145deg,#102329,#0b171b)}
+.settings{background:linear-gradient(145deg,#101c21,#0b1418)}
+.switch:checked{background:#2c9f94}
+#save-memory{background:rgba(102,234,217,.075);border-color:rgba(102,234,217,.24);color:#8ff2e4}
+.notice{border-left:2px solid rgba(232,189,112,.4);padding-left:10px}
+.footer{letter-spacing:2px;color:#718a8d}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid rgba(102,234,217,.65);outline-offset:3px}
+@media(max-width:390px){
+ main{padding-left:14px;padding-right:14px}
+ .hero h1{font-size:34px}
+ .quick-nav{gap:4px;padding:6px}
+ .quick-nav a{font-size:7px;padding:9px 5px}
+ .core{padding:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mark,.orb{animation:qnGlow 5s ease-in-out infinite alternate}
+ @keyframes qnGlow{from{box-shadow:0 0 0 rgba(102,234,217,0)}to{box-shadow:0 0 26px rgba(102,234,217,.12)}}
+}
+
 </style>
 </head>
 <body><div id="app">
