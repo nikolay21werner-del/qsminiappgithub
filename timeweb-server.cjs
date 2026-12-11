@@ -24,10 +24,10 @@ const publicRootFiles = new Set([
   "premium-theme.css", "nexus-singularity.css", "nexus-terminal.css",
   "api.js", "app.js", "i18n.js", "nexus-app.js", "nexus-film-home.js",
   "nexus-lab.js", "nexus-reels.js", "nexus-studio.js", "nexus-terminal.js",
-  "nexus-trends.js", "nexus-winter.css",
+  "nexus-trends.js", "nexus-winter.css", "monteir-gallery.js",
 ]);
 const types = {
-  ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8",
+  ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".json":"application/json; charset=utf-8",
   ".js":"text/javascript; charset=utf-8", ".png":"image/png",
   ".jpg":"image/jpeg", ".jpeg":"image/jpeg", ".webp":"image/webp",
   ".avif":"image/avif", ".svg":"image/svg+xml", ".gif":"image/gif",
@@ -86,13 +86,28 @@ const server = http.createServer(async (req, res) => {
     const file = path.join(root, rel);
     const stat = await fs.promises.stat(file).catch(() => null);
     if (!stat?.isFile()) return json(res, 404, {error:"not_found"});
-    res.writeHead(200, {
-      "Content-Type":type,
-      "Content-Length":stat.size,
-      "Cache-Control":asset ? "public, max-age=3600" : "no-cache",
-    });
-    if (req.method === "HEAD") return res.end();
-    await pipeline(fs.createReadStream(file), res);
+    const isVideo = type === "video/mp4" || type === "video/webm";
+    const headers = {"Content-Type":type, "Cache-Control":asset?"public, max-age=3600":"no-cache"};
+    if (isVideo) headers["Accept-Ranges"] = "bytes";
+    let start=0,end=stat.size-1,reply=200;
+    if (isVideo && req.headers.range) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+      const bad = () => {res.writeHead(416,{"Content-Range":`bytes */${stat.size}`,"Accept-Ranges":"bytes"}); return res.end();};
+      if (!match || (!match[1]&&!match[2]) || stat.size===0) return bad();
+      if (!match[1]) {
+        const suffix=Number(match[2]); if(!Number.isSafeInteger(suffix)||suffix<=0)return bad();
+        start=Math.max(0,stat.size-suffix);
+      } else {
+        start=Number(match[1]);
+        const reqEnd=match[2]?Number(match[2]):end;
+        if(!Number.isSafeInteger(start)||!Number.isSafeInteger(reqEnd)||start>=stat.size||reqEnd<start)return bad();
+        end=Math.min(end,reqEnd);
+      }
+      reply=206;headers["Content-Range"]=`bytes ${start}-${end}/${stat.size}`;
+    }
+    res.writeHead(reply,{...headers,"Content-Length":end-start+1});
+    if (req.method === "HEAD" || stat.size === 0) return res.end();
+    await pipeline(fs.createReadStream(file,{start,end}), res);
   } catch (error) {
     if (!res.headersSent) json(res, error instanceof URIError ? 400 : 500, {error:error instanceof URIError ? "invalid_path" : "internal"});
     else if (!res.writableEnded) res.destroy();

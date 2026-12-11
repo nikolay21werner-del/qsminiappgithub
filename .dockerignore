@@ -12,5 +12,7 @@
 !lib/**
 !assets/
 !assets/**
+!gallery-parts/
+!gallery-parts/**
 **/.env*
 **/.git*
