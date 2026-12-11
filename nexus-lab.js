@@ -151,6 +151,23 @@ q("nf-submit").addEventListener("click",async()=>{
 });
 for(const b of document.querySelectorAll("[data-lab-pick],[data-lab-mode]"))b.addEventListener("click",()=>pick(b.dataset.labPick||b.dataset.labMode));
 form.querySelectorAll("textarea,select,input[type=checkbox]").forEach(e=>e.addEventListener("input",()=>cancelQuote()));
+window.NexusLabDraft=Object.freeze({
+  read:()=>({mode,prompt:q("nf-prompt").value.trim().slice(0,450),lyrics:mode==="music"?q("nf-lyrics").value.trim().slice(0,3500):"",
+   model:q("nf-model").value,ratio:q("nf-format").value,seconds:Number(q("nf-duration").value),quality:q("nf-quality").value,aud:q("nf-sound").checked}),
+  load:(d={})=>{
+   if(busy||job)return false;
+   pick(Object.hasOwn(modeNames,d.mode)?d.mode:"textimage");
+   photos=[];refs={image:"",video:"",audio:""};for(const k of ["photos","image","video","audio"])jobs[k]=(jobs[k]||0)+1;
+   for(const id of ["nf-photos","nf-refimage","nf-refvideo","nf-refaudio"])q(id).value="";
+   text("nf-photos-note","");text("nf-ref-note","");
+   q("nf-prompt").value=String(d.prompt||"").slice(0,450);q("nf-lyrics").value=String(d.lyrics||"").slice(0,3500);
+   q("nf-model").value=d.model==="sunburst"?"sunburst":"nano";
+   q("nf-format").value=["9:16","1:1","16:9"].includes(d.ratio)?d.ratio:"9:16";
+   q("nf-duration").value=[5,8,15,30].includes(d.seconds)?String(d.seconds):"5";
+   q("nf-quality").value=d.quality==="480p"?"480p":"720p";q("nf-sound").checked=d.aud===true;
+   cancelQuote();return true;
+  }
+});
 window.addEventListener("nexus:route",e=>{if(e.detail==="lab")void capabilities();});
 pick(mode);if(!q("view-lab").hidden)void capabilities();
 

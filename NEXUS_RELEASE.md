@@ -44,3 +44,6 @@ Reference inspected: [public Matrix AI site](https://app.matrixai.art/). The pub
 
 ### Stars test mode only
 Optional sandbox checkout uses Telegram's separate /test/ Bot API, not the production payments endpoint. Environment: NEXUS_STARS_TEST_ENABLED=true, NEXUS_STARS_TEST_BOT_TOKEN (must differ from production), NEXUS_STARS_TEST_WEBHOOK_SECRET (24+ characters), NEXUS_STARS_TEST_TELEGRAM_IDS, and Upstash credentials. Test webhook path is /api/telegram/bot-webhook?view=stars-test. It verifies pre-checkout payer/currency/price and applies the test balance once per confirmed invoice. Test credits are not spending credits and cannot trigger media generation. The test mode is off by default. Real checkout, redeemable promotions, referral rewards, and payouts require a separate release.
+
+## Film home and projects
+The opening screen has three original cinematic images (Photo / Video / Music), a touch- and keyboard-controlled deck without autoplay, and direct links to the existing templates. The contact sheet is a compressed WebP and no video or WebGL runs on the opening screen. The project list stores up to 20 explicit local drafts per Telegram user/device. It saves text, model, aspect, duration and audio options only. It never saves reference files, credentials, or request tokens. Reopening or saving a draft does not submit a generation nor an estimate.

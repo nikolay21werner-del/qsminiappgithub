@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0b0813">
 <title>QUANT NEXUS — QUANTSIGNAL AI</title>
 <link rel="preload" href="./assets/nexus-art.webp" as="image">
-<link rel="stylesheet" href="./nexus-singularity.css?v=6"><link rel="stylesheet" href="./nexus-terminal.css?v=2">
+<link rel="preload" href="./assets/nexus-film-deck.webp" as="image"><link rel="stylesheet" href="./nexus-singularity.css?v=7"><link rel="stylesheet" href="./nexus-terminal.css?v=2">
 </head><body><a class="nx-skip" href="#nx-main">К основному содержимому</a><div id="app">
 <svg xmlns="http://www.w3.org/2000/svg" class="nx-symbols" aria-hidden="true"><defs>
 <symbol id="i-inf" viewBox="0 0 32 20"><path d="M16 10c-3-4-5.3-7-8.5-7a7 7 0 0 0 0 14c3.2 0 5.5-3 8.5-7s5.3-7 8.5-7a7 7 0 0 1 0 14c-3.2 0-5.5-3-8.5-7Z"/></symbol>
@@ -87,8 +87,18 @@
 <section class="nx-view" id="view-settings" data-view="settings" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Настройки</h2><p>Персонализация Nexus</p></div><div></div></header><div class="settings" id="nexus-memory"><div class="setting"><div><b>Локальная память</b><small>Хранить заметку на этом устройстве. Изначально выключено.</small></div><input class="switch" id="memory" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div class="setting"><div><b>Озвучивать ответы</b><small>Использовать встроенный голос устройства.</small></div><input class="switch" id="speak" type="checkbox"></div><div style="height:1px;background:rgba(255,255,255,.07);margin:12px 0"></div><div><b style="font-size:10px">Твоя заметка</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px;line-height:1.4">Заметка отправляется в чат только при включённой локальной памяти.</small><textarea id="memory-note" maxlength="1200" placeholder="Например: отвечай по-русски и объясняй простыми словами…"></textarea><button id="save-memory" type="button">Сохранить заметку</button><p class="nx-feedback" id="nx-memory-feedback" role="status"></p></div></div><p class="nx-note">Доступность голосового ввода зависит от браузера. Заметка памяти хранится на этом устройстве.</p></section>
 <section class="nx-view" id="view-login" data-view="login" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Вход</h2><p>QUANTSIGNAL AI</p></div><div></div></header><div class="nx-login"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg><h3 id="nx-login-name">Telegram</h3><p id="nx-login-state" aria-live="polite"></p><a id="nx-login-bot" class="nx-login-cta" href="https://t.me/QUANTSIGNAL_AI_BOT">Открыть бота</a><button type="button" class="nx-login-more" data-go="nexus">На главную</button></div></section>
 <section class="nx-view" id="view-workspace" data-view="workspace" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1" id="nx-workspace-title">Терминал</h2><p>QUANTSIGNAL / РАБОЧЕЕ ПРОСТРАНСТВО</p></div><div></div></header><div id="nx-terminal"></div></section><section class="nx-view" id="view-studio" data-view="studio" hidden><header class="mx-header"><div class="nx-brand"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg><b>QUANTSIGNAL AI</b></div><div class="mx-header-actions"><button type="button" class="mx-wallet" data-go="wallet">Баланс</button><button type="button" class="nx-round" data-go="profile" aria-label="Профиль"><svg class="nx-icon" aria-hidden="true"><use href="#i-user"></use></svg></button></div></header>
-<div class="mx-hero">
- <div class="mx-hero-copy"><small>QUANT NEXUS / CREATIVE STUDIO</small><h2 tabindex="-1">Создавай<br>как в кино.</h2><p>Фото, ролики и музыка по готовым шаблонам.</p><button class="mx-hero-action" type="button" data-mx-preset="iphone">Выбрать шаблон <span>›</span></button></div><div class="mx-photo mx-tile-0" aria-hidden="true"></div>
+<div class="qx-deck" id="qx-deck" data-scene="0" aria-label="Режимы творческой студии">
+<div class="qx-deck-art" aria-hidden="true"></div><div class="qx-deck-shade" aria-hidden="true"></div>
+<div class="qx-deck-content">
+<div class="qx-hero-label"><span aria-hidden="true"></span><span id="qx-scene-label">NEXUS / PHOTO STUDIO</span></div>
+<h2 tabindex="-1" id="qx-scene-title">Идея.<br>Кадр. Кино.</h2>
+<p id="qx-scene-desc">Создай портрет с кинематографичным светом по своему фото.</p>
+<button type="button" class="qx-action" id="qx-scene-open">Открыть шаблон <b aria-hidden="true">›</b></button>
+</div>
+<div class="qx-scene-bar"><span id="qx-scene-count" aria-live="polite">01 / 03</span><div class="qx-scene-dots" role="group" aria-label="Выбрать сцену"><button type="button" aria-label="Фото" data-qx-scene="0" aria-current="true"></button><button type="button" aria-label="Видео" data-qx-scene="1"></button><button type="button" aria-label="Музыка" data-qx-scene="2"></button></div></div>
+</div>
+<div class="qx-work-strip" aria-label="Быстрый доступ к работе">
+<button type="button" data-go="projects" class="qx-project-link"><svg class="nx-icon" aria-hidden="true"><use href="#i-case"></use></svg><span><b>Мои проекты</b><small id="qx-project-count">Черновики на этом устройстве</small></span><i aria-hidden="true">›</i></button>
 </div>
 <div class="mx-quick">
  <button type="button" data-go="lab" data-lab-pick="textimage"><svg class="nx-icon" aria-hidden="true"><use href="#i-cube"></use></svg><span>Из текста<br>в фото</span></button>
@@ -158,14 +168,18 @@
 <label class="nf-video-only nf-check" hidden><input type="checkbox" id="nf-sound"> Сгенерировать звук в видео</label>
 <p class="mx-note">Цена проверяется без отправки файлов и промпта. Провайдер получает их только после подтверждения.</p>
 <div class="nr-actions"><button type="submit" class="nx-studio-action" id="nf-quote" disabled>Узнать цену</button><button type="button" class="nx-studio-action nr-confirm" id="nf-submit" hidden></button></div>
-<p class="mx-note" id="nf-status" role="status"></p><div class="nr-result" id="nf-result"></div>
+<p class="mx-note" id="nf-status" role="status"></p><button type="button" class="qx-save-draft" id="qx-save-draft">Сохранить в черновики</button><p class="mx-note" id="qx-draft-status" role="status"></p><div class="nr-result" id="nf-result"></div>
 </form></section><section class="nx-view mx-page" id="view-collage" data-view="collage" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Коллаж 3×3</h2><p>НА УСТРОЙСТВЕ / БЕЗ СПИСАНИЙ</p></div><div></div></header>
 <div class="nx-media-panel"><p>Выбери от 2 до 9 фото. Они останутся на телефоне.</p><label class="nr-upload" for="nf-collage-files"><strong>＋ Выбрать фото</strong><small>JPEG, PNG, WebP</small><input type="file" id="nf-collage-files" accept="image/jpeg,image/png,image/webp" multiple></label>
 <div id="nf-collage-order" class="nf-collage-order"></div><button type="button" class="nx-studio-action" id="nf-collage-build" disabled>Собрать коллаж</button><p class="mx-note" id="nf-collage-status" role="status"></p><div class="nr-result" id="nf-collage-out"></div></div></section><section class="nx-view mx-page" id="view-help" data-view="help" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Помощь</h2><p>QUANT NEXUS / FAQ</p></div><div></div></header><div class="nx-media-panel">
 <details><summary>Как запустить генерацию?</summary><p>Открой бот, выбери режим, заполни запрос и узнай оценку. Подтверди запуск только если условия подходят.</p></details>
 <details><summary>Где найти готовые файлы?</summary><p>История хранит временные ссылки на этом устройстве. Сохрани хороший результат сразу.</p></details>
 <details><summary>Где баланс и бонусы?</summary><p>Реальные оплаты и бонусные начисления пока выключены. Поделиться студией можно из галереи.</p></details>
-</div></section></main>
+</div></section><section class="nx-view mx-page" id="view-projects" data-view="projects" hidden>
+<header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Мои проекты</h2><p>QUANT NEXUS / ЧЕРНОВИКИ</p></div><div></div></header>
+<div class="qx-project-intro"><b>Не теряй удачную идею.</b><p>Сохраняются только текст и настройки на этом устройстве. Фото и другие файлы не сохраняются.</p></div>
+<div id="qx-drafts" class="qx-drafts"></div><button type="button" class="nx-studio-action" id="qx-new-draft">Новый проект</button>
+</section></main>
 <nav class="nx-tabbar mx-tabbar" aria-label="Главная навигация">
 <button type="button" data-go="studio"><svg class="nx-icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Главная</span></button>
 <button type="button" data-go="gallery"><svg class="nx-icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Галерея</span></button>
@@ -176,4 +190,4 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 
-<script src="./nexus-terminal.js?v=2"></script><script src="./nexus-app.js?v=5"></script><script src="./nexus-studio.js?v=4"></script><script src="./nexus-reels.js?v=2"></script><script src="./nexus-trends.js?v=2"></script><script src="./nexus-lab.js?v=2"></script></body></html>
+<script src="./nexus-terminal.js?v=2"></script><script src="./nexus-app.js?v=5"></script><script src="./nexus-studio.js?v=4"></script><script src="./nexus-reels.js?v=2"></script><script src="./nexus-trends.js?v=3"></script><script src="./nexus-lab.js?v=3"></script><script src="./nexus-film-home.js?v=1"></script></body></html>

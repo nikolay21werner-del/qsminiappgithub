@@ -178,6 +178,7 @@ async function shareInvite(){
   }else await share(u,"QUANT NEXUS",note);
  }catch(e){note.textContent=e.message;}finally{button.disabled=false;}
 }
+window.addEventListener("nexus:select-template",e=>select(e.detail));
 renderGrid();
 if(!q("view-invite").hidden)void loadReferrals();
 if(!detail.closest("[data-view]").hidden)renderDetail();
