@@ -141,3 +141,5 @@ module.exports = async function handler(req, res) {
     clearTimeout(timer);
   }
 };
+
+module.exports.verifyTelegramInitData = verifyTelegramInitData;

@@ -8,7 +8,10 @@ const { pipeline } = require("node:stream/promises");
 
 const root = __dirname;
 const env = process.env;
+const monteirChat = require("./api/monteir/chat").create();
 const routes = new Map([
+  ["/api/monteir/chat", monteirChat.chat],
+  ["/api/monteir/health", monteirChat.health],
   ["/api/ai/chat", require("./api/ai/chat")],
   ["/api/ai/health", require("./api/ai/health")],
   ["/api/ai/media", require("./api/ai/media")],

@@ -36,13 +36,13 @@ function bubble(text,who){
 function setMode(next){mode=next;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===next));$("chat-title").textContent=next==="agent"?"Режим планирования":"MONTEIR AI";}
 window.addEventListener("nexus:chat-mode",e=>setMode(e.detail==="agent"?"agent":"assistant"));
 const serviceStatus=$("service-status");
-fetch("/api/ai/health",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(data=>{
+fetch("/api/monteir/health",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(data=>{
  const ready=Boolean(data.capabilities&&data.capabilities.chat);
  if(!tg?.initData){serviceStatus.textContent="● ЧАТ В TELEGRAM";serviceStatus.title="Откройте Mini App через @MONTEIR_AI_BOT.";return;}
  serviceStatus.textContent=ready?"● ЧАТ ГОТОВ":"● НУЖНА НАСТРОЙКА";
  
  serviceStatus.title=ready?"Сервер чата настроен.":"Сервер чата ещё нужно настроить.";
-}).catch(()=>{serviceStatus.textContent="● НЕТ СОЕДИНЕНИЯ";serviceStatus.title="Could not reach the NEXUS health endpoint.";});
+}).catch(()=>{serviceStatus.textContent="● НЕТ СОЕДИНЕНИЯ";serviceStatus.title="Сервер чата недоступен.";});
 
 document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 
@@ -103,12 +103,11 @@ async function send(){
  const text=prompt.value.trim();if(!text||sending)return;
  if(!tg?.initData){status.textContent="Откройте Mini App через @MONTEIR_AI_BOT, чтобы отправить сообщение.";return;}
  sending=true;sendButton.disabled=true;document.querySelector(".nx-suggestions").hidden=true;
- prompt.value="";bubble(text,"user");status.textContent="Nexus отвечает…";
- const saved=memoryNote();
+ prompt.value="";bubble(text,"user");status.textContent="MONTEIR отвечает…";
  try{
-  const res=await fetch("/api/ai/nexus",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text,mode:mode,role:document.getElementById("nf-chat-role")?.value||"assistant",memory:saved,messages:messages.slice(-8),initData:tg&&tg.initData?tg.initData:""})});
+  const res=await fetch("/api/monteir/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text,mode:mode,role:document.getElementById("nf-chat-role")?.value||"assistant",messages:messages.slice(-8),initData:tg&&tg.initData?tg.initData:""})});
   const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(res.status===401?"Закройте Mini App и откройте его заново из бота.":res.status===429?"Слишком много запросов. Попробуйте через минуту.":res.status===503?"Сервер ИИ пока не настроен.":"Не удалось получить ответ от ИИ. Попробуйте ещё раз.");
+  if(!res.ok)throw new Error(res.status===401?"Закройте Mini App и откройте его заново из бота.":res.status===429?"Лимит бесплатного чата исчерпан. Попробуйте позже.":res.status===503?"Сервер ИИ пока не настроен.":"Не удалось получить ответ от ИИ. Попробуйте ещё раз.");
   const answer=String(data.reply||"").trim();if(!answer)throw new Error("Empty response. Please try again.");
   bubble(answer,"ai");messages.push({role:"user",content:text},{role:"assistant",content:answer});
   if(speak.checked&&"speechSynthesis"in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(answer));}
