@@ -383,12 +383,54 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:390px){main{padding-left:14px;padding-right:14px}.hero{min-height:310px}.hero h1{font-size:39px;letter-spacing:-2px}.hero:before{right:-36px;top:18px}.quick-nav{gap:4px;padding:6px}.quick-nav a{font-size:7px;padding:10px 3px}.core{padding:16px}}
 @media(prefers-reduced-motion:no-preference){.orb{animation:obscuraPulse 4s ease-in-out infinite alternate}@keyframes obscuraPulse{from{filter:brightness(.92)}to{filter:brightness(1.24);box-shadow:0 0 42px rgba(151,111,255,.4)}}}
 
+
+/* QUANT NEXUS — immersive interactive 3D world */
+.nexus-world{position:relative;isolation:isolate;overflow:hidden;min-height:690px;height:min(82svh,820px);margin:0 -22px 24px;border-bottom:1px solid rgba(198,174,255,.2);background:radial-gradient(ellipse at 68% 39%,rgba(104,67,189,.26),transparent 42%),radial-gradient(ellipse at 22% 78%,rgba(158,112,64,.1),transparent 40%),#07060c}
+.nexus-world:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,6,12,.98) 0%,rgba(7,6,12,.8) 34%,rgba(7,6,12,.12) 76%,rgba(7,6,12,.28) 100%),linear-gradient(0deg,#07060c 0%,transparent 25%,transparent 82%,rgba(7,6,12,.55) 100%)}
+.nexus-world:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(196,174,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(196,174,255,.15) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse at 68% 42%,black,transparent 70%)}
+#nexus-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}
+#nexus-canvas:active{cursor:grabbing}
+.world-grid{position:absolute;z-index:0;right:-20%;top:5%;width:90%;height:85%;border:1px solid rgba(179,147,255,.12);border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 0 30px rgba(179,147,255,.018),0 0 0 80px rgba(179,147,255,.012)}
+.world-topline,.world-bottomline{position:absolute;z-index:3;left:25px;right:25px;display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:2px;color:#a8a0b8;font-weight:800}
+.world-topline{top:25px}.world-live{color:#d8c8ff}.world-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c9a7ff;box-shadow:0 0 12px #a77cff;margin-right:7px}
+.world-bottomline{bottom:20px;font-size:7px;letter-spacing:1.5px;color:#777185}
+.world-copy{position:absolute;z-index:3;left:clamp(22px,6vw,58px);bottom:80px;width:min(410px,78%);pointer-events:none}
+.world-copy .eyebrow{font-size:8px;letter-spacing:2.5px;color:#c6aaff}
+.world-copy h1{font-size:clamp(42px,8vw,72px);line-height:.91;letter-spacing:-3.6px;margin:17px 0 14px;font-weight:760;text-shadow:0 8px 40px #000}
+.world-copy h1 span{background:linear-gradient(100deg,#fff 5%,#d7c8ff 48%,#9e7af4 85%,#e6c58e);color:transparent;background-clip:text;-webkit-background-clip:text}
+.world-copy p{max-width:320px;font-size:11px;line-height:1.8;color:#b8b1c6}
+.world-actions{display:flex;gap:9px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}
+.world-actions button{min-height:43px;padding:0 16px;border-radius:7px;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.world-primary{color:#120d1b;border:1px solid rgba(255,255,255,.5);background:linear-gradient(110deg,#f1e8ff,#b69aff 62%,#d9b77f);box-shadow:0 7px 28px rgba(151,111,255,.24)}
+.world-primary b{font-size:14px;margin-left:12px}
+.world-secondary{color:#e5ddf3;border:1px solid rgba(207,187,255,.3);background:rgba(17,14,25,.5);backdrop-filter:blur(15px)}
+.world-orbit-label{position:absolute;z-index:2;display:flex;gap:7px;align-items:center;color:#c6b7e7;font-size:7px;letter-spacing:1.6px;pointer-events:none;text-shadow:0 2px 12px #000}
+.world-orbit-label b{font-size:8px;color:#e5c994}
+.orbit-label-one{right:11%;top:24%}.orbit-label-two{right:5%;top:57%}.orbit-label-three{right:35%;top:13%}
+.world-fallback{position:absolute;z-index:1;right:5%;top:15%;width:min(65vw,480px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
+.fallback-orb{width:53%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(209,187,255,.7);background:radial-gradient(circle at 32% 26%,#bca5ff 0,#6544a6 18%,#1a1328 58%,#09070f 76%);box-shadow:0 0 65px rgba(151,111,255,.42),inset -18px -20px 35px #050409,inset 12px 10px 24px rgba(255,255,255,.25)}
+.fallback-orb:before,.fallback-orb:after{content:"";position:absolute;width:85%;height:28%;border:1px solid rgba(211,190,255,.6);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 25px rgba(166,129,255,.3)}
+.fallback-orb:after{transform:rotate(57deg);width:98%;height:36%;border-color:rgba(221,190,135,.4)}
+.fallback-orb span{font:italic 100px Georgia;color:#e6dcff;text-shadow:0 0 35px #a783ff}
+#nexus-canvas.ready~.world-fallback{display:none}
+@media(max-width:600px){.nexus-world{margin-left:-14px;margin-right:-14px;min-height:690px;height:calc(88svh - 72px);max-height:790px}.world-topline{left:16px;right:16px;top:18px;font-size:7px}.world-bottomline{left:16px;right:16px;font-size:6px}.world-copy{left:20px;bottom:67px;width:82%}.world-copy h1{font-size:clamp(43px,12vw,60px);letter-spacing:-2.7px}.world-copy p{max-width:270px}.world-orbit-label{font-size:6px}.orbit-label-one{right:7%;top:25%}.orbit-label-two{right:3%;top:51%}.orbit-label-three{right:27%;top:14%}.world-fallback{right:-8%;top:16%;width:84vw}.fallback-orb span{font-size:75px}}
+@media(prefers-reduced-motion:reduce){.nexus-world *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body><div id="app">
 <header><div class="brand"><div class="mark">Q</div><div><strong>QUANTSIGNAL AI</strong><small>INTELLIGENCE ECOSYSTEM</small></div></div><span class="pill">NEXUS · PREVIEW</span></header>
 <main>
-<div class="hero"><div class="eyebrow">YOUR PERSONAL AI COMMAND CENTER</div><h1>Meet <span style="color:var(--teal)">QUANT NEXUS.</span></h1><p>One intelligent interface for ideas, knowledge and work. Talk naturally, plan complex tasks and access your AI tools from one place.</p></div>
+<section class="nexus-world" id="nexus-world" aria-label="Interactive QUANT NEXUS 3D world">
+ <div class="world-grid"></div><canvas id="nexus-canvas" aria-label="Interactive 3D QUANT NEXUS core"></canvas>
+ <div class="world-topline"><span>QUANTSIGNAL AI</span><span class="world-live"><i></i> INTELLIGENCE ONLINE</span></div>
+ <div class="world-copy"><div class="eyebrow">A NEW DIMENSION OF INTELLIGENCE</div><h1>ENTER THE<br><span>QUANTUM ERA.</span></h1><p>Your universe of intelligence, creation and autonomous workflows.</p>
+  <div class="world-actions"><button type="button" class="world-primary" id="enter-nexus">ENTER NEXUS <b>↗</b></button><button type="button" class="world-secondary" id="explore-tools">EXPLORE MODULES</button></div>
+ </div>
+ <div class="world-orbit-label orbit-label-one"><b>01</b><span>THINK</span></div><div class="world-orbit-label orbit-label-two"><b>02</b><span>CREATE</span></div><div class="world-orbit-label orbit-label-three"><b>03</b><span>EVOLVE</span></div>
+ <div class="world-bottomline"><span>DRAG TO EXPLORE</span><span>Q / NEXUS CORE · 3D INTERFACE</span></div>
+ <div class="world-fallback" aria-hidden="true"><div class="fallback-orb"><span>Q</span></div></div>
+</section>
 <nav class="quick-nav" aria-label="Workspace navigation">
 <a href="#nexus-chat">NEXUS CHAT</a><a href="#nexus-tools">AI TOOLS</a><a href="#nexus-memory">MEMORY</a>
 </nav>
@@ -417,6 +459,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="footer">QUANT NEXUS · A QUANTSIGNAL AI EXPERIENCE</div>
 </main></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+(function(){
+ const canvas=document.getElementById("nexus-canvas");if(!canvas)return;
+ const enter=document.getElementById("enter-nexus"),explore=document.getElementById("explore-tools");
+ enter&&enter.addEventListener("click",()=>document.getElementById("nexus-chat")?.scrollIntoView({behavior:"smooth",block:"start"}));
+ explore&&explore.addEventListener("click",()=>document.getElementById("nexus-tools")?.scrollIntoView({behavior:"smooth",block:"start"}));
+ if(!window.THREE)return;
+ const THREE=window.THREE,host=canvas.parentElement;
+ let renderer,scene,camera,core,ringA,ringB,particles,raf=0,drag=false,lastX=0,lastY=0,targetX=0,targetY=0,active=true;
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:window.devicePixelRatio<2,powerPreference:"high-performance"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth,host.clientHeight,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,0,6.6);
+  scene.add(new THREE.AmbientLight(0xb9a6ff,1.5));
+  const key=new THREE.PointLight(0xb99aff,95,20);key.position.set(2.8,2.4,3.8);scene.add(key);
+  const gold=new THREE.PointLight(0xe5bd83,42,18);gold.position.set(-3,-1,2);scene.add(gold);
+  const group=new THREE.Group();group.position.set(host.clientWidth<600?.8:.9,.45,0);scene.add(group);core=group;
+  const sphere=new THREE.Mesh(new THREE.SphereGeometry(1.02,72,72),new THREE.MeshPhysicalMaterial({color:0x5d3d9b,metalness:.48,roughness:.2,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.94}));
+  group.add(sphere);
+  const inner=new THREE.Mesh(new THREE.SphereGeometry(.91,48,48),new THREE.MeshBasicMaterial({color:0x120c20,wireframe:true,transparent:true,opacity:.13}));group.add(inner);
+  ringA=new THREE.Mesh(new THREE.TorusGeometry(1.42,.012,10,180),new THREE.MeshStandardMaterial({color:0xc9aaff,metalness:.8,roughness:.25,emissive:0x6f42b5,emissiveIntensity:.65}));ringA.rotation.set(.95,.18,-.42);group.add(ringA);
+  ringB=new THREE.Mesh(new THREE.TorusGeometry(1.67,.008,8,180),new THREE.MeshStandardMaterial({color:0xe1bd86,metalness:.85,roughness:.22,emissive:0x8c6338,emissiveIntensity:.4}));ringB.rotation.set(1.35,-.65,.55);group.add(ringB);
+  const ringC=new THREE.Mesh(new THREE.TorusGeometry(1.19,.006,8,160),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.36}));ringC.rotation.set(.2,1.05,.2);group.add(ringC);
+  const qRing=new THREE.Mesh(new THREE.TorusGeometry(.43,.045,16,96),new THREE.MeshPhysicalMaterial({color:0xe7d9ff,metalness:.82,roughness:.18,clearcoat:1,emissive:0x7d55c9,emissiveIntensity:.25}));qRing.position.z=1.0;group.add(qRing);
+  const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(.26,-.25,1.03),new THREE.Vector3(.55,-.58,1.17),new THREE.Vector3(.78,-.72,1.22));
+  const tail=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.045,10,false),new THREE.MeshStandardMaterial({color:0xe7d9ff,metalness:.85,roughness:.18,emissive:0x8b63d2,emissiveIntensity:.4}));group.add(tail);
+  const count=1050,positions=new Float32Array(count*3),sizes=new Float32Array(count);
+  for(let i=0;i<count;i++){const radius=2.1+Math.random()*3.8,a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);positions[i*3]=radius*Math.sin(b)*Math.cos(a);positions[i*3+1]=radius*Math.sin(b)*Math.sin(a);positions[i*3+2]=(Math.random()-.5)*5;sizes[i]=Math.random();}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(positions,3));geo.setAttribute("size",new THREE.BufferAttribute(sizes,1));
+  particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xc6aaff,size:.018,transparent:true,opacity:.72,sizeAttenuation:true}));scene.add(particles);
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clock=new THREE.Clock();
+  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();group.position.x=w<600?.72:1.0;group.position.y=w<600?.52:.32;}
+  const observer=new ResizeObserver(resize);observer.observe(host);
+  const visibility=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!raf)animate();},{threshold:.03});visibility.observe(host);
+  function animate(){if(!active){raf=0;return;}raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!drag){group.rotation.y+=reduced?0:.0018;group.rotation.x+=(targetY-group.rotation.x)*.025;group.rotation.y+=(targetX-group.rotation.y)*.025;}else{group.rotation.y+=(targetX-group.rotation.y)*.08;group.rotation.x+=(targetY-group.rotation.x)*.08;}ringA.rotation.z+=reduced?0:.0013;ringB.rotation.y+=reduced?0:-.001;ringC.rotation.x+=reduced?0:.0008;sphere.rotation.y=t*.045;particles.rotation.z+=reduced?0:.00012;renderer.render(scene,camera);}
+  canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;targetX=Math.max(-.7,Math.min(.7,targetX+dy*.004));targetY+=dx*.004;});
+  const stop=()=>{drag=false;};canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);canvas.classList.add("ready");animate();
+ }catch(err){console.warn("QUANT NEXUS 3D scene unavailable; visual fallback active.",err);}
+})();
+</script>
 <script>
 (function(){
 "use strict";
