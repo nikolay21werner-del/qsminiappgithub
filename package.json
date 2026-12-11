@@ -19,6 +19,6 @@
     "verify:content-engine": "node scripts/verify-content-engine.mjs",
     "verify:stability": "node scripts/verify-stability.mjs",
     "verify:ui": "node scripts/verify-ui.mjs",
-    "verify:nexus": "node --test scripts/verify-nexus-release.cjs scripts/verify-media.cjs"
+    "verify:nexus": "node --test scripts/verify-nexus-release.cjs scripts/verify-media.cjs scripts/verify-reels.cjs"
   }
 }

@@ -13,3 +13,15 @@ Nexus replaces the app's public home and existing preview route; the two HTML en
 - [Official Telegram Mini App authorization](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app).
 - Settings icon adapted into an inline sprite from [Lucide](https://github.com/lucide-icons/lucide/blob/main/icons/settings.svg); full upstream license in THIRD_PARTY_LUCIDE_LICENSE.txt.
 - [Fal Queue API](https://fal.ai/docs/documentation/model-apis/inference/queue), [FLUX.1 Schnell](https://fal.ai/models/fal-ai/flux/schnell/api), and [MiniMax Music 2.6](https://fal.ai/models/fal-ai/minimax-music/v2.6/api).
+
+## Reels Studio
+User flow: 9:16 portrait → 5/8-second Seedance clip → generated MiniMax instrumental or an uploaded MP3/M4A excerpt → merged MP4. Portrait edit models: Nano Banana 3 by default and GPT Image 2.6 Sunburst in Pro. User photos are re-encoded as JPEG on the device; price checks use provider sample inputs and never send a personal photo, audio, or prompt. Audio upload limit: 1.9 MB. This workflow does not post anywhere. Save generated assets promptly: output URLs are temporary and can be opened by anyone with the link.
+
+Rollout: requires existing allowlisted NEXUS_MEDIA_ENABLED, FAL_KEY and NEXUS_MEDIA_TELEGRAM_IDS configuration, then explicit NEXUS_REELS_ENABLED=true and NEXUS_REELS_MAX_ESTIMATE_USD (0 < number ≤ 10). Set a hard spend cap with the provider before enabling. The app asks the user to confirm each paid step after showing the quoted amount in USD. fal estimates are not final prices. If provider estimation is unavailable, an optional NEXUS_REELS_ESTIMATES_USD JSON object sets operator-verified per-action estimates for keys portrait:nano, portrait:sunburst, video:5, video:8, music, and mix. Missing quotes block generation. Short-lived quotes, asset validation, and local instance quotas are not a replacement for a provider-side spending cap. Never commit credentials or enable these settings merely to test UI.
+
+- [Google portrait edit API](https://fal.ai/models/google/nano-banana-3/edit/api)
+- [Sunburst portrait edit API](https://fal.ai/models/openai/gpt-image-2.6/sunburst/edit/api)
+- [Seedance 2.5 Flash](https://fal.ai/models/bytedance/seedance-2.5/flash/image-to-video/api)
+- [FFmpeg audio/video merge](https://fal.ai/models/fal-ai/ffmpeg-api/merge-audio-video/api)
+- [fal pricing estimates](https://fal.ai/docs/documentation/model-apis/pricing)
+- Local verification: node --test scripts/verify-reels.cjs.
