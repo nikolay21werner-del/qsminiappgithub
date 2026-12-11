@@ -6,7 +6,7 @@
 <title>MONTEIR AI · Новогодняя студия</title>
 <link rel="preload" href="./assets/nexus-art.webp" as="image">
 <link rel="preload" href="./assets/monteir-holiday/hero.webp" as="image"><link rel="stylesheet" href="./nexus-singularity.css?v=monteir-2027">
-<link rel="stylesheet" href="./nexus-winter.css?v=monteir-media"></head><body class="qn-winter monteir-holiday"><a class="nx-skip" href="#nx-main">К основному содержимому</a><div id="app">
+<link rel="stylesheet" href="./nexus-winter.css?v=monteir-home-media"></head><body class="qn-winter monteir-holiday"><a class="nx-skip" href="#nx-main">К основному содержимому</a><div id="app">
 <svg xmlns="http://www.w3.org/2000/svg" class="nx-symbols" aria-hidden="true"><defs>
 <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M5 5.2l.8 4.1-4 .9m16.4 4.5-4 .9.8 4.2M19 5.2l-.8 4.1 4 .9m-16.4 4.5 4 .9-.8 4.2"/></symbol>
 <symbol id="i-inf" viewBox="0 0 32 20"><path d="M16 10c-3-4-5.3-7-8.5-7a7 7 0 0 0 0 14c3.2 0 5.5-3 8.5-7s5.3-7 8.5-7a7 7 0 0 1 0 14c-3.2 0-5.5-3-8.5-7Z"/></symbol>
@@ -104,6 +104,12 @@
  <div class="qw-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
  <div class="qw-hero-copy"><span>✦ НОВОГОДНЯЯ ПРЕМЬЕРА · 2027</span><h2 tabindex="-1">Ты в главной роли</h2><p>Выбери сюжет и добавь своё фото.</p><button type="button" class="mo-hero-cta" data-go="reels" data-mx-reels="video">Загрузить фото <b aria-hidden="true">→</b></button></div>
 </div>
+<section class="mo-home-media" aria-labelledby="mo-home-media-title">
+ <header><div><small>MONTEIR COLLECTIONS</small><h3 id="mo-home-media-title">Фото и видео</h3></div><button type="button" class="mo-home-media-all" data-mo-open="all">Смотреть все →</button></header>
+ <p id="mo-home-media-status" class="mx-note" role="status">Загружаем коллекции…</p>
+ <div class="mo-home-media-grid" id="mo-home-media-grid"></div>
+ <div class="mo-home-media-actions"><button type="button" class="nx-shortcut" data-mo-open="photo">Все фото <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-mo-open="video">Все видео <span aria-hidden="true">›</span></button></div>
+</section>
 <section class="qw-start" aria-labelledby="qw-start-title"><h3 id="qw-start-title">С чего начнём? <span aria-hidden="true">❅</span></h3><div>
 <button type="button" data-mx-collection="videos"><span>По шаблону</span><i aria-hidden="true">▶</i><strong>Повторить видео</strong><small>Выбери идею и добавь свои фото</small></button>
 <button type="button" data-go="create"><span>Своя идея</span><i aria-hidden="true">✦</i><strong>Создать своё</strong><small>Опиши, что хочешь получить</small></button></div></section>
@@ -169,7 +175,7 @@
 <div class="mx-filters mo-media-filters" role="group" aria-label="Тип медиа"><button type="button" data-mo-kind="all" aria-pressed="true">Все типы</button><button type="button" data-mo-kind="photo" aria-pressed="false">Фото</button><button type="button" data-mo-kind="video" aria-pressed="false">Видео</button></div>
 <p class="mx-note" id="mo-media-status" role="status">Загружаем коллекции…</p>
 <div class="mx-grid" id="mo-media-grid"></div><button type="button" class="nx-shortcut mo-gallery-open" id="mo-media-more" hidden>Показать ещё <span aria-hidden="true">↓</span></button>
-<dialog id="mo-media-dialog"><div class="mo-media-view-head"><span id="mo-media-caption"></span><button type="button" class="nx-round" id="mo-media-close" aria-label="Закрыть">×</button></div><div id="mo-media-player"></div></dialog>
+
 </section><section class="nx-view mx-page" id="view-create" data-view="create" hidden><header class="nx-subhead"><button type="button" class="nx-round" data-back aria-label="Назад">←</button><div><h2 tabindex="-1">Создать</h2><p>MONTEIR AI / СТУДИЯ</p></div><div></div></header><div class="mo-create-feature"><small>✦ ТВОЁ НОВОГОДНЕЕ КИНО</small><h3>Один кадр. Целый ролик.</h3><button class="nx-studio-action" type="button" data-go="reels" data-mx-reels="video">Добавить фото →</button></div><div class="mx-create-grid"><button class="nx-shortcut" type="button" data-go="lab" data-lab-pick="textvideo">Из текста в видео <span>›</span></button><button class="nx-shortcut" type="button" data-go="lab" data-lab-pick="refvideo">Видео по референсам <span>›</span></button><button class="nx-shortcut" type="button" data-go="lab" data-lab-pick="portrait">Редактировать несколько фото <span>›</span></button><button type="button" class="nx-shortcut" data-go="collage">Собрать коллаж 3×3 <span>›</span></button>
 <button class="nx-shortcut" type="button" data-go="lab" data-lab-pick="textimage">Из текста в фото <span>›</span></button>
 <button class="nx-shortcut" type="button" data-go="reels" data-mx-reels="photo">Редактировать фото <span>›</span></button>
@@ -215,6 +221,7 @@
 <div class="qx-project-intro"><b>Не теряй удачную идею.</b><p>Сохраняются только текст и настройки на этом устройстве. Фото и другие файлы не сохраняются.</p></div>
 <div id="qx-drafts" class="qx-drafts"></div><button type="button" class="nx-studio-action" id="qx-new-draft">Новый проект</button>
 </section></main>
+<dialog id="mo-media-dialog"><div class="mo-media-view-head"><span id="mo-media-caption"></span><button type="button" class="nx-round" id="mo-media-close" aria-label="Закрыть">×</button></div><div id="mo-media-player"></div></dialog>
 <nav class="nx-tabbar mx-tabbar" aria-label="Главная навигация">
 <button type="button" data-go="studio"><svg class="nx-icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Главная</span></button>
 <button type="button" data-go="gallery"><svg class="nx-icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Галерея</span></button>
@@ -225,4 +232,4 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 
-<script src="./nexus-terminal.js?v=2"></script><script src="./nexus-app.js?v=monteir-2027"></script><script src="./nexus-studio.js?v=4"></script><script src="./nexus-reels.js?v=monteir-2027"></script><script src="./nexus-trends.js?v=monteir-2027"></script><script src="./nexus-lab.js?v=3"></script><script src="./nexus-film-home.js?v=1"></script><script src="./monteir-gallery.js?v=1"></script></body></html>
+<script src="./nexus-terminal.js?v=2"></script><script src="./nexus-app.js?v=monteir-2027"></script><script src="./nexus-studio.js?v=4"></script><script src="./nexus-reels.js?v=monteir-2027"></script><script src="./nexus-trends.js?v=monteir-2027"></script><script src="./nexus-lab.js?v=3"></script><script src="./nexus-film-home.js?v=1"></script><script src="./monteir-gallery.js?v=2"></script></body></html>

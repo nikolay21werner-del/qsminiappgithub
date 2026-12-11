@@ -113,3 +113,12 @@ html:has(.monteir-holiday){background:#071510}
 #mo-media-dialog{width:min(calc(100vw - 24px),560px);max-width:100%;max-height:88dvh;overflow:auto;background:#10281e;color:#ffe9ac;border:1px solid #aa8b50;border-radius:17px;padding:10px}
 #mo-media-dialog::backdrop{background:#010a06d8}.mo-media-view-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
 #mo-media-player :is(img,video){display:block;width:100%;height:auto;max-height:72dvh;border-radius:11px;object-fit:contain;background:#06120c}
+
+.mo-home-media{margin:17px 0 15px;padding:12px;border:1px solid #ae935c92;border-radius:20px;background:linear-gradient(145deg,#19392a,#0b2419)}
+.mo-home-media header{display:flex;justify-content:space-between;align-items:end;gap:8px}.mo-home-media header small{color:#f2d89e;font-size:clamp(7px,2.1vw,10px);font-weight:770;letter-spacing:.08em}
+.mo-home-media h3{margin:1px 0;font-size:clamp(19px,6.1vw,25px);line-height:1.13;color:#ffefc0}
+.mo-home-media-all{padding:7px 8px;min-height:38px;white-space:nowrap;font-size:clamp(10px,2.8vw,13px);border:1px solid #e6bc73;border-radius:10px;background:#503820;color:#fff4d1}
+.mo-home-media .mx-note{margin:4px 0 9px;color:#cbd9c9}
+.mo-home-media-grid,.mo-home-media-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mo-home-media-grid .mo-media-card img{aspect-ratio:1.42;object-position:center}
+.mo-home-media-actions{margin-top:8px}.mo-home-media-actions .nx-shortcut{width:100%;text-align:left}
