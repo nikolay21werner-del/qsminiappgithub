@@ -132,7 +132,7 @@ const aliases={"nexus-chat":"chat","nexus-tools":"tools","nexus-memory":"setting
 function getRoute(){
  const p=new URL(location.href), q=p.searchParams.get("screen"), h=p.hash.slice(1);
  const id=aliases[q]||q||aliases[h]||h;
- return names.has(id)?id:"nexus";
+ return names.has(id)?id:"studio";
 }
 const moduleTitles={terminal:"Терминал",market:"Рынок",strategies:"Стратегии",portfolio:"Портфель",premium:"Премиум",profile:"Профиль"};
 function draw(focus){
@@ -146,7 +146,7 @@ function draw(focus){
   else terminal.textContent="Не удалось загрузить раздел. Попробуйте обновить страницу.";
  }
  window.dispatchEvent(new CustomEvent("nexus:route",{detail:id}));
- if(t?.BackButton){try{id==="nexus"?t.BackButton.hide():t.BackButton.show()}catch{}}
+ if(t?.BackButton){try{id==="studio"?t.BackButton.hide():t.BackButton.show()}catch{}}
  window.scrollTo(0,0);
  if(focus)view.querySelector("h1,h2")?.focus({preventScroll:true});
 }
@@ -159,9 +159,9 @@ function screen(id,{focus=true}={}){
  draw(focus);
 }
 function back(){
- if(getRoute()==="nexus")return;
+ if(getRoute()==="studio")return;
  if(history.state?.nexusView){history.back();return;}
- const u=new URL(location.href);u.searchParams.set("screen","nexus");history.replaceState(null,"",u);draw(true);
+ const u=new URL(location.href);u.searchParams.set("screen","studio");history.replaceState(null,"",u);draw(true);
 }
 function openChat(text, mode="assistant"){
  screen("chat",{focus:false});

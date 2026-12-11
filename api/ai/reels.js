@@ -77,14 +77,15 @@ function fileFrom(step,data){
 
 function inputFor(stage,body,assets){
   if(stage.step==="portrait"){
-    const prompt="Create a natural 9:16 smartphone portrait from the user's photo. Preserve the subject's likeness, age and defining details. Natural depth, soft available light, no visible branding. "+length(body.prompt,450);
+    const subject=body.subject==="vehicle"?"vehicle":body.subject==="product"?"product":"person";
+    const prompt=(subject==="person"?"Create a natural 9:16 smartphone portrait from the submitted photo. Preserve likeness, age, and defining details. ":"Create an editorial 9:16 photograph of the submitted "+subject+". Preserve its shape, color, and defining details. ")+length(body.prompt,450);
     const common={prompt,image_urls:[assets.image],num_images:1,output_format:"jpeg"};
     return stage.model==="sunburst"?{...common,image_size:"portrait_16_9",quality:"high"}:{...common,aspect_ratio:"9:16",resolution:"1K"};
   }
   if(stage.step==="video"){
     const moves={push:"slow gentle push-in",still:"static camera with a slight handheld feel",pan:"slow lateral camera pan"};
     return {
-      prompt:"Animate the input portrait as a natural smartphone video. Camera: "+(Object.hasOwn(moves,body.motion)?moves[body.motion]:moves.push)+". Keep the person recognisable and avoid warping or new objects. "+length(body.prompt,450),
+      prompt:"Animate the supplied photo as a natural vertical video. Camera: "+(Object.hasOwn(moves,body.motion)?moves[body.motion]:moves.push)+". Preserve the pictured subject and avoid warping or adding objects. "+length(body.prompt,450),
       image_url:assets.image,duration:String(stage.seconds),aspect_ratio:"auto",resolution:"720p",generate_audio:false
     };
   }
@@ -186,7 +187,7 @@ module.exports=async function handler(req,res){
       assets.image=checkFile(body.image,"image");
       if(!assets.image)return fail(400,"invalid_photo");
     }else if(stage.step==="video"){
-      assets.image=savedFile(body.portrait,"portrait",user,setup.telegram);
+      assets.image=body.image?checkFile(body.image,"image"):savedFile(body.portrait,"portrait",user,setup.telegram);
       if(!assets.image)return fail(400,"portrait_required");
     }else if(stage.step==="mix"){
       assets.video=savedFile(body.video,"video",user,setup.telegram);

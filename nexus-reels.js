@@ -6,7 +6,8 @@ const tg=window.Telegram?.WebApp;
 const stages=["portrait","video","music","mix"];
 const forms=Object.fromEntries(stages.map(step=>[step,q("nr-"+step)]));
 const jobs=new Map(), pending=new Map(), results=new Map();
-let mode="simple", screen="portrait", capability=null, capabilityBusy=false, photo="", audio="", photoSeq=0,audioSeq=0;
+let mode="simple", screen="portrait", capability=null, capabilityBusy=false, photo="", videoPhoto="", audio="", photoSeq=0,videoSeq=0,audioSeq=0;
+let preset={title:"Портрет как с iPhone",subject:"person",prompt:"",motion:"push"};
 const stop=ms=>new Promise(r=>setTimeout(r,ms));
 const text=(el,value)=>{el.textContent=value;};
 const status=(step,msg)=>text(forms[step].querySelector(".nr-status"),msg);
@@ -38,7 +39,7 @@ function allowed(){
 }
 function available(step){
   if(step==="portrait")return Boolean(photo);
-  if(step==="video")return results.has("portrait");
+  if(step==="video")return Boolean(videoPhoto)||results.has("portrait");
   if(step==="mix")return results.has("video")&&(Boolean(audio)||results.has("music"));
   return true;
 }
@@ -49,7 +50,7 @@ function buttons(){
   a.disabled=!allowed()||!available(step)||busy||Boolean(p?.checking);
   b.hidden=!p?.quote||busy;
  }
- text(q("nr-video-gate"),results.has("portrait")?"Портрет готов. Можно создавать видео.":"Сначала создай портрет.");
+ text(q("nr-video-gate"),videoPhoto?"Выбранное фото готово для видео.":results.has("portrait")?"Будет использован готовый портрет.":"Выбери фото или создай портрет.");
  text(q("nr-mix-gate"),available("mix")?"Всё готово к сборке.":results.has("video")?"Добавь свой трек или создай его выше.":"Сначала создай видео, затем добавь трек.");
 }
 function invalidate(step,clear=true){
@@ -97,7 +98,7 @@ function localData(blob){
   reader.onerror=()=>reject(Error("Не удалось открыть файл."));reader.readAsDataURL(blob);
  });
 }
-async function makeJPEG(file){
+async function makeJPEG(file,crop=false){
  if(!file||file.size>20_000_000||!/^image\/(?:jpeg|png|webp)$/.test(file.type))
    throw Error("Выбери JPEG, PNG или WebP до 20 МБ.");
  const url=URL.createObjectURL(file), image=new Image();
@@ -105,9 +106,12 @@ async function makeJPEG(file){
   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error("Не удалось открыть фото."));image.src=url;});
   if(!image.naturalWidth||!image.naturalHeight)throw Error("Фото пустое.");
   const scale=Math.min(1,1440/Math.max(image.naturalWidth,image.naturalHeight)), canvas=document.createElement("canvas");
-  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+  canvas.width=crop?720:Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=crop?1280:Math.max(1,Math.round(image.naturalHeight*scale));
   const ctx=canvas.getContext("2d");if(!ctx)throw Error("Изображения в этом браузере недоступны.");
-  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(crop){const w=image.naturalWidth,h=image.naturalHeight,cw=Math.min(w,h*9/16),ch=cw*16/9;
+   ctx.drawImage(image,(w-cw)/2,(h-ch)/2,cw,ch,0,0,720,1280);
+  }else ctx.drawImage(image,0,0,canvas.width,canvas.height);
   const jpeg=canvas.toDataURL("image/jpeg",.84);
   if(jpeg.length>2_500_000)throw Error("Слишком большой файл после сжатия. Выбери другое фото.");
   return jpeg;
@@ -125,6 +129,16 @@ q("nr-photo").addEventListener("change",async e=>{
  }catch(err){if(seq===photoSeq)text(q("nr-photo-name"),err.message);}
  buttons();
 });
+q("nr-video-photo").addEventListener("change",async e=>{
+ const seq=++videoSeq, file=e.target.files?.[0];videoPhoto="";invalidate("video");
+ if(!file){text(q("nr-video-photo-name"),"");return;}
+ text(q("nr-video-photo-name"),"Подгоняем фото под 9:16 на устройстве…");
+ try{
+  const data=await makeJPEG(file,true);if(seq!==videoSeq)return;
+  videoPhoto=data;text(q("nr-video-photo-name"),"Фото готово. Отправки пока не было.");
+ }catch(err){if(seq===videoSeq)text(q("nr-video-photo-name"),err.message);}
+ buttons();
+});
 q("nr-own-audio").addEventListener("change",async e=>{
  const seq=++audioSeq,file=e.target.files?.[0];audio="";invalidate("mix");
  if(!file){text(q("nr-audio-name"),"");return;}
@@ -139,9 +153,9 @@ q("nr-own-audio").addEventListener("change",async e=>{
 });
 function payload(step){
  const pro=mode==="pro";
- if(step==="portrait")return {step,model:pro?q("nr-image-model").value:"nano",image:photo,prompt:pro?q("nr-image-prompt").value:""};
- if(step==="video")return {step,seconds:pro?Number(q("nr-seconds").value):5,motion:pro?q("nr-motion").value:"push",prompt:pro?q("nr-video-prompt").value:"",portrait:results.get("portrait")?.asset};
- if(step==="music")return {step,prompt:pro?q("nr-music-prompt").value:""};
+ if(step==="portrait")return {step,model:pro?q("nr-image-model").value:"nano",image:photo,subject:preset.subject,prompt:(pro?q("nr-image-prompt").value:"")||preset.prompt};
+ if(step==="video")return {step,seconds:pro?Number(q("nr-seconds").value):5,motion:pro?q("nr-motion").value:preset.motion,subject:preset.subject,prompt:(pro?q("nr-video-prompt").value:"")||preset.prompt,...(videoPhoto?{image:videoPhoto}:{portrait:results.get("portrait")?.asset})};
+ if(step==="music")return {step,prompt:(pro?q("nr-music-prompt").value:"")||(preset.kind==="music"?preset.prompt:"")};
  return {step,video:results.get("video")?.asset,...(audio?{audio}:{audioToken:results.get("music")?.asset})};
 }
 function linkFor(raw){
@@ -164,6 +178,7 @@ function render(step,data){
   next.addEventListener("click",()=>show(step==="portrait"?"video":"audio"));target.append(next);
  }
  results.set(step,{asset:data.asset,url});
+ window.dispatchEvent(new CustomEvent("nexus:creation",{detail:{kind:step,url}}));
  invalidateDownstream(step);
 }
 function addPollButton(step,job){
@@ -232,5 +247,17 @@ root.querySelectorAll("[data-nr-mode]").forEach(b=>b.addEventListener("click",()
  stages.forEach(x=>invalidate(x));
 }));
 window.addEventListener("nexus:route",e=>{if(e.detail==="reels")void capabilityCheck();});
+window.addEventListener("nexus:reels-preset",e=>{
+ const d=e.detail||{};
+ const kind=["photo","video","music"].includes(d.kind)?d.kind:"photo";
+ preset={kind,title:String(d.title||"Портрет как с iPhone").slice(0,80),subject:["person","vehicle","product"].includes(d.subject)?d.subject:"person",prompt:String(d.prompt||"").slice(0,450),motion:["push","still","pan"].includes(d.motion)?d.motion:"push"};
+ text(q("nr-preset-title"),preset.title.toUpperCase());
+ q("nr-image-prompt").value=kind==="photo"?preset.prompt:"";
+ q("nr-video-prompt").value=kind==="video"?preset.prompt:"";
+ q("nr-music-prompt").value=kind==="music"?preset.prompt:"";
+ q("nr-motion").value=preset.motion;
+ stages.forEach(x=>invalidate(x));
+ show(kind==="video"?"video":kind==="music"?"audio":"portrait");
+});
 show(screen);buttons();if(!root.hidden)void capabilityCheck();
 })();

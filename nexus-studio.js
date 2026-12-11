@@ -36,6 +36,7 @@ function result(form,data){
  else{element.controls=true;element.preload="metadata";element.setAttribute("aria-label","Прослушать сгенерированный трек");}
  const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=kind==="image"?"Открыть изображение ↗":"Открыть аудиофайл ↗";
  host.replaceChildren(element,link);
+ window.dispatchEvent(new CustomEvent("nexus:creation",{detail:{kind,url}}));
 }
 async function configure(form){
  try{const c=await getCapabilities();

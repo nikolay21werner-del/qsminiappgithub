@@ -110,13 +110,22 @@ function buildWelcomeCaption(firstName) {
   return lines.join("\n");
 }
 
-function welcomeReplyMarkup() {
+const TREND_IDS = new Set(["iphone","night-drive","golden-hour","noir","product","deep-g-house"]);
+function requestedTrend(text) {
+  if(typeof text!=="string")return null;
+  const id=text.trim().match(/^\/start(?:@[a-z0-9_]+)?\s+trend_([a-z0-9-]+)$/i)?.[1]?.toLowerCase();
+  return TREND_IDS.has(id)?id:null;
+}
+function welcomeReplyMarkup(trend) {
+  const valid=TREND_IDS.has(trend), launch=new URL(MINI_APP_URL);
+  if(valid){launch.searchParams.set("screen","trend");launch.searchParams.set("trend",trend);}
+
   return {
     inline_keyboard: [
       [
         {
-          text: "🚀 Открыть QUANTSIGNAL AI",
-          web_app: { url: MINI_APP_URL }
+          text: valid ? "🎬 Открыть шаблон" : "🚀 Открыть QUANTSIGNAL AI",
+          web_app: { url: launch.href }
         }
       ],
       [
@@ -152,9 +161,9 @@ async function tgCall(botToken, method, payload) {
   return { ok: true, result: parsed.result };
 }
 
-async function sendWelcome(botToken, chatId, firstName, host) {
+async function sendWelcome(botToken, chatId, firstName, host, trend) {
   const caption = buildWelcomeCaption(firstName);
-  const reply_markup = welcomeReplyMarkup();
+  const reply_markup = welcomeReplyMarkup(trend);
 
   // Try sendPhoto with a public asset URL first. Telegram requires a
   // raster photo for sendPhoto and may reject SVG; if that fails we
@@ -273,7 +282,7 @@ module.exports = async function handler(req, res) {
 
   const host = pickHost(req);
   const firstName = (from && typeof from.first_name === "string") ? from.first_name : "";
-  const sent = await sendWelcome(botToken, chat.id, firstName, host);
+  const sent = await sendWelcome(botToken, chat.id, firstName, host, requestedTrend(text));
 
   if (!sent.ok) {
     sendJson(res, 200, {
@@ -293,3 +302,4 @@ module.exports = async function handler(req, res) {
 module.exports.buildWelcomeCaption = buildWelcomeCaption;
 module.exports.welcomeReplyMarkup = welcomeReplyMarkup;
 module.exports.isWelcomeTrigger = isWelcomeTrigger;
+module.exports.requestedTrend = requestedTrend;

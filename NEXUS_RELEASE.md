@@ -25,3 +25,10 @@ Rollout: requires existing allowlisted NEXUS_MEDIA_ENABLED, FAL_KEY and NEXUS_ME
 - [FFmpeg audio/video merge](https://fal.ai/models/fal-ai/ffmpeg-api/merge-audio-video/api)
 - [fal pricing estimates](https://fal.ai/docs/documentation/model-apis/pricing)
 - Local verification: node --test scripts/verify-reels.cjs.
+
+## Creative home and template gallery
+The default launch is the creative studio, using original Nexus branding and the reference navigation pattern: Home, Gallery, Create, History, Chat. Gallery search, genre filters, Favorites, template preview and Telegram deep links are implemented. The bot accepts only the six allowlisted trend IDs from /start; it never uses user-provided domains. The Direct From Photo video path crops locally to 9:16 prior to any upload and uses the same explicit per-step cost quote and approval as Reels Studio. Core chat, code, voice and tools remain available.
+
+History is device-local and separated by Telegram account for ordinary use. It saves only links to completed files, not originals or prompts. These links can be public to anyone who has them and expire at the provider. No wallet ledger, referral reward or checkout is implemented. Digital in-app payments would use [Telegram Stars](https://core.telegram.org/bots/payments-stars), with durable settlement/idempotency and refunds prior to activation. Current bot's chat token, webhook URL and config requirements are unchanged; nothing is charged when loading the gallery or opening a template.
+
+Reference: [public Matrix AI screenshots](https://versumo.app/telegram/matrixai_robot). Thumbnails are newly created original assets, not copied from the reference.

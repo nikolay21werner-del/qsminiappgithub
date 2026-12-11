@@ -87,6 +87,9 @@ test("a confirmed and priced portrait → video → track → MP4, with no paid 
   assert.equal(lastInput.audio_url,m.output.url);
   assert.equal(lastInput.video_fill,"none");
   assert.equal(final.output.mimeType,"video/mp4");
-  assert.equal(paid,4);assert.equal(quoted,4);
+  const direct=await submit("video",{seconds:5,motion:"pan",image:originalPhoto,subject:"vehicle"});
+  assert.equal(direct.output.mimeType,"video/mp4");
+  assert.equal(lastInput.image_url,originalPhoto);
+  assert.equal(paid,5);assert.equal(quoted,5);
  }finally{process.env=saved;global.fetch=original;}
 });
