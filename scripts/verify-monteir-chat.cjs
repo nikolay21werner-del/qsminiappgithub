@@ -39,3 +39,30 @@ test("native HTTP streams, Telegram verification, free-only payload and quotas",
   assert.equal((await post({prompt:"x".repeat(50000),initData})).status,413);
  }finally{server.close();}
 });
+test("provider diagnostics distinguish failures without leaking upstream data",async()=>{
+ const outcomes=[
+  [Response.json({error:{message:"secret upstream details"}},{status:401}),502,"provider_key_rejected",401],
+  [Response.json({error:{message:"secret upstream details"}},{status:402}),502,"provider_credit_rejected",402],
+  [new Response("secret upstream details",{status:403}),502,"provider_access_denied",403],
+  [Response.json({error:{code:404,message:"secret upstream details"}}),502,"provider_route_unavailable",404],
+  [new Response("secret upstream details",{status:503}),502,"provider_route_unavailable",503],
+  [new Error("secret upstream details"),502,"provider_connection",undefined],
+  [new DOMException("secret upstream details","TimeoutError"),502,"provider_timeout",undefined],
+  [Response.json({choices:[{message:{content:""}}]}),502,"empty_reply",undefined],
+  [new Response("secret upstream details",{status:429}),429,"provider_limit",undefined],
+ ];
+ const app=create({env:{MONTEIR_BOT_TOKEN:token,MONTEIR_OPENROUTER_KEY:"sk-or-v1-mock-only-not-real"},upstream:async()=>{
+  const [r]=outcomes[0];if(r instanceof Error)throw r;return r;
+ }});
+ const server=http.createServer(app.chat);
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ try{
+  for(let i=0;outcomes.length;i++){
+   const [,status,error,provider_status]=outcomes[0];
+   const r=await fetch("http://127.0.0.1:"+server.address().port,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:"test",initData:signed(100+i)})});
+   assert.equal(r.status,status);
+   assert.deepEqual(await r.json(),provider_status?{error,provider_status}:{error});
+   outcomes.shift();
+  }
+ }finally{server.close();}
+});

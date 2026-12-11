@@ -107,7 +107,25 @@ async function send(){
  try{
   const res=await fetch("/api/monteir/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text,mode:mode,role:document.getElementById("nf-chat-role")?.value||"assistant",messages:messages.slice(-8),initData:tg&&tg.initData?tg.initData:""})});
   const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(res.status===401?"Закройте Mini App и откройте его заново из бота.":res.status===429?"Лимит бесплатного чата исчерпан. Попробуйте позже.":res.status===503?"Сервер ИИ пока не настроен.":"Не удалось получить ответ от ИИ. Попробуйте ещё раз.");
+  if(!res.ok){
+   const chatErrors=new Map([
+    ["provider_bad_request","OpenRouter отклонил параметры запроса."],
+    ["provider_key_rejected","OpenRouter не принял ключ. Проверьте его статус в API Keys."],
+    ["provider_credit_rejected","OpenRouter отклонил запрос из-за баланса или лимита ключа. Не пополняйте баланс для теста."],
+    ["provider_access_denied","OpenRouter отказал в доступе."],
+    ["provider_route_unavailable","OpenRouter не нашёл доступный маршрут для бесплатного чата."],
+    ["provider_timeout","OpenRouter не ответил вовремя."],
+    ["provider_connection","Сервер MONTEIR не смог соединиться с OpenRouter."],
+    ["provider_limit","OpenRouter ограничил частоту бесплатных запросов."],
+    ["provider_unavailable","OpenRouter не смог обработать запрос."],
+    ["invalid_provider_reply","Сервер получил неожиданный ответ от OpenRouter."],
+    ["empty_reply","Модель вернула пустой ответ."],
+    ["daily_limit","Исчерпан дневной лимит бесплатного чата."],
+    ["minute_limit","Слишком много сообщений. Подождите минуту."]
+   ]);
+   const providerCode=Number.isInteger(data.provider_status)&&data.provider_status>=400&&data.provider_status<=599?" ("+data.provider_status+")":"";
+   throw new Error(chatErrors.has(data.error)?chatErrors.get(data.error)+providerCode:res.status===401?"Закройте Mini App и откройте его заново из бота.":res.status===503?"Сервер ИИ пока не настроен.":"Чат не ответил (HTTP "+res.status+").");
+  }
   const answer=String(data.reply||"").trim();if(!answer)throw new Error("Empty response. Please try again.");
   bubble(answer,"ai");messages.push({role:"user",content:text},{role:"assistant",content:answer});
   if(speak.checked&&"speechSynthesis"in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(answer));}

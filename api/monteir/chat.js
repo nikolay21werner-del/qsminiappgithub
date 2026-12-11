@@ -49,14 +49,21 @@ function create({env=process.env,upstream=globalThis.fetch,now=Date.now}={}){
   const role=Object.hasOwn(roles,b.role)?roles[b.role]:"";
   const history=Array.isArray(b.messages)?b.messages.slice(-6).filter(m=>["user","assistant"].includes(m?.role)&&typeof m.content==="string"&&m.content.trim()).map(m=>({role:m.role,content:m.content.trim().slice(0,1800)})):[];
   const messages=[{role:"system",content:[system, role,b.mode==="agent"?"Дай план и конкретный первый шаг. Ничего не выполняй за пользователя.":""].filter(Boolean).join(" ")},...history,{role:"user",content:prompt}];
+  let r;
   try{
-   const r=await upstream(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify({model,messages,max_tokens:900,provider:{max_price:{prompt:0,completion:0,request:0},data_collection:"deny"}}),redirect:"error",signal:AbortSignal.timeout(22000)});
-   if(r.status===429)return reply(res,429,{error:"provider_limit"});
-   if(!r.ok)return reply(res,502,{error:"provider_unavailable"});
-   const data=await r.json(),answer=data?.choices?.[0]?.message?.content;
-   if(typeof answer!=="string"||!answer.trim())return reply(res,502,{error:"empty_reply"});
-   return reply(res,200,{reply:answer.trim().slice(0,14000)});
-  }catch{return reply(res,502,{error:"provider_unavailable"});}
+   r=await upstream(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify({model,messages,max_tokens:900,provider:{max_price:{prompt:0,completion:0,request:0},data_collection:"deny"}}),redirect:"error",signal:AbortSignal.timeout(22000)});
+  }catch(e){return reply(res,502,{error:e?.name==="TimeoutError"?"provider_timeout":"provider_connection"});}
+  let data;
+  try{data=await r.json();}catch(e){if(r.ok)return reply(res,502,{error:e?.name==="TimeoutError"?"provider_timeout":"invalid_provider_reply"});}
+  const code=r.ok&&data?.error?Number(data.error.code):r.status;
+  if(!r.ok||data?.error){
+   if(code===429)return reply(res,429,{error:"provider_limit"});
+   const errors={400:"provider_bad_request",401:"provider_key_rejected",402:"provider_credit_rejected",403:"provider_access_denied",404:"provider_route_unavailable",408:"provider_timeout",503:"provider_route_unavailable",504:"provider_timeout"};
+   return reply(res,502,{error:errors[code]||"provider_unavailable",...(Number.isInteger(code)&&code>=400&&code<=599?{provider_status:code}:{})});
+  }
+  const answer=data?.choices?.[0]?.message?.content;
+  if(typeof answer!=="string"||!answer.trim())return reply(res,502,{error:"empty_reply"});
+  return reply(res,200,{reply:answer.trim().slice(0,14000)});
  }
  return {chat,health};
 }
