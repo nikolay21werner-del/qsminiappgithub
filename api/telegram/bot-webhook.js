@@ -25,8 +25,16 @@
 const TG_API = "https://api.telegram.org";
 const UPSTREAM_TIMEOUT_MS = 8000;
 
-const MINI_APP_URL = "https://quantsignal-miniapp.vercel.app/";
-const NEXUS_PREVIEW_URL = "https://quantsignal-miniapp.vercel.app/quant-nexus-preview.html";
+const DEFAULT_MINI_APP_URL = "https://quantsignal-miniapp.vercel.app/";
+function configuredMiniAppUrl() {
+  try {
+    const url = new URL(process.env.NEXUS_PUBLIC_URL || DEFAULT_MINI_APP_URL);
+    if (url.protocol === "https:" && !url.username && !url.password) return new URL("/", url).href;
+  } catch (_) {}
+  return DEFAULT_MINI_APP_URL;
+}
+const MINI_APP_URL = configuredMiniAppUrl();
+const NEXUS_PREVIEW_URL = new URL("/quant-nexus-preview.html", MINI_APP_URL).href;
 const CHANNEL_URL = "https://t.me/QUANTSIGNAL_AI";
 const CHANNEL_USERNAME = "@QUANTSIGNAL_AI";
 const BOT_USERNAME = "@QUANTSIGNAL_AI_BOT";

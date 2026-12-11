@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!index.html
+!quant-nexus-preview.html
+!*.css
+!*.js
+!vercel.json
+!timeweb-server.cjs
+!api/
+!api/**
+!lib/
+!lib/**
+!assets/
+!assets/**
+**/.env*
+**/.git*

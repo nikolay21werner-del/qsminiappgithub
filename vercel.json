@@ -151,5 +151,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "deploy/timeweb-nexus": false
+    }
+  }
 }
