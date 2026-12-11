@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071014">
+<title>QUANTSIGNAL AI HUB</title>
+<style>
+:root{--bg:#071014;--panel:#101c20;--panel2:#142329;--line:rgba(86,220,210,.16);--teal:#55e0d4;--gold:#e4b45c;--muted:#91a5a8;--white:#f4fbfa;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{overflow:hidden;background:radial-gradient(ellipse at 80% -10%,rgba(38,155,148,.22),transparent 40%),var(--bg)}
+button,textarea,input{font:inherit}button{cursor:pointer}
+#app{height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top)}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#173e40,#101d20);border:1px solid var(--line);display:grid;place-items:center;color:var(--teal);font-weight:900;font-size:19px;box-shadow:0 0 24px rgba(85,224,212,.12)}.brand strong{display:block;font-size:13px;letter-spacing:1.5px}.brand small{color:var(--muted);font-size:9px;letter-spacing:1.4px}
+.header-right{display:flex;align-items:center;gap:8px}.pill{border:1px solid var(--line);background:rgba(85,224,212,.07);color:var(--teal);border-radius:30px;padding:7px 10px;font-size:10px;font-weight:700}
+main{flex:1;overflow:auto;padding:20px 16px 22px;scrollbar-width:none}main::-webkit-scrollbar{display:none}.screen{display:none}.screen.active{display:block}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--teal);font-weight:800;text-transform:uppercase}.hero h1{font-size:29px;line-height:1.12;letter-spacing:-.8px;margin:9px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 18px}
+.hero-card{border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(135deg,rgba(26,66,67,.8),rgba(14,28,33,.92));position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-65px;top:-85px;border:1px solid rgba(85,224,212,.18);box-shadow:0 0 0 18px rgba(85,224,212,.025),0 0 0 38px rgba(85,224,212,.02)}
+.hero-card h2{font-size:19px;margin:0 0 6px;position:relative;z-index:1}.hero-card p{color:#b4c9c8;font-size:12px;line-height:1.5;margin:0 0 14px;max-width:270px;position:relative;z-index:1}
+.primary{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(110deg,var(--teal),#36b9b1);color:#062021;font-size:12px;font-weight:900;box-shadow:0 8px 26px rgba(85,224,212,.16)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}.section-head strong{font-size:14px}.section-head span{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool{background:linear-gradient(145deg,rgba(20,35,41,.95),rgba(12,24,29,.95));border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px;min-height:112px;text-align:left;color:var(--white)}.tool:active{transform:scale(.985)}.tool .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(85,224,212,.1);color:var(--teal);font-size:16px;margin-bottom:12px}.tool strong{font-size:12px;display:block;margin-bottom:4px}.tool small{font-size:10px;line-height:1.4;color:var(--muted)}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:15px;margin-bottom:12px}.muted{color:var(--muted)}.small{font-size:11px;line-height:1.5}
+.screen-title{font-size:23px;margin:5px 0 7px}.screen-desc{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 18px}
+label{display:block;font-size:11px;color:#c5d4d3;margin:14px 0 7px}textarea,input,select{width:100%;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#0b171b;color:var(--white);padding:13px;font-size:13px;outline:none}textarea{min-height:120px;resize:vertical;line-height:1.5}textarea:focus,input:focus,select:focus{border-color:rgba(85,224,212,.5)}
+.actions{display:flex;gap:9px;margin-top:12px}.actions button{flex:1}.secondary{border:1px solid rgba(85,224,212,.25);border-radius:12px;padding:12px;background:rgba(85,224,212,.07);color:var(--teal);font-size:12px;font-weight:800}
+.chat-log{display:flex;flex-direction:column;gap:10px;margin:14px 0;min-height:180px}.bubble{max-width:88%;padding:12px 13px;border-radius:15px;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.ai{background:#14262b;border:1px solid rgba(85,224,212,.12);align-self:flex-start}.bubble.user{background:#17403f;align-self:flex-end}.chat-compose{display:flex;gap:8px;align-items:flex-end}.chat-compose textarea{min-height:48px;max-height:120px;flex:1}.chat-compose button{height:48px;width:50px;flex-shrink:0}
+.notice{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}.status{font-size:11px;color:var(--gold);min-height:18px;margin-top:9px}
+nav{height:67px;padding:7px 9px calc(7px + var(--safe));border-top:1px solid rgba(255,255,255,.06);background:rgba(7,16,20,.96);display:grid;grid-template-columns:repeat(5,1fr);flex-shrink:0;backdrop-filter:blur(16px)}nav button{border:0;background:transparent;color:#73898b;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px}nav button span{font-size:17px}nav button.active{color:var(--teal);background:rgba(85,224,212,.06)}
+.lang{display:flex;gap:6px}.lang button{border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--muted);padding:7px 10px;border-radius:9px;font-size:10px}.lang button.active{border-color:var(--teal);color:var(--teal)}
+.locked{opacity:.75}.tag{display:inline-block;font-size:9px;color:var(--gold);border:1px solid rgba(228,180,92,.3);padding:3px 7px;border-radius:20px;margin-top:8px}
+@media(min-width:520px){body{display:flex;align-items:center}#app{height:min(900px,100dvh);border-left:1px solid rgba(255,255,255,.05);border-right:1px solid rgba(255,255,255,.05)}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><div class="mark">Q</div><div><strong>QUANTSIGNAL AI</strong><small>YOUR DIGITAL INTELLIGENCE HUB</small></div></div>
+  <div class="header-right"><span class="pill" id="usage-pill">FREE · 5 credits</span></div>
+</header>
+<main>
+<section class="screen active" id="home">
+  <div class="hero"><div class="eyebrow" data-i18n="welcome">WELCOME TO YOUR AI HUB</div><h1 data-i18n="heroTitle">One place for your ideas to move forward.</h1><p data-i18n="heroText">Think, write, translate and create with one intelligent workspace.</p></div>
+  <div class="hero-card"><div class="eyebrow">QUANTSIGNAL AI</div><h2 data-i18n="heroCardTitle">What would you like to do today?</h2><p data-i18n="heroCardText">Start with your AI assistant or create something new in seconds.</p><button class="primary" data-go="assistant" data-i18n="startChat">START AI CHAT →</button></div>
+  <div class="section-head"><strong data-i18n="tools">AI TOOLS</strong><span data-i18n="availableNow">AVAILABLE NOW</span></div>
+  <div class="grid">
+    <button class="tool" data-go="assistant"><div class="ico">✦</div><strong>AI Assistant</strong><small data-i18n="assistantDesc">Ask anything. Get useful answers.</small></button>
+    <button class="tool" data-go="writer"><div class="ico">✎</div><strong>AI Writer</strong><small data-i18n="writerDesc">Posts, emails, ads and ideas.</small></button>
+    <button class="tool" data-go="translator"><div class="ico">文</div><strong>AI Translator</strong><small data-i18n="translatorDesc">Translate with natural tone.</small></button>
+    <button class="tool locked" data-go="studio"><div class="ico">◇</div><strong>Creative Studio</strong><small data-i18n="studioDesc">Images and visual content.</small><span class="tag">COMING SOON</span></button>
+  </div>
+  <div class="section-head"><strong data-i18n="builtFor">BUILT FOR MORE</strong><span>V1</span></div>
+  <div class="card small muted" data-i18n="builtForText">A single workspace for everyday tasks, creators and growing businesses. More tools will arrive as they are tested.</div>
+</section>
+<section class="screen" id="assistant">
+  <div class="eyebrow">QUANTSIGNAL / 01</div><h1 class="screen-title">AI Assistant</h1><p class="screen-desc" data-i18n="assistantIntro">Your general-purpose AI assistant. Ask a question or describe what you need.</p>
+  <div class="chat-log" id="chat-log"><div class="bubble ai" data-i18n="assistantHello">Hello! I'm your QUANTSIGNAL AI assistant. What can I help you with?</div></div>
+  <div class="chat-compose"><textarea id="chat-input" rows="1" data-placeholder="chatPlaceholder" placeholder="Type your message..."></textarea><button class="primary" id="send-chat">↑</button></div><div class="status" id="chat-status"></div>
+  <p class="notice" data-i18n="privacyNote">Your chat is kept in this session only in this preview. Do not send passwords or sensitive personal information.</p>
+</section>
+<section class="screen" id="writer">
+  <div class="eyebrow">QUANTSIGNAL / 02</div><h1 class="screen-title">AI Writer</h1><p class="screen-desc" data-i18n="writerIntro">Create clear, compelling text for work, business and social media.</p>
+  <label data-i18n="whatToWrite">WHAT SHOULD I WRITE?</label><textarea id="writer-input" data-placeholder="writerPlaceholder" placeholder="Describe the text you need..."></textarea>
+  <label data-i18n="tone">TONE</label><select id="writer-tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="confident">Confident</option><option value="creative">Creative</option></select>
+  <div class="actions"><button class="primary" id="make-text" data-i18n="generate">GENERATE TEXT</button><button class="secondary" id="copy-writer" data-i18n="copy">COPY</button></div>
+  <label data-i18n="result">RESULT</label><textarea id="writer-result" readonly placeholder="Your generated text will appear here..."></textarea><div class="status" id="writer-status"></div>
+</section>
+<section class="screen" id="translator">
+  <div class="eyebrow">QUANTSIGNAL / 03</div><h1 class="screen-title">AI Translator</h1><p class="screen-desc" data-i18n="translatorIntro">Translate naturally while keeping the meaning and tone.</p>
+  <label data-i18n="sourceText">TEXT TO TRANSLATE</label><textarea id="translate-input" data-placeholder="translatePlaceholder" placeholder="Paste or type text..."></textarea>
+  <label data-i18n="targetLanguage">TRANSLATE INTO</label><select id="target-language"><option value="English">English</option><option value="Russian">Russian</option><option value="Spanish">Spanish</option><option value="German">German</option><option value="French">French</option><option value="Dutch">Dutch</option><option value="Chinese">Chinese</option><option value="Arabic">Arabic</option></select>
+  <div class="actions"><button class="primary" id="translate-btn" data-i18n="translate">TRANSLATE</button><button class="secondary" id="copy-translation" data-i18n="copy">COPY</button></div>
+  <label data-i18n="result">RESULT</label><textarea id="translate-result" readonly placeholder="Translation will appear here..."></textarea><div class="status" id="translate-status"></div>
+</section>
+<section class="screen" id="studio">
+  <div class="eyebrow">QUANTSIGNAL / 04</div><h1 class="screen-title">Creative Studio</h1><p class="screen-desc" data-i18n="studioIntro">Visual creation is planned for the next release.</p>
+  <div class="card"><div class="ico">◇</div><strong data-i18n="studioSoon">AI image and video tools are coming soon.</strong><p class="small muted" data-i18n="studioText">We are keeping V1 focused on reliable text tools first, then adding media generation with transparent usage costs.</p><span class="tag">ROADMAP</span></div>
+</section>
+<section class="screen" id="profile">
+  <div class="eyebrow">QUANTSIGNAL / ACCOUNT</div><h1 class="screen-title" data-i18n="profile">Profile</h1><div class="card"><div class="eyebrow" data-i18n="currentPlan">CURRENT PLAN</div><h2 style="margin:8px 0 4px">FREE</h2><p class="small muted" data-i18n="freePlanText">Preview access. Paid plans will be enabled after billing and usage controls are ready.</p><div class="section-head"><strong data-i18n="usage">USAGE</strong><span id="usage-text">5 / 5 credits</span></div><div style="height:5px;background:#26383b;border-radius:10px;overflow:hidden"><div id="usage-bar" style="height:100%;width:0;background:var(--teal)"></div></div></div>
+  <div class="card"><div class="section-head"><strong data-i18n="language">LANGUAGE</strong></div><div class="lang"><button id="lang-en">ENGLISH</button><button id="lang-ru">РУССКИЙ</button></div></div>
+  <div class="card small muted" data-i18n="accountNotice">Your Telegram identity and paid subscription status will be connected after secure server-side verification is implemented.</div>
+</section>
+</main>
+<nav>
+<button class="active" data-tab="home"><span>⌂</span><b data-i18n="navHome">Home</b></button>
+<button data-tab="assistant"><span>✦</span><b data-i18n="navAssistant">Assistant</b></button>
+<button data-tab="writer"><span>✎</span><b data-i18n="navWriter">Writer</b></button>
+<button data-tab="translator"><span>文</span><b data-i18n="navTranslate">Translate</b></button>
+<button data-tab="profile"><span>◉</span><b data-i18n="navProfile">Profile</b></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+var tg=window.Telegram&&window.Telegram.WebApp;
+try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#071014");tg.setBackgroundColor("#071014");}}catch(e){}
+var lang=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&/^ru/i.test(tg.initDataUnsafe.user.language_code||""))?"ru":"en";
+var credits=5, history=[];
+var D={
+en:{welcome:"WELCOME TO YOUR AI HUB",heroTitle:"One place for your ideas to move forward.",heroText:"Think, write, translate and create with one intelligent workspace.",heroCardTitle:"What would you like to do today?",heroCardText:"Start with your AI assistant or create something new in seconds.",startChat:"START AI CHAT →",tools:"AI TOOLS",availableNow:"AVAILABLE NOW",assistantDesc:"Ask anything. Get useful answers.",writerDesc:"Posts, emails, ads and ideas.",translatorDesc:"Translate with natural tone.",studioDesc:"Images and visual content.",builtFor:"BUILT FOR MORE",builtForText:"A single workspace for everyday tasks, creators and growing businesses. More tools will arrive as they are tested.",assistantIntro:"Your general-purpose AI assistant. Ask a question or describe what you need.",assistantHello:"Hello! I'm your QUANTSIGNAL AI assistant. What can I help you with?",chatPlaceholder:"Type your message...",privacyNote:"Your chat is kept in this session only in this preview. Do not send passwords or sensitive personal information.",writerIntro:"Create clear, compelling text for work, business and social media.",whatToWrite:"WHAT SHOULD I WRITE?",writerPlaceholder:"Describe the text you need...",tone:"TONE",generate:"GENERATE TEXT",copy:"COPY",result:"RESULT",translatorIntro:"Translate naturally while keeping the meaning and tone.",sourceText:"TEXT TO TRANSLATE",translatePlaceholder:"Paste or type text...",targetLanguage:"TRANSLATE INTO",translate:"TRANSLATE",studioIntro:"Visual creation is planned for the next release.",studioSoon:"AI image and video tools are coming soon.",studioText:"We are keeping V1 focused on reliable text tools first, then adding media generation with transparent usage costs.",profile:"Profile",currentPlan:"CURRENT PLAN",freePlanText:"Preview access. Paid plans will be enabled after billing and usage controls are ready.",usage:"USAGE",language:"LANGUAGE",accountNotice:"Your Telegram identity and paid subscription status will be connected after secure server-side verification is implemented.",navHome:"Home",navAssistant:"Assistant",navWriter:"Writer",navTranslate:"Translate",navProfile:"Profile"},
+ru:{welcome:"ТВОЯ AI-ПЛАТФОРМА",heroTitle:"Всё необходимое для твоих идей — в одном месте.",heroText:"Думай, пиши, переводи и создавай в едином интеллектуальном пространстве.",heroCardTitle:"Что будем делать сегодня?",heroCardText:"Начни общение с AI-помощником или создай новый текст за несколько секунд.",startChat:"ОТКРЫТЬ AI-ЧАТ →",tools:"AI-ИНСТРУМЕНТЫ",availableNow:"УЖЕ ДОСТУПНЫ",assistantDesc:"Задавай вопросы и получай ответы.",writerDesc:"Посты, письма, реклама и идеи.",translatorDesc:"Естественный перевод с сохранением смысла.",studioDesc:"Изображения и визуальный контент.",builtFor:"БОЛЬШЕ ВОЗМОЖНОСТЕЙ",builtForText:"Единое пространство для повседневных задач, авторов и бизнеса. Новые инструменты появятся после тестирования.",assistantIntro:"Универсальный AI-помощник. Задай вопрос или опиши задачу.",assistantHello:"Привет! Я AI-помощник QUANTSIGNAL. Чем могу помочь?",chatPlaceholder:"Напиши сообщение...",privacyNote:"В этой предварительной версии переписка хранится только в текущем сеансе. Не отправляй пароли и конфиденциальные данные.",writerIntro:"Создавай понятные и убедительные тексты для работы, бизнеса и соцсетей.",whatToWrite:"ЧТО НУЖНО НАПИСАТЬ?",writerPlaceholder:"Опиши, какой текст тебе нужен...",tone:"СТИЛЬ",generate:"СОЗДАТЬ ТЕКСТ",copy:"КОПИРОВАТЬ",result:"РЕЗУЛЬТАТ",translatorIntro:"Переводи естественно, сохраняя смысл и тон оригинала.",sourceText:"ТЕКСТ ДЛЯ ПЕРЕВОДА",translatePlaceholder:"Вставь или напиши текст...",targetLanguage:"ПЕРЕВЕСТИ НА",translate:"ПЕРЕВЕСТИ",studioIntro:"Создание визуального контента запланировано в следующем релизе.",studioSoon:"AI-инструменты для изображений и видео скоро появятся.",studioText:"Сначала делаем надёжные текстовые инструменты, затем добавим генерацию медиа с понятной стоимостью использования.",profile:"Профиль",currentPlan:"ТЕКУЩИЙ ТАРИФ",freePlanText:"Доступ к предварительной версии. Платные тарифы появятся после настройки оплаты и контроля расходов.",usage:"ИСПОЛЬЗОВАНИЕ",language:"ЯЗЫК",accountNotice:"Подключение Telegram-профиля и статуса подписки появится после внедрения серверной проверки.",navHome:"Главная",navAssistant:"Помощник",navWriter:"Тексты",navTranslate:"Перевод",navProfile:"Профиль"}
+};
+function t(k){return (D[lang]&&D[lang][k])||D.en[k]||k}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});document.querySelectorAll("[data-placeholder]").forEach(function(el){el.placeholder=t(el.getAttribute("data-placeholder"))});document.getElementById("lang-en").classList.toggle("active",lang==="en");document.getElementById("lang-ru").classList.toggle("active",lang==="ru")}
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("active",s.id===id)});document.querySelectorAll("[data-tab]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-tab")===id)});if(id==="studio")document.querySelector("main").scrollTop=0;else document.querySelector("main").scrollTop=0}
+document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-tab"))})});
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-go"))})});
+function updateUsage(){document.getElementById("usage-pill").textContent="FREE · "+credits+" credits";document.getElementById("usage-text").textContent=credits+" / 5 credits";document.getElementById("usage-bar").style.width=((5-credits)/5*100)+"%"}
+async function ask(task,prompt,extra){if(!prompt.trim())return null;if(credits<=0){throw new Error(lang==="ru"?"Лимит предварительной версии исчерпан.":"Preview credits used up.");}var status=document.getElementById(task+"-status");if(status)status.textContent=lang==="ru"?"Готовлю ответ...":"Working...";var res=await fetch("/api/ai/hub-chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,prompt:prompt,extra:extra||{},messages:task==="assistant"?history:[]})});var data={};try{data=await res.json()}catch(e){}if(!res.ok)throw new Error(data.error||("HTTP "+res.status));credits--;updateUsage();return data.reply||""}
+function addBubble(text,who){var el=document.createElement("div");el.className="bubble "+who;el.textContent=text;document.getElementById("chat-log").appendChild(el);el.scrollIntoView({block:"end",behavior:"smooth"})}
+async function sendChat(){var input=document.getElementById("chat-input"),msg=input.value.trim();if(!msg)return;input.value="";addBubble(msg,"user");history.push({role:"user",content:msg});document.getElementById("chat-status").textContent=lang==="ru"?"Думаю...":"Thinking...";try{var reply=await ask("assistant",msg);history.push({role:"assistant",content:reply});if(history.length>12)history=history.slice(-12);addBubble(reply,"ai");document.getElementById("chat-status").textContent=""}catch(e){document.getElementById("chat-status").textContent=e.message;}}
+document.getElementById("send-chat").addEventListener("click",sendChat);
+document.getElementById("chat-input").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+document.getElementById("make-text").addEventListener("click",async function(){var prompt=document.getElementById("writer-input").value;try{var reply=await ask("writer",prompt,{tone:document.getElementById("writer-tone").value,language:lang});document.getElementById("writer-result").value=reply;document.getElementById("writer-status").textContent=""}catch(e){document.getElementById("writer-status").textContent=e.message}});
+document.getElementById("translate-btn").addEventListener("click",async function(){var prompt=document.getElementById("translate-input").value;try{var reply=await ask("translator",prompt,{target:document.getElementById("target-language").value});document.getElementById("translate-result").value=reply;document.getElementById("translate-status").textContent=""}catch(e){document.getElementById("translate-status").textContent=e.message}});
+function copy(id,status){var v=document.getElementById(id).value;if(!v)return; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){document.getElementById(status).textContent=lang==="ru"?"Скопировано":"Copied"}).catch(function(){document.getElementById(status).textContent=lang==="ru"?"Не удалось скопировать":"Copy failed"})}}
+document.getElementById("copy-writer").addEventListener("click",function(){copy("writer-result","writer-status")});
+document.getElementById("copy-translation").addEventListener("click",function(){copy("translate-result","translate-status")});
+document.getElementById("lang-en").addEventListener("click",function(){lang="en";applyLang()});document.getElementById("lang-ru").addEventListener("click",function(){lang="ru";applyLang()});
+applyLang();updateUsage();
+})();
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body></html>
