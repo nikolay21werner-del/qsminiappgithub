@@ -1,6 +1,8 @@
 "use strict";
 
 const { timingSafeEqual } = require("node:crypto");
+const referrals=require("../../lib/nexus/referrals");
+const starsTest=require("../../lib/nexus/stars-test");
 const {config,hmac,telegramUser,reserve,send,askFal}=require("../../lib/nexus/media-common");
 
 const JOB_LIFETIME = 3_600_000;
@@ -48,6 +50,8 @@ function mediaFile(kind, data) {
 }
 
 module.exports = async function handler(req, res) {
+  if(starsTest.scope(req,"stars-test"))return starsTest.invoice(req,res);
+  if(referrals.verifyScope(req))return referrals.handle(req,res);
   const setup = config();
   if (req.method === "GET") return send(res, 200, { enabled: setup.enabled, kinds: { image: setup.enabled, music: setup.enabled } });
   if (req.method !== "POST") { res.setHeader("Allow","GET, POST"); return send(res, 405, { error: "method_not_allowed" }); }

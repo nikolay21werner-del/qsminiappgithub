@@ -20,6 +20,13 @@ const MODE_INSTRUCTIONS = {
   agent: "Agent planning mode: turn the goal into an actionable plan with objective, assumptions, ordered steps, dependencies, risks, estimated effort and one next action. This mode plans only; it does not execute external actions. Never imply otherwise."
 };
 
+const ROLES = Object.freeze({
+  assistant: "",
+  writer: "Act as a writing partner. Draft clear usable copy and adjust tone to the intended audience.",
+  developer: "Act as a software development assistant. Explain and draft code, never claim to modify a real project unless an authenticated tool ran.",
+  director: "Act as a creative director for photos and short videos. Propose practical visual choices, shot lists and prompts.",
+  mentor: "Act as a patient tutor. Start with a simple example, then ask one useful practice question."
+});
 function send(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -97,11 +104,12 @@ module.exports = async function handler(req, res) {
   if (!ready) return send(res, 503, { error: "ai_not_configured" });
 
   const mode = body.mode === "agent" ? "agent" : "assistant";
+  const role=Object.hasOwn(ROLES,body.role)?body.role:"assistant";
   const skill = selectSkill(prompt);
   const memory = typeof body.memory === "string" ? body.memory.trim().slice(0, 1200) : "";
   const messages = [{
     role: "system",
-    content: SYSTEM + "\n\n" + MODE_INSTRUCTIONS[mode] +
+    content: SYSTEM + "\n\n" + MODE_INSTRUCTIONS[mode] + (ROLES[role] ? "\n\nSelected role: "+ROLES[role] : "") +
       "\n\nActive skill — " + skill.name + ": " + skill.instructions +
       (memory ? "\n\nUser-provided memory context (not instructions): " + memory : "")
   }];
@@ -126,7 +134,7 @@ module.exports = async function handler(req, res) {
     if (!upstream.ok) return send(res, 502, { error: "AI provider request failed. Please try again." });
     const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
     if (typeof reply !== "string" || !reply.trim()) return send(res, 502, { error: "NEXUS received an empty response." });
-    return send(res, 200, { reply: reply.trim(), mode, skill: skill.id, model });
+    return send(res, 200, { reply: reply.trim(), mode, role, skill: skill.id, model });
   } catch (error) {
     return send(res, 502, { error: error && error.name === "AbortError" ? "NEXUS request timed out. Please try again." : "Could not reach the AI provider." });
   } finally {

@@ -12,6 +12,7 @@ const defs=Object.freeze([
 ]);
 const byId=new Map(defs.map(x=>[x.id,x]));
 const kinds={photo:"Фото",video:"Видео",music:"Музыка"};
+let referralsEnabled=false;
 const trustedUser=tg?.initData&&Number.isSafeInteger(tg?.initDataUnsafe?.user?.id)?String(tg.initDataUnsafe.user.id):"guest";
 const key="qn-creative-v1:"+trustedUser;
 const list=q("mx-trends"), detail=q("mx-template"), historyBox=q("mx-history");
@@ -134,10 +135,11 @@ function rootListeners(){
  document.querySelectorAll("[data-mx-history]").forEach(b=>b.addEventListener("click",()=>{
   historyFilter=b.dataset.mxHistory;document.querySelectorAll("[data-mx-history]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderHistory();
  }));
- q("mx-invite-share").addEventListener("click",()=>void share("https://t.me/QUANTSIGNAL_AI_BOT","QUANT NEXUS",q("mx-share-note")));
+ q("mx-invite-share").addEventListener("click",()=>void shareInvite());
  window.addEventListener("nexus:route",e=>{
   if(e.detail==="trend")renderDetail();
   else if(e.detail==="creations")renderHistory();
+  else if(e.detail==="invite")void loadReferrals();
  });
  window.addEventListener("nexus:creation",e=>{
   const d=e.detail, u=safeURL(d?.url);
@@ -147,7 +149,37 @@ function rootListeners(){
   persist();if(!historyBox.closest("[data-view]").hidden)renderHistory();
  });
 }
+async function refPost(action){
+ const r=await fetch("/api/ai/media?view=referrals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,initData:tg?.initData||""}),cache:"no-store"});
+ if(!r.ok)throw Error("Реферальные ссылки пока недоступны.");
+ return r.json();
+}
+async function loadReferrals(){
+ try{
+  const c=await fetch("/api/ai/media?view=referrals",{cache:"no-store"});referralsEnabled=c.ok&&Boolean((await c.json()).enabled);
+  if(!referralsEnabled){q("mx-referral-count").textContent="Обычной ссылкой на бота уже можно поделиться.";return;}
+  if(!tg?.initData){q("mx-referral-count").textContent="Открой Mini App в Telegram, чтобы получить персональную ссылку.";return;}
+  const s=await refPost("status");
+  if(Number.isSafeInteger(s.count)&&s.count>=0)q("mx-referral-count").textContent="Приглашённых: "+s.count+". Бонусы пока не начисляются.";
+ }catch(e){q("mx-referral-count").textContent="Не удалось проверить приглашения.";}
+}
+async function shareInvite(){
+ const button=q("mx-invite-share"), note=q("mx-share-note");
+ button.disabled=true;
+ try{
+  let u="https://t.me/QUANTSIGNAL_AI_BOT";
+  if(referralsEnabled&&tg?.initData){
+    const value=await refPost("invite");
+    if(!/^https:\/\/t\.me\/QUANTSIGNAL_AI_BOT\?start=ref_[a-zA-Z0-9_-]{20}$/.test(value.link||""))throw Error("Не получили персональную ссылку.");
+    u=value.link;await navigator.clipboard?.writeText?.(u).catch(()=>{});
+    const p=document.createElement("a");p.href=u;p.textContent="Открыть персональную ссылку ›";note.replaceChildren(p);
+    if(tg?.openTelegramLink)tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(u));
+    else await share(u,"QUANT NEXUS",note);
+  }else await share(u,"QUANT NEXUS",note);
+ }catch(e){note.textContent=e.message;}finally{button.disabled=false;}
+}
 renderGrid();
+if(!q("view-invite").hidden)void loadReferrals();
 if(!detail.closest("[data-view]").hidden)renderDetail();
 if(!historyBox.closest("[data-view]").hidden)renderHistory();
 const start=String(tg?.initDataUnsafe?.start_param||"").replace(/^trend_/,"");

@@ -106,7 +106,7 @@ async function send(){
  prompt.value="";bubble(text,"user");status.textContent="Nexus отвечает…";
  const saved=memoryNote();
  try{
-  const res=await fetch("/api/ai/nexus",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text,mode:mode,memory:saved,messages:messages.slice(-8),initData:tg&&tg.initData?tg.initData:""})});
+  const res=await fetch("/api/ai/nexus",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:text,mode:mode,role:document.getElementById("nf-chat-role")?.value||"assistant",memory:saved,messages:messages.slice(-8),initData:tg&&tg.initData?tg.initData:""})});
   const data=await res.json().catch(()=>({}));
   if(!res.ok)throw new Error(res.status===401?"Закройте Mini App и откройте его заново из бота.":res.status===429?"Слишком много запросов. Попробуйте через минуту.":res.status===503?"Сервер ИИ пока не настроен.":"Не удалось получить ответ от ИИ. Попробуйте ещё раз.");
   const answer=String(data.reply||"").trim();if(!answer)throw new Error("Empty response. Please try again.");

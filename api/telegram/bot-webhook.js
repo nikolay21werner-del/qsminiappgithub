@@ -116,6 +116,8 @@ function requestedTrend(text) {
   const id=text.trim().match(/^\/start(?:@[a-z0-9_]+)?\s+trend_([a-z0-9-]+)$/i)?.[1]?.toLowerCase();
   return TREND_IDS.has(id)?id:null;
 }
+const referrals=require("../../lib/nexus/referrals");
+const starsTest=require("../../lib/nexus/stars-test");
 function welcomeReplyMarkup(trend) {
   const valid=TREND_IDS.has(trend), launch=new URL(MINI_APP_URL);
   if(valid){launch.searchParams.set("screen","trend");launch.searchParams.set("trend",trend);}
@@ -218,6 +220,7 @@ function pickHost(req) {
 
 // ---------- Handler ----------
 module.exports = async function handler(req, res) {
+  if(starsTest.scope(req,"stars-test"))return starsTest.webhook(req,res);
   // Telegram always POSTs. Reply with 200 to GET so Telegram does not
   // retry probes; do nothing.
   if (req.method === "GET") {
@@ -282,6 +285,10 @@ module.exports = async function handler(req, res) {
 
   const host = pickHost(req);
   const firstName = (from && typeof from.first_name === "string") ? from.first_name : "";
+  if(isPrivate && update?.message && text && /^\/start(?:@[a-z0-9_]+)?(?:\s|$)/i.test(text)){
+    const secret=req.headers?.["x-telegram-bot-api-secret-token"]||req.headers?.["X-Telegram-Bot-Api-Secret-Token"];
+    await referrals.recordStart(text,from,secret);
+  }
   const sent = await sendWelcome(botToken, chat.id, firstName, host, requestedTrend(text));
 
   if (!sent.ok) {
