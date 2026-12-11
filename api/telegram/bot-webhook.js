@@ -26,7 +26,7 @@ const TG_API = "https://api.telegram.org";
 const UPSTREAM_TIMEOUT_MS = 8000;
 
 const MINI_APP_URL = "https://quantsignal-miniapp.vercel.app/";
-const NEXUS_PREVIEW_URL = "https://quantsignal-miniapp-n1ooo7vpp-nikolay21werner-7054s-projects.vercel.app/quant-nexus-preview.html";
+const NEXUS_PREVIEW_URL = "https://quantsignal-miniapp.vercel.app/quant-nexus-preview.html";
 const CHANNEL_URL = "https://t.me/QUANTSIGNAL_AI";
 const CHANNEL_USERNAME = "@QUANTSIGNAL_AI";
 const BOT_USERNAME = "@QUANTSIGNAL_AI_BOT";
