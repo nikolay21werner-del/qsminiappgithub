@@ -38,6 +38,11 @@ window.addEventListener("nexus:chat-mode",e=>setMode(e.detail==="agent"?"agent":
 const serviceStatus=$("service-status");
 fetch("/api/monteir/health",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(data=>{
  const ready=Boolean(data.capabilities&&data.capabilities.chat);
+ const notice=$("chat-provider-notice");
+ if(notice&&ready)notice.textContent=data.provider==="timeweb"
+  ?"Текст чата обрабатывает Timeweb AI Gateway. До 2 коротких запросов в сутки на человека, общий лимит на всех. Не отправляй пароли или личные данные."
+  :"Текст чата обрабатывает OpenRouter. Не отправляй пароли или личные данные.";
+ if(data.provider==="timeweb")prompt.maxLength=800;
  if(!tg?.initData){serviceStatus.textContent="● ЧАТ В TELEGRAM";serviceStatus.title="Откройте Mini App через @MONTEIR_AI_BOT.";return;}
  serviceStatus.textContent=ready?"● ЧАТ ГОТОВ":"● НУЖНА НАСТРОЙКА";
  
@@ -109,6 +114,12 @@ async function send(){
   const data=await res.json().catch(()=>({}));
   if(!res.ok){
    const chatErrors=new Map([
+    ["invalid_prompt","Введите сообщение до 800 символов."],
+    ["timeweb_shared_limit","Общий дневной лимит чата исчерпан. Попробуйте завтра."],
+    ["timeweb_budget","Лимит Timeweb исчерпан или сервис временно ограничил запросы. Попробуйте позже."],
+    ["timeweb_busy","Чат отвечает другому человеку. Попробуйте через несколько секунд."],
+    ["timeweb_unavailable","Timeweb не смог обработать запрос."],
+    ["timeweb_timeout","Timeweb не ответил вовремя."],
     ["provider_bad_request","OpenRouter отклонил параметры запроса."],
     ["provider_key_rejected","OpenRouter не принял ключ. Проверьте его статус в API Keys."],
     ["provider_credit_rejected","OpenRouter отклонил запрос из-за баланса или лимита ключа. Не пополняйте баланс для теста."],

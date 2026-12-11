@@ -90,3 +90,36 @@ test("only owner can explicitly trigger one small Timeweb test; no user content 
   assert(!JSON.stringify(paid).includes("Never forward"));
  }finally{server.close();}
 });
+test("public Timeweb chat accepts signed visitors, enforces both caps and forwards no Telegram data",async()=>{
+ const paid=[];
+ const app=create({env:{MONTEIR_BOT_TOKEN:token,MONTEIR_TIMEWEB_PUBLIC:"true",MONTEIR_TIMEWEB_TEST_KEY:"dummy-timeweb-not-a-secret"},upstream:async(url,request)=>{
+  assert.equal(url,"https://api.timeweb.ai/v1/chat/completions");
+  paid.push(JSON.parse(request.body));
+  return Response.json({choices:[{message:{content:"Обычный ответ"}}]});
+ }});
+ const server=http.createServer((q,s)=>q.url==="/health"?app.health(q,s):app.chat(q,s));
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ try{
+  const base="http://127.0.0.1:"+server.address().port;
+  const post=b=>fetch(base+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+  const health=await (await fetch(base+"/health")).json();
+  assert.equal(health.provider,"timeweb");assert.equal(health.capabilities.chat,true);
+  assert.equal((await post({prompt:"Без подписи"})).status,401);
+  assert.equal((await post({prompt:"x".repeat(801),initData:signed(11)})).status,400);
+  assert.equal((await post({prompt:"/test-timeweb",initData:signed(11)})).status,200);
+  assert.equal(paid.length,0);
+  for(let id=11;id<=15;id++)for(let n=0;n<2;n++){
+   const r=await post({prompt:"Нормальный запрос",initData:signed(id),messages:[{role:"user",content:"x".repeat(1000)}]});
+   assert.equal((await r.json()).reply,"Обычный ответ");
+   if(id===11&&n===1){
+    const limit=await post({prompt:"Третий запрос",initData:signed(id)});
+    assert.equal(limit.status,429);assert.equal((await limit.json()).error,"daily_limit");
+   }
+  }
+  assert.equal((await post({prompt:"Общий лимит",initData:signed(16)})).status,429);
+  assert.equal(paid.length,10);
+  assert.equal(paid[0].max_tokens,240);assert.equal(paid[0].messages[1].content.length,500);
+  assert(!JSON.stringify(paid).includes("Never forward"));
+  assert.equal(paid[0].model,"openai/gpt-4.1-mini");
+ }finally{server.close();}
+});
