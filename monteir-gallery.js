@@ -4,6 +4,7 @@ const q=id=>document.getElementById(id);
 const grid=q("mo-media-grid"), status=q("mo-media-status"), more=q("mo-media-more"), dialog=q("mo-media-dialog"), player=q("mo-media-player"), close=q("mo-media-close");
 const homeGrid=q("mo-home-media-grid"), homeStatus=q("mo-home-media-status");
 let opener=null;
+const ownerStudio=()=>document.body.classList.contains("monteir-aurora");
 const prefix="/assets/monteir-gallery/";
 const sources=new Set(["matrix","goddess"]);
 let catalogue=null, kind="photo", visible=24, inflight=false;
@@ -44,7 +45,7 @@ function renderHome(){
  homeStatus.textContent=catalogue.filter(i=>i.kind==="photo").length+" фото и "+catalogue.filter(i=>i.kind==="video").length+" видео";
 }
 function render(){
- if(!catalogue)return;
+ if(!catalogue||ownerStudio())return;
  renderHome();
  const items=catalogue.filter(i=>i.kind===kind);
  const active=items.slice(0,visible);
@@ -53,6 +54,7 @@ function render(){
  more.hidden=active.length>=items.length;
 }
 async function load(){
+ if(ownerStudio())return;
  if(catalogue){render();return;}if(inflight)return;
  inflight=true;status.textContent="Загружаем коллекции…";
  try{
@@ -61,6 +63,7 @@ async function load(){
   const x=await res.json();if(!Array.isArray(x))throw Error("media_index_invalid");
   catalogue=x.filter(valid);render();
  }catch{
+  if(ownerStudio())return;
   homeStatus.textContent="Не удалось загрузить превью. Попробуй «Смотреть все».";
   status.replaceChildren(document.createTextNode("Не удалось открыть коллекции. "));
   const retry=document.createElement("button");retry.type="button";retry.className="nx-shortcut";retry.textContent="Повторить";retry.onclick=()=>void load();status.append(retry);
@@ -76,6 +79,11 @@ for(const b of document.querySelectorAll("[data-mo-open]"))b.addEventListener("c
  kind=b.dataset.moOpen==="video"?"video":"photo";visible=24;
  for(const x of document.querySelectorAll("[data-mo-kind]"))x.setAttribute("aria-pressed",String(x.dataset.moKind===kind));
  window.NexusUI.screen("materials");
+});
+window.addEventListener("monteir:aurora-ready",()=>{
+ if(dialog.open)dismiss();
+ grid.replaceChildren();
+ homeGrid.replaceChildren();
 });
 window.addEventListener("nexus:route",e=>{
  if(dialog.open)dismiss();

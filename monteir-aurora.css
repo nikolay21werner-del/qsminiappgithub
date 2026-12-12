@@ -53,3 +53,18 @@ body.monteir-aurora{--au-night:#070c1e;--au-white:#f2f7ff;--au-soft:#adbfdf;--au
 .monteir-aurora .nx-tabbar.mx-tabbar{width:min(calc(100% - 14px),476px);background:#0d1832ed;border-color:#9be2ff55;box-shadow:0 -10px 40px #071029a0}
 .monteir-aurora .nx-tabbar.mx-tabbar button[aria-current=page]{color:var(--au-cyan);background:#24446c9c;text-shadow:none}
 .monteir-aurora .nx-tabbar.mx-tabbar button[aria-current=page] svg{color:var(--au-cyan);filter:drop-shadow(0 0 7px #5ecbff6b)}
+
+/* Matrix-style choice of workflow with original MONTEIR art and copy. */
+.monteir-aurora .au-start{margin-block:2px 6px}
+.monteir-aurora .au-start h3{margin:0 0 9px;color:#eaf8ff;font-size:clamp(17px,5vw,22px);letter-spacing:-.03em}
+.monteir-aurora .au-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.monteir-aurora .au-start-card{position:relative;min-width:0;min-height:119px;isolation:isolate;text-align:left;overflow:hidden;border:1px solid #6cc9fb84;border-radius:17px;color:#f4fbff;padding:13px 10px 24px;display:grid;align-content:start;gap:7px;background:#102e58;box-shadow:inset 0 0 17px #519afa22}
+.monteir-aurora .au-start-card--preset{background:linear-gradient(112deg,#0b2551fb 11%,#103876a8 72%),url("./assets/monteir-holiday/express.webp") center 48%/cover}
+.monteir-aurora .au-start-card--create{background:radial-gradient(ellipse at 98% 5%,#2b65a8a0,transparent 68%),linear-gradient(130deg,#142240,#111b37)}
+.monteir-aurora .au-start-card strong{font:800 clamp(14px,4.7vw,21px)/1.07 system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.monteir-aurora .au-start-card small{font-size:clamp(11px,3vw,12px);line-height:1.28;color:#ccdef7}
+.monteir-aurora .au-start-card-kicker{font:750 9px/1.1 system-ui,sans-serif;letter-spacing:.11em;color:#9aeeff}
+.monteir-aurora .au-start-arrow{position:absolute;right:9px;bottom:6px;color:#a6f1ff;font-size:16px}
+.monteir-aurora #view-materials :is(.mo-garland,.mo-media-filters,#mo-media-status,#mo-media-grid,#mo-media-more),
+.monteir-aurora #view-gallery [data-mx-filter="music"]{display:none!important}
+.monteir-aurora .au-clean-gallery{margin-top:12px}

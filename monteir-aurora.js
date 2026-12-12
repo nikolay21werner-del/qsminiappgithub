@@ -11,7 +11,7 @@ fetch("/api/monteir/aurora-theme",{method:"POST",cache:"no-store",credentials:"s
   // Do not alter the page unless the stylesheet reached the client.
   await new Promise((resolve,reject)=>{
     const css=document.createElement("link");
-    css.rel="stylesheet"; css.href="./monteir-aurora.css?v=aurora-1";
+    css.rel="stylesheet"; css.href="./monteir-aurora.css?v=aurora-2";
     const timer=setTimeout(()=>{css.remove();reject();},3000);
     css.onload=()=>{clearTimeout(timer);resolve();};
     css.onerror=()=>{clearTimeout(timer);css.remove();reject();};
@@ -30,21 +30,63 @@ fetch("/api/monteir/aurora-theme",{method:"POST",cache:"no-store",credentials:"s
   label("#nx-splash .ms-kicker","СЕВЕРНОЕ СИЯНИЕ");
   label('.nx-tabbar [data-go="gallery"] span',"Шаблоны");
   label('.nx-tabbar [data-go="chat"] span',"ИИ-чат");
-  const video=document.querySelector("#view-studio .ms-quick-row :is([data-mo-open='video'],[data-go='materials'])");
-  if(video){const action=video.cloneNode(true);delete action.dataset.moOpen;action.dataset.go="reels";const caption=action.querySelector("span");if(caption)caption.textContent="Видео";video.replaceWith(action);}
-  const sub=document.querySelector("#view-studio .ms-collection-copy");
-  const summary=document.createElement("p");summary.className="au-hero-note";
-  summary.textContent="Портреты, поезд в снегу и праздничные истории.";
+  const q=(sel)=>document.querySelector(sel);
+  const filter=(type)=>{
+    window.NexusUI.screen("gallery");
+    q('#view-gallery [data-mx-filter="'+type+'"]')?.click();
+  };
+  const make=(tag,cls,content)=>{const el=document.createElement(tag);el.className=cls;if(content)el.textContent=content;return el;};
+  const action=(tag,caption,description,kind,click)=>{
+    const b=make("button","au-start-card au-start-card--"+kind);b.type="button";
+    b.append(make("span","au-start-card-kicker",tag),make("strong","",caption),make("small","",description),make("span","au-start-arrow","↗"));
+    b.lastChild.setAttribute("aria-hidden","true");b.addEventListener("click",click);return b;
+  };
+  const start=make("section","au-start");
+  start.setAttribute("aria-label","Выбери, с чего начать");
+  const cards=make("div","au-start-grid");
+  cards.append(action("ПО ШАБЛОНУ","Повторить образ","Выбери сюжет и добавь фото","preset",()=>filter("all")),
+               action("С НУЛЯ","Создать своё","Фото, видео или музыка по твоей идее","create",()=>window.NexusUI.screen("create")));
+  start.append(make("h3","","С чего начнём?"),cards);
+  q("#view-studio .ms-collection-banner")?.after(start);
+  const quick=q("#view-studio .ms-quick-row");
+  if(quick){
+    const labels=[["Фото","image","#i-star"],["Видео","reels","#i-play"],["Музыка","music","#i-wave"],["ИИ-чат","chat","#i-inf"]];
+    quick.replaceChildren(...labels.map(([name,view,icon])=>{
+      const b=make("button","");b.type="button";b.dataset.go=view;
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("class","nx-icon");svg.setAttribute("aria-hidden","true");
+      const use=document.createElementNS(svg.namespaceURI,"use");use.setAttribute("href",icon);svg.append(use);b.append(svg,make("span","",name));return b;
+    }));
+  }
+  const routeToGallery=(e,type)=>{e.preventDefault();e.stopImmediatePropagation();filter(type);};
+  for(const b of document.querySelectorAll("#view-studio [data-mo-open], #view-gallery .ms-gallery-feature")){
+    b.addEventListener("click",e=>routeToGallery(e,b.classList.contains("ms-collection-banner")||b.classList.contains("ms-gallery-feature")?"winter":b.dataset.moOpen),true);
+  }
+  q("#qw-search-form")?.addEventListener("submit",e=>{
+    e.preventDefault();e.stopImmediatePropagation();const value=q("#qw-search")?.value||"";
+    filter("all");const input=q("#mx-query");if(input){input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));}
+  },true);
+  const materials=q("#view-materials .ms-screen-intro");
+  if(materials){
+    const clean=make("button","nx-studio-action","Открыть шаблоны MONTEIR");clean.type="button";
+    clean.addEventListener("click",()=>filter("all"));materials.after(clean);clean.classList.add("au-clean-gallery");
+    const title=materials.querySelector("strong"), copy=materials.querySelector("p");
+    if(title)title.textContent="Шаблоны MONTEIR";
+    if(copy)copy.textContent="В личной студии доступны только иллюстрации и сценарии MONTEIR.";
+  }
+  const sub=q("#view-studio .ms-collection-copy");
+  const summary=make("p","au-hero-note","Портреты, поезд в снегу и праздничные истории.");
   if(sub)sub.insertBefore(summary,sub.lastElementChild);
   const films=[["holiday-tree","tree","У ёлки"],["holiday-express","express","Северный экспресс"],["holiday-midnight","midnight","Полночь"]];
-  const row=document.createElement("div");row.className="au-feature-row";
+  const row=make("div","au-feature-row");
   for(const [preset,art,title] of films){
-    const card=document.createElement("button");card.type="button";card.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("nexus:select-template",{detail:preset})));
+    const card=make("button","");card.type="button";
+    card.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("nexus:select-template",{detail:preset})));
     const image=document.createElement("img");image.src="./assets/monteir-holiday/"+art+".webp";image.alt="";
-    const name=document.createElement("b");name.textContent=title;
-    card.append(image,name);row.append(card);
+    card.append(image,make("b","",title));row.append(card);
   }
-  document.querySelector("#mo-home-media-grid")?.after(row);
+  q("#mo-home-media-grid")?.after(row);
+  window.dispatchEvent(new Event("monteir:aurora-ready"));
   for(const method of ["setHeaderColor","setBackgroundColor","setBottomBarColor"]){
     try{if(typeof tg[method]==="function")tg[method]("#070c1e");}catch{}
   }

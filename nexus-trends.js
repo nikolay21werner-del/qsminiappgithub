@@ -24,6 +24,9 @@ const defs=Object.freeze([
  {id:"winter-birthday",title:"День рождения в горах",kind:"video",art:7,subject:"person",desc:"Добавь портрет. Вечерняя терраса, свечи на торте и горные огни.",prompt:"Film-style vertical winter birthday on a terrace, cake with delicate candle sparks, soft mountain lights, gentle camera push, preserve face and outfit from the reference.",motion:"push"},
  {id:"sagittarius-night",title:"Огни Стрельца",kind:"photo",art:7,subject:"person",desc:"Зимний портрет со свечами и созвездием Стрельца, без текста на кадре.",prompt:"Elegant cinematic winter portrait under the Sagittarius constellation, golden candlelight and indigo snowy skyline, preserve exact facial features, no text.",motion:"still"}
 ]);
+// Only the identified MONTEIR holiday illustrations are approved for the owner preview.
+const auroraIds=new Set(["holiday-tree","holiday-express","holiday-letter","holiday-midnight"]);
+const allowed=t=>!!t&&(!document.body.classList.contains("monteir-aurora")||auroraIds.has(t.id));
 const byId=new Map(defs.map(x=>[x.id,x]));
 const kinds={photo:"Фото",video:"Видео",music:"Музыка"};
 
@@ -95,12 +98,13 @@ function renderWinter(){
  const frag=document.createDocumentFragment();
  const shelves=input?[{id:"search",title:"Результаты поиска",ids:defs.filter(t=>matches(t,input)).map(t=>t.id)}]:groups;
  for(const g of shelves){
-  if(!g.ids.length)continue;
+  const items=g.ids.map(id=>byId.get(id)).filter(allowed);
+  if(!items.length)continue;
   const shelf=el("section","qw-shelf"), header=el("header"), grid=el("div","mx-grid"+(g.id!=="trending"&&g.id!=="search"&&g.id!=="winter"?" qw-row":""));
   header.append(el("h3",null,g.title));
   if(g.id!=="search")header.append(button("Все",null,()=>openCollection(g.id)));
   shelf.append(header,grid);
-  paintCards(grid,g.ids.map(id=>byId.get(id)));
+  paintCards(grid,items);
   if(g.id==="trending")shelf.append(button("Посмотреть все шаблоны","qw-all",()=>openCollection("all")));
   frag.append(shelf);
  }
@@ -108,16 +112,16 @@ function renderWinter(){
  target.replaceChildren(frag);
 }
 function renderGrid(){
- const items=defs.filter(t=>(!collection||collection.ids.includes(t.id))&&(filter==="all"||(filter==="winter"&&groups[0].ids.includes(t.id))||filter===t.kind||(filter==="saved"&&favorite(t)))&&matches(t,query));
+ const items=defs.filter(t=>allowed(t)&&(!collection||collection.ids.includes(t.id))&&(filter==="all"||(filter==="winter"&&groups[0].ids.includes(t.id))||filter===t.kind||(filter==="saved"&&favorite(t)))&&matches(t,query));
  paintCards(list,items);renderWinter();q("mx-empty").hidden=items.length>0;
 }
 function highlight(){
  const u=new URL(location.href), fromParam=u.searchParams.get("trend");
  const fromTelegram=String(tg?.initDataUnsafe?.start_param||"").replace(/^trend_/,"");
- return byId.get(fromParam)||byId.get(fromTelegram)||byId.get(selected)||defs[0];
+ return [byId.get(fromParam),byId.get(fromTelegram),byId.get(selected),...defs].find(allowed);
 }
 function select(id){
- if(!byId.has(id))return;selected=id;
+ if(!allowed(byId.get(id)))return;selected=id;
  const u=new URL(location.href);u.searchParams.set("trend",id);history.replaceState(history.state,"",u);
  window.NexusUI.screen("trend");
 }
@@ -213,6 +217,7 @@ async function shareInvite(){
  try{await share(botApp,"MONTEIR AI",note);}catch(e){note.textContent=e.message;}finally{button.disabled=false;}
 }
 window.addEventListener("nexus:select-template",e=>select(e.detail));
+window.addEventListener("monteir:aurora-ready",()=>{renderGrid();if(!detail.closest("[data-view]").hidden)renderDetail();});
 renderGrid();
 if(!q("view-invite").hidden)void loadReferrals();
 if(!detail.closest("[data-view]").hidden)renderDetail();
