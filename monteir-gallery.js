@@ -56,7 +56,7 @@ async function load(){
  if(catalogue){render();return;}if(inflight)return;
  inflight=true;status.textContent="Загружаем коллекции…";
  try{
-  const res=await fetch(prefix+"catalog.json?v=3");
+  const res=await fetch(prefix+"catalog.json?v=4",{cache:"no-store"});
   if(!res.ok)throw Error("media_index_unavailable");
   const x=await res.json();if(!Array.isArray(x))throw Error("media_index_invalid");
   catalogue=x.filter(valid);render();
