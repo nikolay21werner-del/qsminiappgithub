@@ -1,0 +1,178 @@
+/* Premium Pro finish. Styles only; the signed owner gate and existing flows stay intact. */
+body.monteir-pro.monteir-aurora.monteir-suite.monteir-reference{
+ --pro-ink:#090e18;--pro-card:#141f32;--pro-line:#9bb5df36;--pro-warm:#f1d09a;
+ --mp-bg:var(--pro-ink);--mp-line:var(--pro-line);--mp-text:#f2f6ff;
+ --au-white:#f2f6ff;--au-soft:#adbedb;--au-edge:var(--pro-line);
+ background:var(--pro-ink)
+}
+.monteir-reference.monteir-suite.monteir-pro.monteir-aurora #app{
+ background:radial-gradient(ellipse at 28% -8%,#274367,transparent 32%),radial-gradient(ellipse at 100% 42%,#0d2642 0%,transparent 42%),#090e18
+}
+.monteir-reference.monteir-aurora.monteir-pro .mr-top{
+ border-color:#acbde43d;
+ background:linear-gradient(120deg,#1d304d,#131d31 55%,#172137);
+ box-shadow:inset 0 1px 0 #e1edff21,0 6px 19px #060b14a8;
+ border-radius:0 0 18px 18px
+}
+.monteir-reference .mr-mark{
+ width:32px;height:32px;color:transparent;font-size:0;
+ background:#111b2f url('./assets/monteir-premium-pro/signature.svg') center/28px no-repeat;
+ border:1px solid #e8cb9161;box-shadow:0 0 11px #d6aa5440;border-radius:10px
+}
+.monteir-reference .mr-brand{color:#f3f5fa;font-size:clamp(11px,3.8vw,16px);letter-spacing:.018em}
+.monteir-reference .mr-brand em{color:var(--pro-warm);font-weight:770}
+.monteir-reference .mr-head-button{
+ color:#e7edf9;background:linear-gradient(150deg,#26354f,#172336);
+ border-color:#b3cae33c;box-shadow:inset 0 1px 0 #d9e8ff19
+}
+.monteir-reference .mr-head-button[aria-label="Баланс"]{
+ background:linear-gradient(150deg,#395b85,#223950);color:#eaf4ff;
+ border-color:#9cbeee7e;box-shadow:inset 0 1px 0 #c6e8ff65,0 2px 7px #0003
+}
+.monteir-reference .mp-carousel .mp-hero{
+ border-color:#9abbec71;border-radius:19px;
+ box-shadow:inset 0 0 0 1px #e1f4ff13,0 8px 26px #050a139c
+}
+.monteir-reference .mp-carousel .mp-hero[data-slide=winter]{
+ border-color:#ead6a367;
+ background:radial-gradient(ellipse at 84% 47%,#23466d,#0a1426 61%)
+}
+.monteir-reference .mp-carousel .mp-hero[data-slide=winter] h2 em{color:#f2d69f}
+.monteir-reference .mp-carousel .mp-hero[data-slide=winter]::before{
+ background:linear-gradient(90deg,#091326 5%,#0a1429e6 34%,#10264721 72%,transparent)
+}
+.monteir-reference .mp-carousel .mp-hero[data-slide=winter] .mp-art{width:72%;object-position:center 55%;right:-2%}
+.monteir-reference .mp-carousel .mp-hero h2{letter-spacing:-.048em;text-shadow:0 2px 12px #080f24c9}
+.monteir-reference .mp-carousel .mp-kicker{
+ background:#111e33bf;border-color:#dbe5f640;letter-spacing:.125em;
+ font-weight:740;color:#edf4ff;padding:5px 7px
+}
+.monteir-reference .mp-carousel .mp-kicker::before{background:#f8da9f;box-shadow:0 0 10px #fed8a057}
+.monteir-reference .mp-carousel .mp-hero[data-slide=winter] .mp-primary{
+ background:linear-gradient(125deg,#fff1ce,#d8b576);color:#211708;
+ border-color:#fff2cdbd;box-shadow:0 3px 13px #21180969
+}
+.monteir-reference .mp-carousel .mp-primary{
+ background:linear-gradient(125deg,#b8deff,#82acff);color:#071429;border-color:#ddf0ff9c;
+ box-shadow:0 3px 14px #143b7a82
+}
+.monteir-reference .mp-carousel-dot[aria-current=true]::after{background:var(--pro-warm);box-shadow:0 0 10px #fad89c4d}
+.monteir-reference .mp-section-head h3{letter-spacing:-.025em;font-weight:780}
+.monteir-reference .mp-flow-path[data-path=repeat]{
+ background:radial-gradient(ellipse at 100% -14%,#5482b7,transparent 73%),linear-gradient(150deg,#25457c,#14264a);
+ border-color:#8bbafa8f;box-shadow:inset 0 1px 0 #f3fbff35,0 5px 14px #0509138c
+}
+.monteir-reference .mp-flow-path[data-path=create]{
+ background:radial-gradient(ellipse at 100% -8%,#785f45,transparent 59%),linear-gradient(140deg,#22273d,#171e31);
+ border-color:#dcc69370;box-shadow:inset 0 1px 0 #fff1d12a,0 5px 14px #0509138c
+}
+.monteir-reference .mp-flow-path{border-radius:14px}
+.monteir-reference .mr-card-top .nx-icon{width:19px;height:19px;filter:drop-shadow(0 1px 4px #0e162a80)}
+.monteir-reference .mp-flow-path[data-path=create] .mr-card-top .nx-icon{color:#ffdca5}
+.monteir-reference .mp-flow-path small{color:#d1dff4}
+.monteir-reference .mp-flow-path .mr-path-kicker{background:#070e25a3;color:#e5edf9;border:1px solid #d5e6ff2b}
+.monteir-reference .mr-promos .mp-tool{border-radius:11px}
+.monteir-reference.monteir-pro.monteir-aurora .mr-promos .mp-tool[data-launch=winter-event]{
+ background:linear-gradient(110deg,#2c2d3b,#192238);border-color:#e5c99250
+}
+.monteir-reference.monteir-pro.monteir-aurora .mr-promos .mp-tool[data-launch=studio-wheel]{
+ background:linear-gradient(110deg,#232245,#172e4a);border-color:#a295e353
+}
+.monteir-reference .mr-promos [data-launch=winter-event] .mp-tool-icon{color:#f2dba9;background:#9472403a}
+.monteir-reference .mr-search{
+ border-color:var(--pro-line);background:#121d2e;box-shadow:inset 0 1px 4px #090f1bea;border-radius:11px
+}
+.monteir-reference .mr-search button{background:#1d304d;border-color:#859fca63;color:#e7f0ff}
+.monteir-reference .mr-tile{
+ border-radius:13px;border-color:#d8e6ff3b;box-shadow:0 3px 10px #050b158f
+}
+.monteir-reference .mr-tile::after{background:linear-gradient(transparent,#070f1c99 65%,#080d17)}
+.monteir-reference .mr-tile span{letter-spacing:.01em;font-weight:750}
+.monteir-reference .mr-create-banner{
+ border-color:#d4be947d;border-radius:17px;
+ background:radial-gradient(ellipse at 78% -10%,#554b54 0%,transparent 68%),linear-gradient(135deg,#102439,#1a2539 78%);
+ box-shadow:0 5px 16px #070d18aa
+}
+.monteir-reference .mr-create-banner::after{
+ inset:4px 8px 4px 46%;background:url('./assets/monteir-premium-pro/signature.svg') 76% center / 98px auto no-repeat;opacity:.9
+}
+.monteir-reference .mr-create-banner small{color:#f8dca8}
+.monteir-reference .mr-create-banner strong{letter-spacing:-.025em}
+.monteir-reference .mr-create-query{border-radius:12px;background:#111b2e;border-color:#a6bcdd44}
+.monteir-reference .mr-create-tile{
+ border-radius:15px;box-shadow:inset 0 1px 0 #d9e8ff20,0 3px 10px #050b169c;
+ min-height:125px;background:radial-gradient(ellipse at 92% 18%,#324b6b,transparent 65%),#121a2b
+}
+.monteir-reference .mr-create-tile:is([data-entry=image],[data-entry=music]){
+ background:radial-gradient(ellipse at 96% 14%,#52384f,transparent 63%),#1c2032
+}
+.monteir-reference .mr-create-tile[data-entry=tools]{
+ background:radial-gradient(ellipse at 94% 16%,#544630,transparent 65%),#1b2434
+}
+.monteir-reference .mr-create-tile .mp-art{display:none}
+.monteir-reference .mr-create-tile::before{
+ content:"";position:absolute;z-index:-1;inset:0 0 16px 16%;opacity:.91;
+ background:var(--pro-illustration) right 3px top 2px/min(100%,151px) auto no-repeat;pointer-events:none
+}
+.monteir-reference .mr-create-tile[data-entry=image]{--pro-illustration:url('./assets/monteir-premium-pro/image.svg')}
+.monteir-reference .mr-create-tile[data-entry=video]{--pro-illustration:url('./assets/monteir-premium-pro/video.svg')}
+.monteir-reference .mr-create-tile[data-entry=voice]{--pro-illustration:url('./assets/monteir-premium-pro/voice.svg')}
+.monteir-reference .mr-create-tile[data-entry=music]{--pro-illustration:url('./assets/monteir-premium-pro/music.svg')}
+.monteir-reference .mr-create-tile[data-entry=tools]{--pro-illustration:url('./assets/monteir-premium-pro/tools.svg')}
+.monteir-reference .mr-create-tile[data-entry=services]{--pro-illustration:url('./assets/monteir-premium-pro/services.svg')}
+.monteir-reference .mr-create-tile strong{font-weight:800;letter-spacing:-.013em}
+.monteir-reference .mr-create-tile .nx-icon{color:#d7e8ff}
+.monteir-reference .mr-create-tile[data-entry=tools] .nx-icon,.monteir-reference .mr-create-tile[data-entry=image] .nx-icon{color:#ffe0a6}
+.monteir-reference.monteir-pro.monteir-aurora :is(.nx-media-panel,.nr-panel,.mx-template-card,.nr-step,.nx-round,.qx-draft,.ms-screen-intro,.bubble,.setting,.nx-shortcut,.ms-tile,.mo-profile-icon,.nx-media-emblem,.mx-wallet,.mx-link,.qw-shelf header button,.mo-home-media-all,.mo-media-filters button,.mx-fave,.mo-media-play,.nr-modes button){border-color:var(--pro-line);background:linear-gradient(148deg,#1d2b43,#121c2d)}
+.monteir-reference.monteir-pro.monteir-aurora :is(.nx-input,.qw-search,.mx-search,.nx-media-form input:not([type=file]),.nx-media-form select,.nx-media-form textarea){
+ border-color:#a5badb42;background:#121b2c;box-shadow:inset 0 1px 2px #070f1f88
+}
+.monteir-reference.monteir-pro.monteir-aurora :is(.nx-studio-action,.nr-confirm,.nx-login-cta){
+ background:linear-gradient(135deg,#a8d7ff,#6d9cff);color:#071729;
+ border-color:#dbebff9a;box-shadow:0 4px 16px #17386a72
+}
+.monteir-reference.monteir-pro.monteir-aurora :is(.nx-studio-action,.nr-confirm):disabled{
+ background:#202f49;color:#b5c3de;border-color:#a5bdd83b;box-shadow:none
+}
+.monteir-reference.monteir-pro.monteir-aurora :is(.mx-filters,.mo-media-filters,.nr-modes,.nx-media--image) button[aria-pressed=true],
+.monteir-reference.monteir-pro.monteir-aurora .au-profile-tabs button[aria-pressed=true],
+.monteir-reference.monteir-pro.monteir-aurora .mp-facet[aria-pressed=true]{
+ background:linear-gradient(135deg,#365b8b,#285997);color:white;border-color:#b6d6ff90
+}
+.monteir-reference .nx-subhead{border-color:#a6bcdf32}
+.monteir-reference .nx-subhead h2{letter-spacing:-.035em;color:#f4f7ff}
+.monteir-reference .mr-model-menu,.monteir-reference #au-image-picker{
+ background:#142138;border-color:#9eb8de4f;box-shadow:inset 0 1px 0 #e0eaff16
+}
+.monteir-reference #au-image-picker summary{color:#f0f5ff}
+.monteir-reference .au-photo-spec>div,.monteir-reference .au-account-facts{background:#142036;border-color:#9eb8de36}
+.monteir-reference .mp-form-note,.monteir-reference .mr-plain-note{color:#afc0df}
+.monteir-reference.monteir-pro.monteir-aurora .nx-tabbar.mx-tabbar{
+ background:linear-gradient(126deg,#15243bf9,#0d1629f9);border-color:#afc9ec51;
+ box-shadow:0 -4px 25px #070c18ac,inset 0 1px 0 #eef4ff19
+}
+.monteir-reference.monteir-pro.monteir-aurora .nx-tabbar.mx-tabbar button[aria-current=page]{background:#263f64;color:#f5f8ff}
+.monteir-reference.monteir-pro.monteir-aurora .nx-tabbar.mx-tabbar .nx-tab-core{
+ background:linear-gradient(145deg,#29466e,#142744);border-color:#efcf936f;
+ box-shadow:0 0 15px #8ba7d652,inset 0 1px 0 #e4e9f344
+}
+.monteir-reference.monteir-pro.monteir-aurora .nx-tabbar .nx-tab-core img{opacity:0}
+.monteir-reference.monteir-pro.monteir-aurora .nx-tabbar .nx-tab-core::after{
+ position:absolute;inset:0;content:"";pointer-events:none;
+ background:url('./assets/monteir-premium-pro/signature.svg') center/72% no-repeat
+}
+.monteir-reference .nx-tabbar .nx-tab-core{position:relative}
+.monteir-reference .mr-top button:focus-visible,
+.monteir-reference .mr-create-tile:focus-visible,
+.monteir-reference .mr-tile:focus-visible{outline:2px solid #f7d99d;outline-offset:2px}
+@media(max-width:350px){.monteir-reference .mr-mark{width:25px;height:25px;background-size:22px}.monteir-reference .mr-create-tile::before{background-size:min(100%,130px) auto}}
+.monteir-reference .mp-carousel .mp-hero[data-slide=winter] .mp-art{opacity:0}
+.monteir-reference .mp-carousel .mp-hero[data-slide=winter]::after{
+ content:"";position:absolute;inset:0 0 0 30%;z-index:-2;pointer-events:none;
+ background:url('./assets/monteir-premium-pro/winter.svg') 73% center / cover no-repeat
+}
+.monteir-reference .mp-flow-path>span:last-child>small{min-height:2.52em}
+@media (prefers-reduced-motion:no-preference){
+ .monteir-reference :is(.mp-flow-path,.mr-create-tile,.mp-primary){transition:border-color .15s,filter .15s}
+ .monteir-reference :is(.mp-flow-path,.mr-create-tile,.mp-primary):active{filter:brightness(.91)}
+}

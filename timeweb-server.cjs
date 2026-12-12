@@ -30,7 +30,7 @@ const publicRootFiles = new Set([
   "index.html", "quant-nexus-preview.html", "styles.css", "override.css",
   "premium-theme.css", "nexus-singularity.css", "nexus-terminal.css",
   "api.js", "app.js", "i18n.js", "nexus-app.js", "nexus-film-home.js",
-  "nexus-lab.js", "nexus-reels.js", "nexus-studio.js", "nexus-terminal.js", "monteir-photo-history.js", "monteir-workspace.js", "monteir-account.js", "monteir-pro.js", "monteir-pro.css", "monteir-reference.css", "monteir-photo-kit.js", "monteir-creative-forms.js", "monteir-special-tools.js",
+  "nexus-lab.js", "nexus-reels.js", "nexus-studio.js", "nexus-terminal.js", "monteir-photo-history.js", "monteir-workspace.js", "monteir-account.js", "monteir-pro.js", "monteir-pro.css", "monteir-reference.css", "monteir-pro-finish.css", "monteir-photo-kit.js", "monteir-creative-forms.js", "monteir-special-tools.js",
   "nexus-trends.js", "nexus-winter.css", "monteir-gallery.js", "monteir-studio-theme.css", "monteir-ice.css", "monteir-aurora.css", "monteir-aurora.js",
 ]);
 const types = {
