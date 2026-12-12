@@ -7,14 +7,17 @@ const MODELS = Object.freeze({
 const MAX_RESPONSE = 8 * 1024 * 1024;
 
 function create({env=process.env, transport=globalThis.fetch, now=Date.now}={}) {
-  let day = "", used = false, busy = false;
+  let day = "", busy = false;
+  const attempts = new Set();
+  const PUBLIC_DAILY_CAP = 5;
   return async function handler(req, res) {
     const {MONTEIR_CF_IMAGE_FREE:flag, MONTEIR_CF_ACCOUNT_ID:account,
-      MONTEIR_CF_IMAGE_TOKEN:token, MONTEIR_CF_IMAGE_OWNER:owner, MONTEIR_BOT_TOKEN:bot} = env;
+      MONTEIR_CF_IMAGE_TOKEN:token, MONTEIR_CF_IMAGE_OWNER:owner, MONTEIR_CF_IMAGE_PUBLIC:publicFlag, MONTEIR_BOT_TOKEN:bot} = env;
+    const isPublic = publicFlag === "true";
     const configured = flag === "true" && /^[a-f0-9]{32}$/i.test(account || "") &&
-      /^[A-Za-z0-9_-]{20,128}$/.test(token || "") && /^[1-9]\d{0,15}$/.test(owner || "") &&
+      /^[A-Za-z0-9_-]{20,128}$/.test(token || "") && (isPublic || /^[1-9]\d{0,15}$/.test(owner || "")) &&
       /^\d{5,20}:[A-Za-z0-9_-]{20,100}$/.test(bot || "");
-    if (req.method === "GET") return send(res, 200, { enabled: configured });
+    if (req.method === "GET") return send(res, 200, configured && isPublic ? {enabled:true, mode:"public", dailyCap:PUBLIC_DAILY_CAP} : {enabled:configured});
     if (req.method !== "POST") return send(res, 405, { error: "method_not_allowed" });
     if (!configured) return send(res, 503, { error: "image_not_enabled" });
     if (!/^application\/json(?:\s*;|$)/i.test(req.headers["content-type"] || ""))
@@ -34,17 +37,20 @@ function create({env=process.env, transport=globalThis.fetch, now=Date.now}={}) 
     const time = now();
     const id = telegramUser(body?.initData, bot, time);
     if (!id) return send(res, 401, { error: "telegram_required" });
-    if (id !== owner) return send(res, 403, { error: "owner_only" });
+    if (!isPublic && id !== owner) return send(res, 403, { error: "owner_only" });
     const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
     if (!prompt || Array.from(prompt).length > 600) return send(res, 400, {error:"invalid_prompt"});
-    const model = body.model ?? "klein";
-    if (typeof model !== "string" || !Object.hasOwn(MODELS, model))
+    const model = body.model ?? (isPublic ? "schnell" : "klein");
+    if (typeof model !== "string" || !Object.hasOwn(MODELS, model) || (isPublic && model !== "schnell"))
       return send(res, 400, {error:"invalid_model"});
     if (busy) return send(res, 429, {error:"request_in_progress"});
     const today = new Date(time).toISOString().slice(0, 10);
-    if (day !== today) { day = today; used = false; }
-    if (used) return send(res, 429, {error:"pilot_limit"});
-    used = busy = true;
+    if (day !== today) { day = today; attempts.clear(); }
+    if (attempts.has(id)) return send(res, 429, {error:isPublic ? "user_daily_limit" : "pilot_limit"});
+    if (attempts.size >= (isPublic ? PUBLIC_DAILY_CAP : 1)) return send(res, 429, {error:"daily_capacity"});
+    // Reserve before the outbound call, including on errors or timeouts.
+    attempts.add(id);
+    busy = true;
     try {
       const headers = {Authorization:"Bearer " + token, Accept:"application/json"};
       let payload;

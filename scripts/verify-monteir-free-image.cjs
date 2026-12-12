@@ -107,3 +107,22 @@ test("Schnell uses four fixed steps; arbitrary model rejected; cap shared with k
  assert.equal((await req({...body,model:"klein"})).status,429);
  assert.equal(requests,1);
 });
+
+test("public FLUX: signed users, one attempt each and five total",async t=>{
+ let requests=0;
+ const req=await host(t,{env:{...cfg,MONTEIR_CF_IMAGE_OWNER:undefined,MONTEIR_CF_IMAGE_PUBLIC:"true"},transport:async(url,opts)=>{
+  requests++;
+  assert.match(url,/flux-1-schnell$/);
+  assert.deepEqual(JSON.parse(opts.body),{prompt:"Зима",steps:4});
+  return Response.json({success:true,result:{image:png}});
+ }});
+ assert.deepEqual(await(await req()).json(),{enabled:true,mode:"public",dailyCap:5});
+ assert.equal((await req({prompt:"Зима",initData:"fake"})).status,401);
+ const body={prompt:"Зима",initData:init(321)};
+ assert.equal((await req({...body,model:"klein"})).status,400);
+ assert.equal((await req(body)).status,200);
+ assert.deepEqual(await(await req(body)).json(),{error:"user_daily_limit"});
+ for(const id of [322,323,324,325])assert.equal((await req({...body,initData:init(id)})).status,200);
+ assert.deepEqual(await(await req({...body,initData:init(326)})).json(),{error:"daily_capacity"});
+ assert.equal(requests,5);
+});

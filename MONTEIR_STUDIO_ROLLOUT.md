@@ -13,3 +13,6 @@
 5. **Позже:** видео, очередь долгих задач, история генераций, рефералка и оплата. Не подключать на нулевом бюджете. Для цифровых услуг внутри Mini App сверить [правила Telegram Stars](https://core.telegram.org/bots/payments-stars).
 
 Чат Timeweb в рамках этой работы не меняется. Никаких ключей в GitHub, коде веб-страницы или переписке.
+
+## Public text-to-image pilot
+Set MONTEIR_CF_IMAGE_FREE=true and MONTEIR_CF_IMAGE_PUBLIC=true only on verified Workers Free with no paid fallback. Requires existing MONTEIR_CF_ACCOUNT_ID and MONTEIR_CF_IMAGE_TOKEN plus MONTEIR_BOT_TOKEN; no owner ID required. Uses only FLUX.1 Schnell. One attempt per verified Telegram user per UTC day, five attempts per server process per day; process restarts reset this app-level counter, so Workers Free's account-wide cap is the hard spending protection. Only typed prompts, no uploaded photos. Disable MONTEIR_CF_IMAGE_FREE to stop. Verify one benign actual request through Telegram after the deploy.

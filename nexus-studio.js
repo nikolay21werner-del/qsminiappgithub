@@ -4,7 +4,7 @@ const tg=window.Telegram?.WebApp;
 const forms=[...document.querySelectorAll("form.nx-media-form[data-media]")];
 const shared={cap:null, capAt:0, request:null};
 const sessions=new Map();
-const freePilot=new WeakSet(), freeUrls=new WeakMap();
+const freePilot=new WeakSet(), freeUrls=new WeakMap(), freeMode=new WeakMap();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function getCapabilities(){
  if(shared.cap && Date.now()-shared.capAt<30000)return shared.cap;
@@ -45,13 +45,16 @@ async function configure(form){
    const flag=await fetch("/api/monteir/free-image",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
    if(sessions.has(form))return;
    const picker=form.querySelector("[data-free-image-model]");
-   if(picker)picker.hidden=flag?.enabled!==true;
+   if(picker)picker.hidden=flag?.enabled!==true||flag?.mode==="public";
    if(flag?.enabled===true){
     freePilot.add(form);
-    state(form,tg?.initData?"Бесплатный тест Cloudflare только для владельца. Отправляется только описание.":"Открой MONTEIR AI через Telegram.");
+    freeMode.set(form,flag.mode);
+    const label=flag.mode==="public"?`Бесплатно: одна попытка на человека, всего до ${flag.dailyCap} в день. В Cloudflare уходит только описание.`:"Бесплатный тест Cloudflare только для владельца. Отправляется только описание.";
+    state(form,tg?.initData?label:"Открой MONTEIR AI через Telegram.");
     allow(form,Boolean(tg?.initData));return;
    }
    freePilot.delete(form);
+   freeMode.delete(form);
    state(form,"Бесплатная фотогенерация ещё не подключена.");
    allow(form,false);return;
   }
@@ -64,9 +67,13 @@ async function configure(form){
 }
 async function previewFree(form,prompt,model){
  const res=await fetch("/api/monteir/free-image",{
-  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,model,initData:tg.initData}),cache:"no-store"
+  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,model:freeMode.get(form)==="public"?"schnell":model,initData:tg.initData}),cache:"no-store"
  });
- if(!res.ok)throw Error(res.status===429?"Пробный лимит исчерпан.":res.status===403?"Тест доступен только владельцу.":res.status===401?"Открой приложение заново через Telegram.":"Бесплатная генерация сейчас недоступна.");
+ if(!res.ok){
+  const info=await res.json().catch(()=>({}));
+  const limits={user_daily_limit:"Сегодня ты уже использовал попытку. Попробуй завтра.",daily_capacity:"Общий дневной лимит исчерпан. Попробуй завтра.",request_in_progress:"Генератор занят. Попробуй чуть позже.",pilot_limit:"Пробный лимит исчерпан."};
+  throw Error(res.status===429?(limits[info.error]||"Бесплатная квота сейчас недоступна."):res.status===403?"Тест доступен только владельцу.":res.status===401?"Открой приложение заново через Telegram.":"Бесплатная генерация сейчас недоступна.");
+ }
  const {mimeType,image}=await res.json();
  if(!["image/png","image/jpeg","image/webp"].includes(mimeType)||typeof image!=="string"||image.length>8*1024*1024)throw Error("Некорректный ответ генератора.");
  const bytes=Uint8Array.from(atob(image), ch=>ch.charCodeAt(0));
