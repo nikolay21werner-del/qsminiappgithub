@@ -204,6 +204,35 @@ document.getElementById("nx-create-agent").addEventListener("click",()=>{
  const picked=checks.filter(i=>i.checked).map(i=>i.value);
  openChat(picked.length?"Помоги спроектировать агента. Учитывай выбранные роли: "+picked.join(", ")+". Сначала уточни цель и ограничения.":"Помоги спроектировать нового агента. Сначала уточни его цель и задачи.","agent");
 });
+function installMonterPhotoPresets(){
+ const form=document.querySelector('form[data-media="image"]');
+ const prompt=document.getElementById("nx-image-prompt");
+ if(!form||!prompt||form.querySelector("[data-photo-presets]"))return;
+ const panel=document.createElement("details");
+ panel.setAttribute("data-photo-presets","");
+ const title=document.createElement("summary");
+ title.className="nx-note";
+ title.textContent="Выбрать готовый образ";
+ panel.append(title);
+ const presets=[
+  ["❄️ Иней на окне","Зимний портрет у окна с инеем, серебристый дневной свет, тёмно-зелёный свитер, уютный интерьер, естественная кожа и мягкое боке, вертикальная композиция."],
+  ["🌃 Город в снегу","Вечерний портрет на заснеженной улице, золотые фонари отражаются в мокром асфальте, тёмное пальто, лёгкий снег, кадр по пояс, тёплый свет и прохладный фон."],
+  ["✨ Золотая студия","Студийный портрет с тонким золотым контровым светом, глубокий изумрудный фон, спокойный взгляд, естественная фактура лица, мягкие тени и немного мерцающего боке."]
+ ];
+ for(const [name,value] of presets){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="nx-shortcut";
+  button.textContent=name;
+  button.addEventListener("click",()=>{
+   prompt.value=value;
+   prompt.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  panel.append(button);
+ }
+ form.insertBefore(panel,form.firstChild);
+}
+installMonterPhotoPresets();
 const user=t?.initDataUnsafe?.user;
 if(t?.initData&&user){
  document.getElementById("nx-login-state").textContent="Вы открыли Mini App из Telegram.";
@@ -211,7 +240,10 @@ if(t?.initData&&user){
  document.getElementById("nx-login-bot").hidden=true;
  document.getElementById("mo-login-button").hidden=true;
  document.getElementById("mo-profile-name").textContent=String(user.first_name||"Участник Telegram").slice(0,60);
- document.getElementById("mo-profile-status").textContent="Ты открыл студию через Telegram.";
+ const ownTelegramId=String(user.id??"");
+ document.getElementById("mo-profile-status").textContent=/^[1-9][0-9]{0,15}$/.test(ownTelegramId)
+  ? "Твой Telegram ID: "+ownTelegramId
+  : "Ты открыл студию через Telegram.";
 }else document.getElementById("nx-login-state").textContent="Приложение можно посмотреть без входа. Для чата откройте Mini App через @MONTEIR_AI_BOT.";
 
 counter();draw(false);
