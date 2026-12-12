@@ -3,8 +3,8 @@
 const tg=window.Telegram?.WebApp;
 const box=document.getElementById("au-photo-history");
 const uid=tg?.initDataUnsafe?.user?.id;
-const models={schnell:"FLUX.1 Schnell",klein:"FLUX.2 klein",portrait:"Карта персонажа",beat:"Бит MONTEIR",motion:"Движение кадра"};
-const category={schnell:"image",klein:"image",portrait:"image",beat:"music",motion:"video"};
+const models={key:"Однотонный фон",resize:"Размер и формат фото",schnell:"FLUX.1 Schnell",klein:"FLUX.2 klein",portrait:"Карта персонажа",beat:"Бит MONTEIR",motion:"Движение кадра"};
+const category={key:"image",resize:"image",schnell:"image",klein:"image",portrait:"image",beat:"music",motion:"video"};
 const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","audio/wav":"wav","video/mp4":"mp4","video/webm":"webm"};
 const limit=12;
 let epoch=0, filter="all", folder="all", opening, urls=[];
