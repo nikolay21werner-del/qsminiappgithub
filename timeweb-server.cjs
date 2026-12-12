@@ -30,7 +30,7 @@ const publicRootFiles = new Set([
   "premium-theme.css", "nexus-singularity.css", "nexus-terminal.css",
   "api.js", "app.js", "i18n.js", "nexus-app.js", "nexus-film-home.js",
   "nexus-lab.js", "nexus-reels.js", "nexus-studio.js", "nexus-terminal.js",
-  "nexus-trends.js", "nexus-winter.css", "monteir-gallery.js",
+  "nexus-trends.js", "nexus-winter.css", "monteir-gallery.js", "monteir-studio-theme.css", "monteir-ice.css",
 ]);
 const types = {
   ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".json":"application/json; charset=utf-8",
