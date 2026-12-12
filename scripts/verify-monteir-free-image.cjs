@@ -85,10 +85,11 @@ test("photo screen shows a downloadable raster on the mock response and no paid 
  enabled=true;route({detail:"image"});await new Promise(setImmediate);
  assert.equal(button.disabled,false);
  await form.submit(event);
- assert.equal(out.nodes[0].tag,"img");
- assert.equal(out.nodes[1].download,"MONTEIR.png");
+ assert.equal(out.nodes[0].textContent,"Результат");
+ assert.equal(out.nodes[1].tag,"img");
+ assert.equal(out.nodes[2].download,"MONTEIR.png");
  assert.equal(status.textContent,"Изображение готово.");
- URL.revokeObjectURL(out.nodes[0].src);
+ URL.revokeObjectURL(out.nodes[1].src);
 });
 
 test("Schnell uses four fixed steps; arbitrary model rejected; cap shared with klein",async t=>{

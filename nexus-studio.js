@@ -84,7 +84,8 @@ async function previewFree(form,prompt,model){
  const link=document.createElement("a");
  link.href=url;link.download="MONTEIR."+({"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[mimeType]);
  link.textContent="Скачать изображение";
- form.parentElement.querySelector(".nx-media-result").replaceChildren(img,link);
+ const title=document.createElement("h3");title.className="ms-result-title";title.textContent="Результат";
+ form.parentElement.querySelector(".nx-media-result").replaceChildren(title,img,link);
 }
 function addCheck(form,session){
  const host=form.parentElement.querySelector(".nx-media-result"), b=document.createElement("button");
@@ -107,6 +108,14 @@ async function poll(form,session,attempts){
  }
  state(form,"Задание ещё выполняется. Можно проверить готовность позже.");addCheck(form,session);
 }
+for(const form of forms) for(const key of form.querySelectorAll?.("[data-polar-prompt]")||[]){
+ key.addEventListener("click",()=>{
+  const prompt=form.querySelector("[name=prompt]");
+  if(!prompt||sessions.has(form))return;
+  prompt.value=key.dataset.polarPrompt;prompt.focus();
+ });
+}
+
 forms.forEach(form=>form.addEventListener("submit",async e=>{
  e.preventDefault();if(!tg?.initData||sessions.has(form))return;
  const kind=form.dataset.media, fields=new FormData(form), prompt=String(fields.get("prompt")||"").trim(), lyrics=String(fields.get("lyrics")||"").trim();
@@ -116,8 +125,10 @@ forms.forEach(form=>form.addEventListener("submit",async e=>{
  if(freeUrls.has(form)){URL.revokeObjectURL(freeUrls.get(form));freeUrls.delete(form);}
  form.parentElement.querySelector(".nx-media-result").replaceChildren();
  if(kind==="image"&&freePilot.has(form)){
+  const host=form.parentElement.querySelector(".nx-media-result"), loading=document.createElement("p");
+  loading.className="ms-generating";loading.textContent="Создаём изображение…";host.replaceChildren(loading);
   try{await previewFree(form,prompt,fields.get("model")||"klein");state(form,"Изображение готово.");}
-  catch(err){state(form,err.message||"Не удалось создать изображение.");}
+  catch(err){host.replaceChildren();state(form,err.message||"Не удалось создать изображение.");}
   finally{sessions.delete(form);allow(form,true);}
   return;
  }
