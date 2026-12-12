@@ -1,4 +1,4 @@
-/* Cinematic opening: a single, decorative layer. It never captures taps or focus. */
+/* Cinematic opening: one visual layer. The seven-second modal adds accessible controls below. */
 .mo-cinematic-intro{
  position:fixed;inset:0;z-index:61;pointer-events:none;overflow:hidden;
  display:grid;place-items:center;isolation:isolate;
@@ -80,3 +80,100 @@ body.monteir-ice #nx-splash[data-cinematic-pending]{
  background:radial-gradient(ellipse at 38% 36%,#1b304a 0%,#101b2c 36%,#080d17 67%,#050912);
 }
 #nx-splash[data-cinematic-pending]>div{visibility:hidden}
+/* Seven-second cinematic cut: timeline is separate from the real asset meter. */
+dialog.mo-cinematic-intro:not([open]){display:none}
+dialog.mo-cinematic-intro[open]{
+ width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;
+ margin:0;padding:0;border:0;color:#e9f1ff;pointer-events:auto;
+ background:radial-gradient(ellipse at 38% 36%,#233954 0%,#101b2c 36%,#080d17 67%,#050912);
+ animation:mo-seven-exit 7000ms ease-out both;
+ font-family:system-ui,-apple-system,sans-serif;
+}
+dialog.mo-cinematic-intro::backdrop{background:transparent}
+.mo-cinematic-top{
+ position:absolute;z-index:2;top:max(env(safe-area-inset-top),18px);left:max(env(safe-area-inset-left),18px);right:max(env(safe-area-inset-right),18px);
+ display:flex;align-items:center;justify-content:space-between;gap:7px;max-width:442px;margin-inline:auto;
+}
+.mo-cinematic-mode{
+ font:740 9px/1.2 system-ui;letter-spacing:.15em;color:#d9c9ad;
+ border:1px solid #d2b37b5e;background:#111b2bd0;padding:8px 10px;border-radius:20px;
+}
+.mo-cinematic-skip{
+ min-height:44px;padding:0 12px;border:1px solid #a8c0e074;border-radius:24px;
+ color:#f2f5ff;background:#172439f2;font:680 12px/1 system-ui;cursor:pointer
+}
+.mo-cinematic-skip:focus-visible{outline:2px solid #eccc99;outline-offset:3px}
+.mo-cinematic-skip:active{background:#324666}
+.mo-cinematic-stage{transform:translateY(-2.2vh);perspective:700px}
+dialog.mo-cinematic-intro .mo-cinematic-halo{animation:mo-seven-halo 6600ms ease-in-out both}
+dialog.mo-cinematic-intro .mo-cinematic-m{animation:mo-seven-m 6600ms cubic-bezier(.27,.54,.35,1) both}
+dialog.mo-cinematic-intro .mo-cinematic-word,dialog.mo-cinematic-intro .mo-cinematic-caption{animation:mo-seven-letter 1750ms cubic-bezier(.16,.76,.35,1) both}
+dialog.mo-cinematic-intro .mo-cinematic-rule{animation:mo-seven-rule 1550ms ease-out both}
+dialog.mo-cinematic-intro .mo-cinematic-sweep{animation:mo-seven-light 5900ms cubic-bezier(.35,.25,.3,.85) both}
+.mo-cinematic-orbit{
+ position:absolute;z-index:-1;left:2%;right:2%;top:1%;aspect-ratio:1;border:1px solid #80adef88;
+ border-radius:50%;box-shadow:0 0 34px #5cb2ff40,inset 0 0 19px #e1bc6c1f;
+ animation:mo-seven-orbit 6400ms cubic-bezier(.3,.55,.31,1) both;
+}
+.mo-cinematic-footer{
+ position:absolute;bottom:max(calc(env(safe-area-inset-bottom) + 25px),28px);
+ left:max(env(safe-area-inset-left),23px);right:max(env(safe-area-inset-right),23px);
+ max-width:342px;margin-inline:auto;padding:12px 12px 10px;
+ background:linear-gradient(137deg,#19283bd9,#0d1828df);
+ border:1px solid #9db8d952;border-radius:14px;box-shadow:0 8px 25px #0408129c
+}
+.mo-cinematic-legend,.mo-cinematic-detail{display:flex;align-items:baseline;justify-content:space-between;gap:9px}
+.mo-cinematic-load{color:#ebf0fb;font-size:12px;font-weight:720;line-height:1.28}
+.mo-cinematic-pct{color:#f4d8a4;font-weight:780;font-size:12px;font-variant-numeric:tabular-nums;flex:none}
+.mo-cinematic-progress{display:block;width:100%;height:5px;margin:9px 0;border:0;border-radius:10px;background:#1f3048;overflow:hidden;accent-color:#e8c996}
+.mo-cinematic-progress::-webkit-progress-bar{background:#2b3d58}
+.mo-cinematic-progress::-webkit-progress-value{background:linear-gradient(90deg,#83b8e4,#f2d4a0);transition:width 150ms ease-out;border-radius:10px}
+.mo-cinematic-progress::-moz-progress-bar{background:linear-gradient(90deg,#83b8e4,#f2d4a0)}
+.mo-cinematic-count,.mo-cinematic-ready{font-size:10px;color:#b9c9df;line-height:1.3}
+.mo-cinematic-ready{color:#d4e7d8;text-align:right}
+@keyframes mo-seven-exit{0%,94%{opacity:1}100%{opacity:0}}
+@keyframes mo-seven-halo{
+ 0%{opacity:.13;transform:scale(.88)}
+ 38%{opacity:.85;transform:scale(1.02)}
+ 68%{opacity:.67}
+ 100%{opacity:.92;transform:scale(1.13)}
+}
+@keyframes mo-seven-m{
+ 0%{opacity:0;transform:translateY(17px) scale(.66) rotateY(-27deg) rotateZ(-11deg);filter:blur(8px)}
+ 14%{opacity:1;filter:drop-shadow(0 5px 16px #0a101cb0)}
+ 29%{transform:translateY(-4px) scale(1.04) rotateY(8deg) rotateZ(2deg)}
+ 67%{transform:translateY(0) scale(.99) rotateY(-3deg) rotateZ(-1deg)}
+ 100%{opacity:1;transform:translateY(-3px) scale(1.045) rotateY(0) rotateZ(0)}
+}
+@keyframes mo-seven-light{
+ 0%{opacity:0;transform:translateX(-22%) rotate(-24deg)}
+ 25%{opacity:.87}
+ 62%{opacity:.16;transform:translateX(15%) rotate(-12deg)}
+ 77%{opacity:.51}
+ 100%{opacity:.27;transform:translateX(21%) rotate(-20deg)}
+}
+@keyframes mo-seven-letter{0%,38%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes mo-seven-rule{0%,50%{opacity:0;transform:scaleX(.2)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes mo-seven-orbit{
+ 0%,10%{opacity:0;transform:scale(.65)}
+ 40%{opacity:.7;transform:scale(1.05)}
+ 100%{opacity:.43;transform:scale(1.09)}
+}
+@media (max-height:620px){
+ .mo-cinematic-stage{transform:translateY(-3vh)}
+ dialog.mo-cinematic-intro .mo-cinematic-m{width:min(230px,65vw,44svh)}
+ .mo-cinematic-word{font-size:24px}.mo-cinematic-footer{bottom:max(calc(env(safe-area-inset-bottom) + 9px),13px)}
+}
+/* Consistent touch, focus and disabled states across the existing owner screens. */
+.monteir-reference :is(button,a,summary){-webkit-tap-highlight-color:transparent}
+.monteir-reference :is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid #f1ce96;outline-offset:3px}
+.monteir-reference :is(button,a,summary){touch-action:manipulation}
+.monteir-reference button:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:no-preference){
+ .monteir-reference :is(.mp-flow-path,.mr-create-tile,.mr-head-button,.nx-tabbar button,.nx-studio-action,.mp-primary,.nx-shortcut,.nx-round,.mr-tile,.mp-tool){
+  transition:filter 130ms ease,box-shadow 130ms ease,border-color 130ms ease
+ }
+ .monteir-reference :is(.mp-flow-path,.mr-create-tile,.mr-head-button,.nx-tabbar button,.nx-studio-action,.mp-primary,.nx-shortcut,.nx-round,.mr-tile,.mp-tool):active:not(:disabled){
+  filter:brightness(.91);box-shadow:inset 0 0 0 2px #c9dbf054
+ }
+}

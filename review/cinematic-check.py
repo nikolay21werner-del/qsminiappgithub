@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 from io import BytesIO
 TOKEN='123456:synthetic-pro-test-no-secret'
 BASE='http://127.0.0.1:4201'
-def context(browser,uid,width,*,route="studio",motion="no-preference",record=False):
+def context(browser,uid,width,*,route="studio",motion="no-preference",record=False,slow=False):
  fields={'user':json.dumps({'id':uid,'first_name':'Тестовый профиль'}),'auth_date':str(int(time.time())),'query_id':'pro-test'}
  key=hmac.digest(b'WebAppData',TOKEN.encode(),'sha256')
  fields['hash']=hmac.new(key,'\n'.join(k+'='+v for k,v in sorted(fields.items())).encode(),hashlib.sha256).hexdigest()
@@ -12,7 +12,15 @@ def context(browser,uid,width,*,route="studio",motion="no-preference",record=Fal
  c=browser.new_context(viewport={'width':width,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,accept_downloads=True,reduced_motion=motion,**({'record_video_dir':'review/capture','record_video_size':{'width':390,'height':844}} if record else {}))
  c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE+'/') else r.abort())
  c.add_init_script('window.Telegram={WebApp:{...'+data+',ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},setBottomBarColor(){},onEvent(){},BackButton:{show(){},hide(){},onClick(){},offClick(){}}}};')
- p=c.new_page();p.set_default_timeout(7000)
+ if slow:
+  c.add_init_script("""(() => {
+    const orig=HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode=function(){
+     const delay=this.src.includes('winter.svg')?1400:this.src.includes('signature.svg')?500:0;
+     return orig.call(this).then(()=>delay?new Promise(r=>setTimeout(r,delay)):undefined);
+    }
+  })()""")
+ p=c.new_page();p.set_default_timeout(10000)
  p.goto(BASE+'/?screen='+route,wait_until='domcontentloaded')
  p.wait_for_selector('#nx-splash',state='hidden')
  return c,p
@@ -28,33 +36,46 @@ try:
   b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/tmp/chromium'),args=['--no-sandbox','--disable-gpu'])
   for width in [320,390,430]:
    record=width==390 and bool(os.environ.get('MONTEIR_RECORD'))
-   c,p=context(b,1001,width,record=record)
+   c,p=context(b,1001,width,record=record,slow=width==430)
    err=[];p.on('pageerror',lambda e:err.append(str(e)))
    intro=p.locator('.mo-cinematic-intro')
    intro.wait_for(state='attached',timeout=2000)
-   assert intro.evaluate("el=>el.inert && getComputedStyle(el).pointerEvents==='none' && el.getAttribute('aria-hidden')==='true'")
+   assert intro.evaluate("n=>n.open && n.matches(':modal') && document.activeElement===n.querySelector('button')")
+   assert intro.evaluate('n=>n.scrollWidth<=n.clientWidth+1')
+   progress=intro.locator('progress')
    if width==320:
-    p.locator('[data-path=create]').click()
+    intro.get_by_role('button',name='Пропустить').click()
     expect(intro).to_have_count(0)
-    expect(p.locator('#view-create')).to_be_visible()
-   else:
-    if width==390:
-     p.wait_for_timeout(525)
-     p.screenshot(path='review/MONTEIR-Cinematic-Splash.png')
-    expect(intro).to_have_count(0,timeout=1400)
-    assert_fit(p)
-    if record:p.wait_for_timeout(1150)
     p.locator('[data-path=create]').click()
     expect(p.locator('#view-create')).to_be_visible()
-    if record:p.wait_for_timeout(900)
+   elif width==430:
+    assert progress.evaluate('n=>n.value') < 100
+    expect(intro.get_by_text('100%',exact=True)).to_be_visible(timeout=2400)
+    p.keyboard.press('Escape')
+    expect(intro).to_have_count(0)
+   else:
+    stamp=p.evaluate('performance.now()')
+    expect(intro.get_by_text('Главная готова',exact=True)).to_be_visible(timeout=2400)
+    expect(intro.get_by_text('100%',exact=True)).to_be_visible()
+    p.wait_for_timeout(1600)
+    p.screenshot(path='review/MONTEIR-Семь-секунд.png')
+    expect(intro).to_have_count(0,timeout=7100)
+    elapsed=p.evaluate('performance.now()')-stamp
+    assert 6550<=elapsed<=8050,elapsed
+    assert_fit(p)
+    if record:p.wait_for_timeout(750)
+    p.locator('[data-path=create]').click()
+    expect(p.locator('#view-create')).to_be_visible()
+    if record:p.wait_for_timeout(850)
    assert not err,err
    video=p.video
    c.close()
    if record:video.save_as('review/MONTEIR-Actual-Entry.webm')
-   print(f'{width}px: opening fits. Existing actions available.',flush=True)
+   print(f'{width}px: 7 s, skip/escape, actual progress or interactive home verified',flush=True)
   c,p=context(b,1001,390)
   expect(p.locator('.mo-cinematic-intro')).to_be_attached(timeout=2000)
-  expect(p.locator('.mo-cinematic-intro')).to_have_count(0,timeout=1800)
+  p.get_by_role("button",name="Пропустить").click()
+  expect(p.locator('.mo-cinematic-intro')).to_have_count(0)
   p.reload(wait_until='domcontentloaded')
   p.wait_for_selector('#nx-splash',state='hidden')
   p.wait_for_timeout(700)

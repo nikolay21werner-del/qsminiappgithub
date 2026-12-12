@@ -2,40 +2,86 @@
 "use strict";
 const launchArt="./assets/monteir-premium-pro/cinematic-m.webp";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const seen="monteir-cinematic-v1";
+const seen="monteir-cinematic-v2";
+const SCENE_MS=7000;
 const navEntry=performance.getEntriesByType("navigation")[0];
 const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
 const home=()=>document.getElementById("view-studio");
+function prepareHome(){
+ const urls=[...new Set([
+  "./assets/monteir-premium-pro/winter.svg",
+  "./assets/monteir-premium-pro/signature.svg",
+  ...[...home().querySelectorAll(".mr-feed img")].map(img=>img.getAttribute("src")).filter(Boolean),
+ ])];
+ return urls.map(src=>()=>{
+  const image=new Image();image.src=src;image.decoding="async";return image.decode();
+ });
+}
 function showIntro(logo){
  if(document.visibilityState!=="visible"||home()?.hidden||reduced.matches||performance.now()>1750)return;
- const poster=el("div","mo-cinematic-intro");
- poster.setAttribute("aria-hidden","true");poster.inert=true;
+ const poster=el("dialog","mo-cinematic-intro");
+ if(typeof poster.showModal!=="function")return;
+ poster.setAttribute("aria-label","Вступление MONTEIR");
+ const header=el("div","mo-cinematic-top");
+ const mode=el("span","mo-cinematic-mode");mode.textContent="MONTEIR STUDIO";
+ const skip=el("button","mo-cinematic-skip");skip.type="button";skip.autofocus=true;skip.textContent="Пропустить";
+ header.append(mode,skip);
  const aurora=el("div","mo-cinematic-halo"), stage=el("div","mo-cinematic-stage"), flare=el("span","mo-cinematic-sweep");
+ const orbit=el("div","mo-cinematic-orbit");
  const word=el("strong","mo-cinematic-word");word.textContent="MONTEIR";const ai=el("em","");ai.textContent="AI";word.append(ai);
- const rule=el("span","mo-cinematic-rule"), caption=el("small","mo-cinematic-caption");caption.textContent="ТВОРЧЕСКАЯ СТУДИЯ";
+ const rule=el("span","mo-cinematic-rule"), caption=el("small","mo-cinematic-caption");caption.textContent="ТВОЯ ТВОРЧЕСКАЯ СТУДИЯ";
  logo.className="mo-cinematic-m";logo.alt="";
- stage.append(logo,flare,word,rule,caption);poster.append(aurora,stage);
- const body=document.body;body.append(poster);
+ stage.append(orbit,logo,flare,word,rule,caption);
+ const footer=el("div","mo-cinematic-footer"), legend=el("div","mo-cinematic-legend"), loadLabel=el("span","mo-cinematic-load");
+ loadLabel.textContent="Загружаем главную";
+ const pct=el("span","mo-cinematic-pct");pct.textContent="0%";
+ legend.append(loadLabel,pct);
+ const meter=el("progress","mo-cinematic-progress");
+ meter.max=100;meter.value=0;meter.setAttribute("aria-label","Подготовка главной страницы");
+ const detail=el("div","mo-cinematic-detail");
+ const seconds=el("span","mo-cinematic-count");seconds.setAttribute("aria-hidden","true");seconds.textContent="Вступление · 7 с";
+ const readiness=el("span","mo-cinematic-ready");readiness.setAttribute("role","status");
+ detail.append(seconds,readiness);footer.append(legend,meter,detail);
+ poster.append(aurora,header,stage,footer);
+ document.body.append(poster);
  const baseSplash=document.getElementById("nx-splash");if(baseSplash)baseSplash.hidden=true;
- const control=new AbortController();let removed=false;
+ try{poster.showModal()}catch{poster.remove();return}
+ const started=performance.now(), control=new AbortController();
+ let removed=false, timer=0, countdown=0, completed=0, failed=0;
+ const jobs=prepareHome();
  const finish=(reveal=false)=>{
   if(removed)return;removed=true;control.abort();
-  clearTimeout(timer);
+  clearTimeout(timer);clearInterval(countdown);
+  if(poster.open)poster.close();
   poster.remove();
   if(reveal&&home()&&!home().hidden&&!reduced.matches){
    const el=home();el.classList.add("mo-first-reveal");setTimeout(()=>el.classList.remove("mo-first-reveal"),440);
   }
  };
- const timer=setTimeout(()=>finish(true),1020);
- const cancel=()=>finish(false);
- const hidden=()=>{if(document.visibilityState!=="visible")cancel()};
+ timer=setTimeout(()=>finish(true),SCENE_MS);
+ countdown=setInterval(()=>{
+  seconds.textContent="Вступление · "+Math.max(1,Math.ceil((SCENE_MS-performance.now()+started)/1000))+" с";
+ },110);
  const opt={signal:control.signal};
- window.addEventListener("pointerdown",cancel,{...opt,passive:true,capture:true});
- window.addEventListener("keydown",cancel,{...opt,capture:true});
- window.addEventListener("nexus:route",cancel,opt);
- window.addEventListener("pagehide",cancel,opt);
- document.addEventListener("visibilitychange",hidden,opt);
- reduced.addEventListener?.("change",cancel,opt);
+ skip.addEventListener("click",()=>finish(true),opt);
+ poster.addEventListener("cancel",e=>{e.preventDefault();finish(true)},opt);
+ window.addEventListener("nexus:route",()=>finish(),opt);
+ window.addEventListener("pagehide",()=>finish(),opt);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")finish()},opt);
+ reduced.addEventListener?.("change",()=>finish(),opt);
+ for(const start of jobs){
+  Promise.resolve().then(start).catch(()=>{failed++}).finally(()=>{
+   if(removed)return;
+   completed++;
+   const value=Math.round(completed/jobs.length*100);
+   meter.value=value;pct.textContent=value+"%";
+   if(completed===jobs.length){
+    loadLabel.textContent=failed?"Главная готова · часть графики недоступна":"Главная готова";
+    readiness.textContent=failed?"Графика недоступна частично":"Готово";
+    poster.classList.add("mo-home-loaded");
+   }
+  });
+ }
 }
 function attachParallax(){
  const deck=document.querySelector(".mp-carousel-deck");
