@@ -2,7 +2,12 @@
 (function(){
 "use strict";
 const tg=window.Telegram&&window.Telegram.WebApp;
-try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#081710");tg.setBackgroundColor("#081710");}}catch(e){}
+if(tg){
+ const shell=document.body.classList.contains("monteir-ice")?"#06152d":"#081710";
+ for(const [method,args] of [["ready",[]],["expand",[]],["setHeaderColor",[shell]],["setBackgroundColor",[shell]],["setBottomBarColor",[shell]]]){
+  try{tg[method]?.(...args);}catch(_){}
+ }
+}
 const $=id=>document.getElementById(id);
 const log=$("log"),prompt=$("prompt"),status=$("status");
 let mode="assistant",messages=[],sending=false;const sendButton=$("send"),memoryFeedback=$("nx-memory-feedback");

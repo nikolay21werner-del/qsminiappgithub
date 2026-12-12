@@ -53,3 +53,31 @@ body.monteir-ice{--ms-bg:#061126;--ms-surface:#102c58;--ms-layer:#18437a;--ms-te
 .monteir-ice #view-studio .ms-wordmark svg{height:42px;width:42px;flex:none}
 .monteir-ice .nx-tab-core svg{height:33px;width:33px}
 @media(max-width:350px){.monteir-ice #view-studio .ms-wordmark svg{height:35px;width:35px}}
+
+/* Finish the ice palette in inherited catalog, actions, chat and editor styles. */
+body.monteir-ice{--bg:#06152d;--panel:#10264a;--panel2:#154173;--teal:#9aeaff;--line:#6199cc;--qw-text:#eefaff;--qw-dim:#bbd7f0;--qw-gold:#9eeaff;--qw-line:#8fd7ff7d;accent-color:#58d4ff}
+.monteir-ice #app{background:radial-gradient(ellipse at 99% 19%,#15538a66,transparent 58%),radial-gradient(circle at 8% 2%,#23538d77,transparent 33%),#061329}
+.monteir-ice :focus-visible{outline-color:#a5ecff}
+.monteir-ice :is(.qw-search button,.qw-shelf header button,.mo-home-media-all,.mx-wallet,.mx-link,.mo-media-filters button,.mx-more .nx-shortcut){background:linear-gradient(160deg,#256099,#123467);border-color:#87d0ff9b;color:#effaff;border-radius:12px;box-shadow:inset 0 1px 5px #c5eeff3b,0 0 8px #2b9ee536}
+.monteir-ice :is(.qw-shelf h3,.mx-kicker,.mx-card-txt strong,.nx-subhead h2,.nx-subhead p,.qw-search input,.mx-search input){color:#eefaff}
+.monteir-ice :is(.mx-card-txt small,.qw-search input::placeholder,.mx-search input::placeholder,.nx-media-panel>p,.nx-login p){color:#bfdcf4}
+.monteir-ice :is(.mx-template-card,.mo-media-card,.qx-draft,.qx-project-intro,.bubble,.setting,.mx-row-history){border-color:#80c8ff85;background:#102d53;color:#edfaff}
+.monteir-ice :is(.mx-card-txt,.mo-media-card img){background-color:#102d53}
+.monteir-ice .mx-fave,.monteir-ice .mo-media-play{background:#0d2f58f2;border-color:#94ddff;color:#e3fbff}
+.monteir-ice .mx-fave[aria-pressed=true]{background:#86e5ff;color:#0a2856}
+.monteir-ice :is(.mx-filters,.nr-modes) button[aria-pressed=true],.monteir-ice .nr-step[aria-current=step]{background:linear-gradient(145deg,#2c82cd,#184a86);border-color:#a5eaff;color:#effcff;box-shadow:0 0 8px #68dbff5e}
+.monteir-ice :is(.nx-studio-action,.nr-confirm):disabled{background:#193458;color:#c0d0e6;border-color:#6f92ac;box-shadow:none}
+.monteir-ice .nr-upload{background:radial-gradient(ellipse at top,#205a91,#102c55 75%);border-color:#87cdff;color:#def5ff}
+.monteir-ice .nr-upload small{color:#bfd8ee}
+.monteir-ice .nr-hero,.monteir-ice .mo-create-feature{background:linear-gradient(90deg,#06162ae8,#091c39a0),url("./assets/monteir-holiday/ice-hero.webp") 70% center/cover;border-color:#85cbff91}
+.monteir-ice #mo-media-dialog{background:#102e58;color:#e9f8ff;border-color:#88d0ff}
+.monteir-ice #mo-media-dialog::backdrop{background:#020a1bdd}
+.monteir-ice #mo-media-player :is(img,video){background:#081b35}
+.monteir-ice #view-studio .ms-collection-banner{position:relative}
+.monteir-ice #view-studio .ms-collection-banner::after,.monteir-ice #view-studio .ms-quick-row button::before,.monteir-ice .mi-feature-card::before{content:"";position:absolute;inset:0 8px auto;height:5px;border-radius:100% 100% 40% 40%;pointer-events:none;background:radial-gradient(ellipse at 19% 10%,#f7ffff 2%,#b5ebffa0 15%,transparent 42%),radial-gradient(ellipse at 77% 3%,#ebffffda 7%,#88d7ff70 20%,transparent 54%);filter:drop-shadow(0 1px 4px #a0eaffad);z-index:2}
+.monteir-ice #view-studio .ms-quick-row button{position:relative}
+.monteir-ice .mi-feature-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
+.monteir-ice .mi-feature-card{position:relative;display:grid;min-width:0;padding:0;overflow:hidden;text-align:left;border:1px solid #92d8ffbb;border-radius:15px;background:#102e59;box-shadow:0 0 10px #2392df52}
+.monteir-ice .mi-feature-card img{width:100%;height:auto;aspect-ratio:.86;object-fit:cover;display:block}
+.monteir-ice .mi-feature-card b{padding:7px 5px;color:#edfaff;font-size:clamp(10px,2.7vw,13px)}
+.monteir-ice .mi-feature-icon{position:absolute;top:7px;right:6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #99e4ff;background:#0d2d59;color:#daf7ff;font-size:10px}
