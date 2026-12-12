@@ -57,7 +57,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const section=el("section","mp-home");
  const navigatorBar=()=>{
   const header=el("header","mr-top"), mark=el("b","mr-mark","M"),brand=el("span","mr-brand","MONTEIR");
-  brand.append(el("em","","AI"));
+  brand.append(el("em","","AI"),el("small","mp-premium-badge","PREMIUM"));
   const homeKey=button("","mr-brand-button",()=>nav("studio"));homeKey.setAttribute("aria-label","MONTEIR AI: главная");homeKey.append(mark,brand);
   const items=el("div","mr-head-actions");
   for(const [text,aria,route] of [["🇷🇺 RU","Язык: русский","studio-language"],["?","Помощь","help"],["🎁","Подарок","winter-event"],["◇ —","Баланс","wallet"]]){

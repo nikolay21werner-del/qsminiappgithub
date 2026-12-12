@@ -1,0 +1,19 @@
+/* Premium is an owner benefit, not a paid checkout state. */
+.monteir-premium .mp-premium-badge{display:inline-block;vertical-align:middle;border:1px solid #f5d68672;border-radius:20px;background:#423622;color:#ffe4a8;padding:4px 7px;font:800 9px/1.05 system-ui;letter-spacing:.085em}
+.monteir-premium .mr-brand{white-space:nowrap;line-height:1.04}
+.monteir-premium .mr-brand .mp-premium-badge{display:block;width:max-content;margin-top:3px;padding:2px 4px;font-size:7px;letter-spacing:.09em}
+.monteir-premium .mr-mark{border:1px solid #f2d59492;background:linear-gradient(140deg,#21396e,#284f91);color:#fff1b7;box-shadow:0 0 11px #dce5ff3d}
+.monteir-premium .mp-premium-plaque{margin:0 0 9px;padding:16px;border:1px solid #f1d39061;border-radius:17px;background:radial-gradient(ellipse at 92% 10%,#5f4e3a 0%,transparent 61%),linear-gradient(120deg,#142543,#1a2339);box-shadow:0 8px 24px #070d18a0}
+.monteir-premium .mp-premium-kicker{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:720;letter-spacing:.13em;color:#e5d8ba;margin:0}
+.monteir-premium .mp-premium-plaque h3{font-size:clamp(24px,7vw,34px);line-height:1.08;letter-spacing:-.05em;color:#fff4d8;margin:10px 0 7px}
+.monteir-premium .mp-premium-plaque p:last-child{margin:0;max-width:38ch;color:#e0e6f4;font-size:12px;line-height:1.5}
+.monteir-premium .mp-premium-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+.monteir-premium .mp-premium-metrics>div{background:#121c30;border:1px solid #8daadc46;border-radius:9px;padding:7px;display:grid;gap:3px;min-width:0}
+.monteir-premium .mp-premium-metrics small{font-size:10px;color:#b9c9e6;overflow-wrap:anywhere}
+.monteir-premium .mp-premium-metrics strong{color:#ffe8b3;font-size:clamp(12px,4vw,16px);line-height:1.25;overflow-wrap:anywhere}
+.monteir-premium .mp-premium-stats progress{width:100%;height:8px;accent-color:#ffe8b3}
+.monteir-premium .mp-premium-status dd{overflow-wrap:anywhere}
+.monteir-premium .mp-premium-export{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.monteir-premium .mp-premium-export p:empty{display:none}
+.monteir-premium .mp-work-pin[aria-pressed=true]{color:#ffe4ad;border-color:#ecd19491}
+.monteir-premium #view-profile .au-profile-panel .mp-premium-badge{margin-bottom:6px}

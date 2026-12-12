@@ -74,9 +74,10 @@ function profile(){
  const user=el("dl","au-account-facts");
  const displayName=String(tg.initDataUnsafe?.user?.first_name||"Участник Telegram").trim().slice(0,60)||"Участник Telegram";
  user.append(el("dt","","Имя"),el("dd","",displayName),el("dt","","Telegram ID"),el("dd","",String(id)));
- accountIntro.append(el("h3","","Аккаунт Telegram"),user,el("p","au-local-note","Профиль берёт имя из Telegram. Личные файлы и категории остаются на этом устройстве."));
+ const title=el("h3","","Аккаунт Telegram");
+ accountIntro.append(title,el("span","mp-premium-badge","PREMIUM"),user,el("p","au-local-note","Профиль берёт имя из Telegram. Личные файлы и категории остаются на этом устройстве."));
  const accountActions=el("div","au-local-actions");
- accountActions.append(link("Личные настройки", "settings"),link("Баланс и операции","wallet"));
+ accountActions.append(link("Premium владельца", "studio-premium"),link("Личные настройки", "settings"),link("Баланс и операции","wallet"));
  accountIntro.append(accountActions);account.append(accountIntro);
  const invite=el("div","nx-media-panel");
  invite.append(el("h3","","Приглашения"),el("p","au-local-note","Можно отправить ссылку на MONTEIR. Партнёрских начислений и денежных выплат сейчас нет."),link("Пригласить друга","invite"));
@@ -90,7 +91,7 @@ function profile(){
  }
  view.append(tabs,work,account,partner);
  const card=view.querySelector(".mo-profile-top");
- if(card){const shortcut=el("div","au-local-actions");shortcut.append(link("Мои работы","creations"),link("Зимняя ёлка","winter-event"));card.after(shortcut);}
+ if(card){const shortcut=el("div","au-local-actions");shortcut.append(link("Premium","studio-premium"),link("Мои работы","creations"),link("Зимняя ёлка","winter-event"));card.after(shortcut);}
  active(0);
 }
 const hold=q("#au-winter-event");

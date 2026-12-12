@@ -6,8 +6,8 @@ const uid=tg?.initDataUnsafe?.user?.id;
 const models={podcast:"Видеоподкаст MONTEIR",key:"Однотонный фон",resize:"Размер и формат фото",schnell:"FLUX.1 Schnell",klein:"FLUX.2 klein",portrait:"Карта персонажа",beat:"Бит MONTEIR",motion:"Движение кадра"};
 const category={podcast:"video",key:"image",resize:"image",schnell:"image",klein:"image",portrait:"image",beat:"music",motion:"video"};
 const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","audio/wav":"wav","video/mp4":"mp4","video/webm":"webm"};
-const limit=12;
-let epoch=0, filter="all", folder="all", visibility="all", modelFilter="all", opening, urls=[];
+const limit=36, maxBytes=96*1024*1024;
+let epoch=0, filter="all", folder="all", visibility="all", modelFilter="all", pinsOnly=false, opening, urls=[];
 const folderKey="monteir-work-folders-"+uid;
 const folders=()=>{try{const x=JSON.parse(localStorage.getItem(folderKey)||"[]");return Array.isArray(x)?x.filter(v=>typeof v==="string"&&v.length<=32).slice(0,8):[];}catch{return [];}};
 const addOption=(sel,value,label)=>{const o=document.createElement("option");o.value=value;o.textContent=label;sel.append(o);};
@@ -19,6 +19,8 @@ function selector(rows){
   const b=document.createElement("button");b.type="button";b.textContent=title;b.setAttribute("aria-pressed",String(visibility===id));
   b.addEventListener("click",()=>{visibility=id;void render()});vis.append(b);
  }
+ const pinMode=document.createElement("button");pinMode.type="button";pinMode.textContent="Закреплённые";pinMode.setAttribute("aria-pressed",String(pinsOnly));
+ pinMode.addEventListener("click",()=>{pinsOnly=!pinsOnly;void render()});vis.append(pinMode);
  block.append(vis);
  const modelLabel=document.createElement("label"), modelChoice=document.createElement("select");
  modelLabel.textContent="Модель или инструмент";modelChoice.className="nx-input";modelChoice.setAttribute("aria-label","Модель или инструмент");
@@ -69,20 +71,64 @@ function db(){
  }).catch(err=>{opening=null;throw err;});
  return opening;
 }
+async function readAll(open){
+ const dbi=open||await db();
+ return new Promise((resolve,reject)=>{
+  const req=dbi.transaction("works").objectStore("works").getAll();
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function stats(){
+ const rows=await readAll(), active=rows.filter(x=>x.trashed!==true);
+ return {limit,maxBytes,active:active.length,trash:rows.length-active.length,pinned:active.filter(x=>x.pinned).length,bytes:rows.reduce((n,r)=>n+(r.blob?.size||0),0)};
+}
 async function save(blob,model){
  if(!allowed()||!(blob instanceof Blob)||!ext[blob.type]||blob.size>8*1024*1024||!Object.hasOwn(models,model))return false;
  try{
   const open=await db();
-  await new Promise((resolve,reject)=>{
+  const inserted=await new Promise((resolve,reject)=>{
    const tx=open.transaction("works","readwrite"), store=tx.objectStore("works");
-   store.add({blob,model,created:Date.now()});
-   const keys=store.getAllKeys();
-   keys.onsuccess=()=>{for(const key of keys.result.slice(0,-limit))store.delete(key);};
-   tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error);
+   let added=false;
+   const items=store.getAll();
+   items.onsuccess=()=>{
+    if(items.result.length>=limit||items.result.reduce((n,r)=>n+(r.blob?.size||0),blob.size)>maxBytes)return;
+    store.add({blob,model,created:Date.now()});added=true;
+   };
+   tx.oncomplete=()=>resolve(added);tx.onerror=tx.onabort=()=>reject(tx.error);
   });
-  window.dispatchEvent(new CustomEvent("monteir:local-saved",{detail:model}));
-  return true;
+  if(inserted)window.dispatchEvent(new CustomEvent("monteir:local-saved",{detail:model}));
+  return inserted;
  }catch{return false;}
+}
+function exportPanel(rows){
+ const block=document.createElement("div");block.className="mp-premium-export";
+ const b=document.createElement("button"), note=strip("");
+ b.className="nx-shortcut";b.type="button";b.textContent="Скачать архив ZIP";b.disabled=!rows.length;
+ note.setAttribute("role","status");block.append(b,note);
+ b.addEventListener("click",async()=>{
+  b.disabled=true;note.textContent="Собираем архив…";
+  try{
+   const meta=[], entries=[];
+   for(const r of rows){
+    if(!Number.isSafeInteger(r.key)||r.key<1)continue;
+    const filename="MONTEIR-"+r.key+"."+ext[r.blob.type];
+    meta.push({file:filename,tool:models[r.model],category:r.folder||null,pinned:r.pinned===true,created:new Date(r.created).toISOString()});
+    entries.push({name:filename,blob:r.blob,created:r.created});
+   }
+   if(!entries.length)throw Error("Нет файлов для скачивания.");
+   entries.push({name:"MONTEIR-index.json",blob:new Blob([JSON.stringify({version:1,works:meta},null,2)],{type:"application/json"})});
+   const zip=await window.MonteirArchive.createZip(entries);
+   if(!block.isConnected)return;
+   note.textContent="Архив готов: файлов "+meta.length+".";
+   const url=URL.createObjectURL(zip), a=document.createElement("a");
+   a.href=url;a.download="MONTEIR-works.zip";a.textContent="Скачать ZIP";a.className="nx-shortcut";
+   block.querySelector("a")?.remove();block.insertBefore(a,note);
+   a.click();
+   setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},60000);
+  }catch(e){if(block.isConnected)note.textContent=e.message||"Не удалось собрать архив."}
+  finally{if(block.isConnected)b.disabled=false}
+ });
+ return block;
 }
 function clear(){
  for(const url of urls)URL.revokeObjectURL(url);
@@ -95,22 +141,22 @@ async function render(){
  }
  clear();box.hidden=false;
  try{
-  const open=await db(), rows=await new Promise((resolve,reject)=>{
-   const request=open.transaction("works").objectStore("works").getAll();
-   request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
-  });
+  const open=await db(), rows=await readAll(open);
   if(mine!==epoch)return;
   const heading=document.createElement("h3");heading.textContent="Файлы на этом устройстве";
   const controls=selector(rows);
-  const note=document.createElement("p");note.className="nx-note";note.textContent="До 12 работ. Не публикуются и не синхронизируются.";
+  const note=document.createElement("p");note.className="nx-note";note.textContent="До 36 работ. Архив включает работы текущей выборки. Файлы не публикуются и не синхронизируются.";
   const list=document.createElement("div");list.className="au-photo-worklist";
-  for(const record of rows.reverse()){
+  const active=[];
+  for(const record of rows.sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned))||b.created-a.created||b.key-a.key)){
+   if(pinsOnly&&!record.pinned)continue;
    if(visibility==="public"||(modelFilter!=="all"&&record.model!==modelFilter))continue;
    if(!(record.blob instanceof Blob)||!ext[record.blob.type]||!Object.hasOwn(models,record.model))continue;
    const kind=category[record.model];if(!kind||(filter!=="all"&&filter!==kind))continue;
    if(folder==="trash"?record.trashed!==true:record.trashed===true)continue;
    if(folder==="uncategorized"&&record.folder)continue;
    if(folder.startsWith("group:")&&record.folder!==folder.slice(6))continue;
+   if(!record.trashed)active.push(record);
    const url=URL.createObjectURL(record.blob);urls.push(url);
    const item=document.createElement("figure"), img=document.createElement(kind==="image"?"img":kind==="music"?"audio":"video"), caption=document.createElement("figcaption"), link=document.createElement("a");
    img.src=url; if(kind==="image"){img.alt="Сохранённое изображение MONTEIR";img.loading="lazy";}else{img.controls=true;img.preload="metadata";img.playsInline=true;}
@@ -128,6 +174,10 @@ async function render(){
     tx.onerror=tx.onabort=()=>report("Не удалось удалить файл.");
    });
    item.append(img,caption,link,remove);
+   if(!record.trashed){
+    const pin=document.createElement("button");pin.type="button";pin.className="nx-shortcut mp-work-pin";pin.textContent=record.pinned?"Открепить":"Закрепить";pin.setAttribute("aria-pressed",String(Boolean(record.pinned)));
+    pin.addEventListener("click",()=>{pin.disabled=true;updateRecord(open,record,{pinned:!record.pinned},text=>{caption.textContent=text;pin.disabled=false})});item.append(pin);
+   }
    if(record.trashed){
     const restore=document.createElement("button");restore.className="nx-shortcut";restore.type="button";restore.textContent="Восстановить";
     restore.addEventListener("click",()=>updateRecord(open,record,{trashed:false},report));item.append(restore);
@@ -141,12 +191,12 @@ async function render(){
   }
   box.dataset.hasPhotos=String(Boolean(list.childElementCount));
   if(!list.childElementCount)note.textContent=visibility==="public"?"Публикация личных файлов в ленту пока не подключена.":modelFilter!=="all"?"Нет подходящих работ для выбранной модели.":folder==="trash"?"Корзина пуста.":folder==="all"?"Здесь появятся созданные файлы. Ничего не публикуется автоматически.":"В этой категории пока нет работ.";
-  box.replaceChildren(heading,controls,note,list);
+  box.replaceChildren(heading,controls,note,exportPanel(active),list);
  }catch{
   if(mine===epoch){const p=document.createElement("p");p.className="nx-note";p.textContent="Хранилище недоступно. После генерации скачай файл сразу.";box.replaceChildren(p);}
  }
 }
-window.MonteirLocalPhotos=Object.freeze({save});
+window.MonteirLocalPhotos=Object.freeze({save,stats});
 window.addEventListener("nexus:route",()=>void render());
 window.addEventListener("monteir:aurora-ready",()=>void render());
 document.querySelectorAll("[data-mx-history]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.mxHistory;void render();}));
