@@ -1,4 +1,4 @@
-import os,hmac,hashlib,time,json,urllib.parse,subprocess
+import os,hmac,hashlib,time,json,urllib.parse,subprocess,wave
 from playwright.sync_api import sync_playwright,expect
 from PIL import Image,ImageDraw
 from io import BytesIO
@@ -45,8 +45,36 @@ try:
    p.on('request',lambda r:writes.append(r.url) if r.method=='POST' and 'aurora-theme' not in r.url else None)
    expect(p.locator('body.monteir-flow')).to_have_count(1)
    assert_fit(p)
-   assert p.locator('.mp-hero img').evaluate('n=>n.complete&&n.naturalWidth>0')
-   if width==390:p.screenshot(path='review/MONTEIR-Studio-Home.png')
+   assert p.locator('.mp-hero:visible img').evaluate('n=>n.complete&&n.naturalWidth>0')
+   car=p.locator('.mp-carousel')
+   expect(car.locator('article:visible')).to_have_attribute('data-slide','pro')
+   if width==390:p.screenshot(path='review/MONTEIR-Karusel-1.png')
+   car.get_by_role('button',name='Следующий баннер').click()
+   expect(car.locator('article:visible')).to_have_attribute('data-slide','winter')
+   car.locator('article:visible img').evaluate('n=>n.decode()')
+   if width==390:p.screenshot(path='review/MONTEIR-Karusel-2.png')
+   car.get_by_role('button',name='Следующий баннер').press('ArrowRight')
+   expect(car.locator('article:visible')).to_have_attribute('data-slide','look')
+   car.locator('article:visible img').evaluate('n=>n.decode()')
+   if width==390:
+    p.evaluate('document.activeElement?.blur()')
+    p.screenshot(path='review/MONTEIR-Karusel-3.png')
+   car.locator('article:visible').get_by_role('button',name='В ленту').click()
+   expect(p.locator('#view-gallery')).to_be_visible()
+   home(p)
+   car=p.locator('.mp-carousel')
+   car.get_by_role('button',name='MONTEIR / STUDIO',exact=True).click()
+   deck=car.locator('.mp-carousel-deck')
+   deck.dispatch_event('pointerdown',{'isPrimary':True,'pointerId':1,'clientX':260,'clientY':220})
+   deck.dispatch_event('pointerup',{'isPrimary':True,'pointerId':1,'clientX':110,'clientY':230})
+   expect(car.locator('article:visible')).to_have_attribute('data-slide','winter')
+   car.locator('article:visible').get_by_role('button',name='Открыть ёлку').click()
+   expect(p.locator('#view-winter-event')).to_be_visible()
+   home(p)
+   car.get_by_role('button',name='MONTEIR / STUDIO',exact=True).click()
+   car.locator('article:visible').get_by_role('button',name='Создать своё').click()
+   expect(p.locator('#view-create')).to_be_visible()
+   home(p)
    p.locator('[data-path=repeat]').click()
    expect(p.locator('#view-gallery')).to_be_visible()
    home(p);browse(p);assert_fit(p)
@@ -54,7 +82,7 @@ try:
    expect(p.locator('.mp-flow-group[open]')).to_have_count(0)
    if width==390:p.screenshot(path='review/MONTEIR-Studio-Create.png')
    if width==390:
-    for group,total in [('photo',3),('video',4),('music',2),('voice',1),('tools',3),('services',2),('prompt',1)]:
+    for group,total in [('photo',3),('video',4),('music',2),('voice',1),('tools',4),('services',2),('prompt',1)]:
      for i in range(total):
       choose(p,group,i);home(p);browse(p)
    choose(p,'photo',1)
@@ -91,13 +119,44 @@ try:
    assert 'Horizontal composition' in prompt.get_by_label('Готовый промт').input_value()
    prompt.get_by_role('button',name='В фотостудию').click()
    assert 'Dominant colors: #e03080' in p.locator('#nx-image-prompt').input_value()
+   if width==390:
+    home(p);browse(p);choose(p,'services')
+    repeat=p.locator('#mp-repeat-photo')
+    repeat.get_by_label('Ссылка на Pinterest',exact=False).fill('https://pinterest.com.evil.example/pin/1')
+    repeat.get_by_role('button',name='Открыть Pinterest').click()
+    expect(repeat.get_by_text('Нужна HTTPS-ссылка',exact=False)).to_be_visible()
+    palette={'name':'test.png','mimeType':'image/png','buffer':stream.getvalue()}
+    repeat.get_by_label('Референс сцены').set_input_files(palette)
+    repeat.get_by_label('Твои фото',exact=False).set_input_files(palette)
+    repeat.get_by_role('button',name='Подготовить референсы').click()
+    expect(p.locator('#nf-photos-note')).to_contain_text('Подготовлено фото: 2')
+    assert 'повтори композицию' in p.locator('#nf-prompt').input_value()
+    home(p);browse(p);choose(p,'tools')
+    podcast=p.locator('#mp-podcast')
+    podcast.get_by_label('Фото ведущего').set_input_files(palette)
+    second=BytesIO();Image.new('RGB',(90,60),'#5046f0').save(second,format='PNG')
+    podcast.get_by_label('Фото гостя').set_input_files({'name':'test2.png','mimeType':'image/png','buffer':second.getvalue()})
+    podcast.get_by_label('Содержание подкаста').fill('Ведущий: С чего начнём?\nГость: С первой идеи.')
+    track=BytesIO()
+    with wave.open(track,'wb') as audio:
+     audio.setparams((1,2,16000,0,'NONE','not compressed'));audio.writeframes(b'\x00'*80000)
+    podcast.get_by_label('Своя дорожка',exact=False).set_input_files({'name':'test.wav','mimeType':'audio/wav','buffer':track.getvalue()})
+    podcast.get_by_role('button',name='Собрать видеоподкаст').click()
+    expect(podcast.get_by_text('Видео готово',exact=False)).to_be_visible(timeout=14000)
+    with p.expect_download() as downloaded:podcast.get_by_role('link',name='Скачать видео').click()
+    probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',downloaded.value.path()]))
+    videos=[x for x in probe['streams'] if x['codec_type']=='video']
+    assert len(videos)==1 and videos[0]['width']==640 and videos[0]['height']==360
+    assert any(x['codec_type']=='audio' for x in probe['streams'])
+    podcast.get_by_role('button',name='Мои работы').click()
+    expect(p.locator('.au-photo-worklist figure')).to_have_count(1)
    p.locator('.nx-tabbar [data-go="profile"]').click()
    expect(p.locator('.au-profile-tabs')).to_be_visible()
    p.locator('.au-profile-tabs').get_by_role('button',name='Аккаунт',exact=True).click()
    expect(p.get_by_role('heading',name='Аккаунт Telegram')).to_be_visible()
    assert not writes,writes
    assert not errs,errs
-   print(f'{width}px: creation, templates, music and photo-prompt handoffs; no upstream writes',flush=True)
+   print(f'{width}px: carousel controls and destinations, creation, music, photo prompt; no upstream writes',flush=True)
    c.close()
   c,p=context(b,1002,390)
   assert p.locator('.mp-home').count()==0

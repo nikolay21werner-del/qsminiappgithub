@@ -237,3 +237,27 @@ body.monteir-pro.monteir-aurora.monteir-suite {
 .monteir-flow .mp-form-fields .nx-input{max-width:100%;min-width:0;font-size:16px}
 .monteir-flow.monteir-aurora .au-profile-tabs button[aria-pressed=true]{color:#241334;background:#e6d2ff;border-color:#f5e8ff}
 @media(max-width:350px){.monteir-flow .mp-flow-path strong{font-size:13px}.monteir-flow .mp-flow-path small{font-size:9px}.monteir-flow .mp-flow-title small{font-size:10px}}
+.mp-carousel-deck{touch-action:pan-y;user-select:none}
+.mp-carousel .mp-hero[hidden]{display:none}
+.mp-carousel .mp-hero{display:grid;min-height:214px}
+.mp-carousel .mp-hero-copy{padding-block:17px}
+.mp-carousel .mp-primary{margin-top:7px}
+.mp-carousel .mp-hero:is([data-slide=winter],[data-slide=look])>.mp-art{object-fit:cover;right:0;inset:0;width:100%;height:100%;transform:none}
+.mp-carousel .mp-hero[data-slide=winter]::before{background:linear-gradient(90deg,#100f20f5,#25203bb8 49%,#1511270f)}
+.mp-carousel .mp-hero[data-slide=look]::before{background:linear-gradient(90deg,#2c1533f5,#35203ab8 49%,#2010241f)}
+.mp-carousel .mp-hero[data-slide=winter] h2 em{color:#e0e9fa}
+.mp-carousel .mp-hero[data-slide=look] h2 em{color:#ffcbea;font-size:.81em}
+.mp-carousel-controls{display:flex;align-items:center;justify-content:center;gap:4px;position:relative;margin:3px 0 -7px}
+.mp-carousel-count{position:absolute;right:2px;pointer-events:none;color:#cab6dd;font:560 10px/1 ui-monospace,monospace;letter-spacing:.11em}
+.mp-carousel-dots{display:flex;align-items:center}
+.mp-carousel-dot,.mp-carousel-arrow{min-width:31px;min-height:42px;border:0;background:transparent;color:#e4ccff;display:grid;place-items:center;padding:0}
+.mp-carousel-dot::after{content:"";width:6px;height:6px;border-radius:20px;background:#a897bd}
+.mp-carousel-dot[aria-current=true]::after{width:18px;background:#dfff8f}
+.mp-carousel-chevron{width:14px;height:14px;transform:rotate(45deg)}
+.mp-carousel-arrow:first-child .mp-carousel-chevron{transform:rotate(225deg)}
+.mp-form-fields .mp-tool-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mp-tool-pair .nx-input[type=file]{font-size:11px}
+.mp-form [readonly]{color:#ded0ec}
+.mp-podcast-result video{max-width:100%;border-radius:11px;margin:6px auto}
+.mp-carousel .mp-hero:is([data-slide=winter],[data-slide=look])>.mp-art{z-index:-2}
+.mp-carousel-dot,.mp-carousel-arrow{min-width:40px}

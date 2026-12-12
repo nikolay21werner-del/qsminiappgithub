@@ -54,6 +54,7 @@ async function loadImage(file){
  try{
   await new Promise((ok,no)=>{image.onload=ok;image.onerror=()=>no(Error("Не удалось открыть фото."));image.src=url;});
   if(!image.naturalWidth||!image.naturalHeight)throw Error("Фото пустое.");
+  if(image.naturalWidth*image.naturalHeight>32000000)throw Error("Выбери фото до 32 мегапикселей.");
   return image;
  }finally{URL.revokeObjectURL(url);}
 }
@@ -152,6 +153,17 @@ q("nf-submit").addEventListener("click",async()=>{
 for(const b of document.querySelectorAll("[data-lab-pick],[data-lab-mode]"))b.addEventListener("click",()=>pick(b.dataset.labPick||b.dataset.labMode));
 form.querySelectorAll("textarea,select,input[type=checkbox]").forEach(e=>e.addEventListener("input",()=>cancelQuote()));
 window.NexusLabDraft=Object.freeze({
+  preparePortrait:async(files,prompt)=>{
+   if(busy||job)throw Error("Дождись завершения текущего задания.");
+   if(!Array.isArray(files)||files.length<2||files.length>3)throw Error("Нужны референс и одно или два своих фото.");
+   const seq=(jobs.photos||0)+1;jobs.photos=seq;preparing++;controls();
+   try{
+    const arr=await Promise.all(files.map(jpeg));
+    if(jobs.photos!==seq||busy||job)throw Error("Данные изменились. Подготовь фото ещё раз.");
+    pick("portrait");q("nf-photos").value="";photos=arr;q("nf-prompt").value=String(prompt||"").slice(0,450);
+    text("nf-photos-note","Подготовлено фото: "+arr.length+". Первое — референс. Отправки не было.");
+   }finally{preparing--;controls();}
+  },
   read:()=>({mode,prompt:q("nf-prompt").value.trim().slice(0,450),lyrics:mode==="music"?q("nf-lyrics").value.trim().slice(0,3500):"",
    model:q("nf-model").value,ratio:q("nf-format").value,seconds:Number(q("nf-duration").value),quality:q("nf-quality").value,aud:q("nf-sound").checked}),
   load:(d={})=>{
