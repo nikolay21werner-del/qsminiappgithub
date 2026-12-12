@@ -178,3 +178,62 @@ body.monteir-pro.monteir-aurora.monteir-suite {
 .monteir-suite .mp-card:has(img[src$="templates.svg"]){--mp-ink:#e0c6ff;--mp-tint:#372547}
 .monteir-suite .mp-card:has(img[src$="erase.svg"]){--mp-ink:#a4ffe7;--mp-tint:#153e32}
 .monteir-suite .nx-tabbar .nx-tab-core[aria-current=page] img{filter:none}
+
+/* Flow-first studio: two entry points, quick shortcuts, then task sections. */
+.monteir-flow .mp-hero{min-height:189px}
+.monteir-flow .mp-hero-copy{padding:19px 16px}
+.monteir-flow .mp-hero p{margin:0}
+.monteir-flow .mp-hero h2{margin-block:9px}
+.monteir-flow .mp-flow-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.monteir-flow .mp-flow-path{display:grid;align-content:end;isolation:isolate;overflow:hidden;position:relative;text-align:left;min-height:108px;padding:10px 11px;background:linear-gradient(135deg,#251a3e,#3e285c);color:#fff4ff;border:1px solid #d9b8ff6a;border-radius:13px}
+.monteir-flow .mp-flow-path[data-path=repeat]{background:linear-gradient(135deg,#222235,#403251);border-color:#d6b3f752}
+.monteir-flow .mp-flow-path .mp-art{position:absolute;z-index:-1;right:5px;top:-7px;width:104px;height:68px}
+.monteir-flow .mp-flow-path[data-path=create] .mp-art{width:125px;right:-5px}
+.monteir-flow .mp-flow-path::after{content:"";position:absolute;z-index:-1;inset:30% 0 0;background:linear-gradient(transparent,#1810249c)}
+.monteir-flow .mp-flow-path strong,.monteir-flow .mp-flow-path small{display:block;padding-right:10px}
+.monteir-flow .mp-flow-path strong{font-size:15px;line-height:1.04;letter-spacing:-.02em}
+.monteir-flow .mp-flow-path small{font-size:10px;line-height:1.12;color:#d9cce9;margin-top:5px}
+.monteir-flow .mp-flow-path .mp-arrow{right:7px;bottom:10px;color:#e8cfff}
+.monteir-flow .mp-flow-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-block:10px 14px}
+.monteir-flow .mp-flow-icon{min-height:54px;padding:5px 2px;background:#1f182d;color:#e7d8f6;border:1px solid #d3b6ff33;border-radius:11px;display:grid;place-items:center;gap:3px;align-content:center;font-size:10px;font-weight:720}
+.monteir-flow .mp-flow-icon .nx-icon{width:18px;height:18px;color:#dfc4ff}
+.monteir-flow .mp-flow-feature{display:block;width:100%;isolation:isolate;position:relative;text-align:left;overflow:hidden;border:1px solid #d1aff247;border-radius:15px;min-height:96px;background:#191325;padding:12px;color:#fff4ff;margin-bottom:10px}
+.monteir-flow .mp-flow-feature img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 40%}
+.monteir-flow .mp-flow-feature::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#181126f5,#201732aa 58%,#160d353d)}
+.monteir-flow .mp-flow-feature>span{display:grid;gap:4px}
+.monteir-flow .mp-flow-feature small{font-size:9px;letter-spacing:.13em;color:#e5d0ff;font-weight:720}
+.monteir-flow .mp-flow-feature strong{font-size:17px;line-height:1.07}
+.monteir-flow .mp-flow-feature span span{font-size:11px;color:#eee3fc}
+.monteir-flow .mp-flow-feature .mp-arrow{bottom:13px;right:13px}
+.monteir-flow .mp-flow-sections{display:grid;gap:8px}
+.monteir-flow .mp-flow-group{border-radius:13px;border:1px solid var(--mp-line);background:#20192c}
+.monteir-flow .mp-flow-group[open]{border-color:#c3a9ed6c;background:#211932}
+.monteir-flow .mp-flow-group summary{display:flex;align-items:center;gap:10px;min-height:64px;list-style:none;padding:8px 11px;cursor:pointer}
+.monteir-flow .mp-flow-group summary::-webkit-details-marker{display:none}
+.monteir-flow .mp-flow-group summary::after{display:none}
+.monteir-flow .mp-flow-group summary .mp-tool-arrow{transform:rotate(45deg);width:13px;height:13px}
+.monteir-flow .mp-flow-group[open] summary .mp-tool-arrow{transform:rotate(135deg)}
+.monteir-flow .mp-flow-title{min-width:0;flex:1;display:grid;gap:4px}
+.monteir-flow .mp-flow-title strong{color:#fbf1ff;font-size:15px;line-height:1.05;font-weight:760}
+.monteir-flow .mp-flow-title small{color:#cebedc;font-size:11px;line-height:1.2}
+.monteir-flow .mp-flow-group[data-category=photo] summary .mp-tool-icon{background:#364021;color:#e1ffa6}
+.monteir-flow .mp-flow-group[data-category=video] summary .mp-tool-icon{background:#3a2a57;color:#e5c4ff}
+.monteir-flow .mp-flow-group[data-category=music] summary .mp-tool-icon{background:#1c3e3a;color:#a6ffee}
+.monteir-flow .mp-flow-group[data-category=voice] summary .mp-tool-icon{background:#3e283f;color:#ffd2e7}
+.monteir-flow .mp-flow-group[data-category=tools] summary .mp-tool-icon{background:#282b50;color:#c6d5ff}
+.monteir-flow .mp-flow-group[data-category=services] summary .mp-tool-icon{background:#433341;color:#ffd1b3}
+.monteir-flow .mp-flow-group[data-category=prompt] summary .mp-tool-icon{background:#392951;color:#efcff9}
+.monteir-flow .mp-flow-actions{display:grid;gap:6px;margin:0 7px 7px}
+.monteir-flow .mp-flow-actions .mp-tool{min-height:56px;background:#151221}
+.monteir-flow .mp-flow-note,.monteir-flow .mp-form-note{color:#cdbedb;font-size:12px;line-height:1.5;margin:9px 0}
+.monteir-flow .mp-flow-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.monteir-flow .mp-flow-tiers button{padding-inline:3px;font-size:11px}
+.monteir-flow .mp-form-fields{display:grid;gap:10px;margin-bottom:11px}
+.monteir-flow .mp-form [hidden]{display:none!important}
+.monteir-flow .mp-form-fields label{min-width:0;display:grid;gap:5px;font-size:12px;color:#f0e2fd;font-weight:640}
+.monteir-flow .mp-form-fields .mp-form-check{display:flex;align-items:center;flex-direction:row-reverse;justify-content:space-between;min-height:44px;background:#231a30;border-radius:10px;padding:7px 10px}
+.monteir-flow .mp-form-check input{width:20px;height:20px}
+.monteir-flow .mp-form-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.monteir-flow .mp-form-fields .nx-input{max-width:100%;min-width:0;font-size:16px}
+.monteir-flow.monteir-aurora .au-profile-tabs button[aria-pressed=true]{color:#241334;background:#e6d2ff;border-color:#f5e8ff}
+@media(max-width:350px){.monteir-flow .mp-flow-path strong{font-size:13px}.monteir-flow .mp-flow-path small{font-size:9px}.monteir-flow .mp-flow-title small{font-size:10px}}
