@@ -12,7 +12,8 @@ function create({env=process.env, transport=globalThis.fetch, now=Date.now}={}) 
   const PUBLIC_DAILY_CAP = 5;
   return async function handler(req, res) {
     const {MONTEIR_CF_IMAGE_FREE:flag, MONTEIR_CF_ACCOUNT_ID:account,
-      MONTEIR_CF_IMAGE_TOKEN:token, MONTEIR_CF_IMAGE_OWNER:owner, MONTEIR_CF_IMAGE_PUBLIC:publicFlag, MONTEIR_BOT_TOKEN:bot} = env;
+      MONTEIR_CF_IMAGE_TOKEN:token, MONTEIR_CF_IMAGE_OWNER:photoOwner, MONTEIR_CF_IMAGE_PUBLIC:publicFlag, MONTEIR_BOT_TOKEN:bot} = env;
+    const owner = photoOwner || env.MONTEIR_AURORA_OWNER_ID;
     const isPublic = publicFlag === "true";
     const configured = flag === "true" && /^[a-f0-9]{32}$/i.test(account || "") &&
       /^[A-Za-z0-9_-]{20,128}$/.test(token || "") && (isPublic || /^[1-9]\d{0,15}$/.test(owner || "")) &&

@@ -48,6 +48,12 @@ test("signed owner only: fixed safe payload, one call, parsed raster, no token r
  assert.deepEqual(await (a.ok?a:b).json(),{mimeType:"image/png",image:png});
  assert.equal(requests,1);
 });
+test("personal theme ID also authorizes image pilot when photo owner is unset",async t=>{
+ const req=await host(t,{env:{...cfg,MONTEIR_CF_IMAGE_OWNER:undefined,MONTEIR_AURORA_OWNER_ID:"123"},
+  transport:async()=>Response.json({success:true,result:{image:png}})});
+ assert.equal((await req({initData:init(321),prompt:"Зимний лес",model:"schnell"})).status,403);
+ assert.equal((await req({initData:init(123),prompt:"Зимний лес",model:"schnell"})).status,200);
+});
 test("quota failure stops, does not retry or fall back",async t=>{
  let requests=0;
  const req=await host(t,{env:cfg,transport:async()=>{requests++;return new Response("private", {status:429});}});
@@ -69,7 +75,7 @@ test("photo screen shows a downloadable raster on the mock response and no paid 
  let enabled=false,route;
  vm.runInNewContext(fs.readFileSync(require.resolve("../nexus-studio.js"),"utf8"),{
   window:{Telegram:{WebApp:{initData:"signed-fixture"}},addEventListener(_,fn){route=fn;}},
-  document:{querySelectorAll:s=>s==="form.nx-media-form[data-media]"?[form]:s===".nx-media-form"?[{},form]:[],getElementById:()=>({addEventListener(){}}),createElement:tag=>({tag})},
+  document:{querySelectorAll:s=>s==="form.nx-media-form[data-media]"?[form]:s===".nx-media-form"?[{},form]:[],getElementById:id=>id==="nx-photo-text"?null:({addEventListener(){}}),createElement:tag=>({tag,decode:async()=>{}})},
   location:{href:"https://fixture.invalid/?screen=image"},URL,Blob,atob,Uint8Array,
   FormData:class{get(k){return k==="prompt"?"Зимний лес":null;}},
   fetch:async(from,opts)=>{

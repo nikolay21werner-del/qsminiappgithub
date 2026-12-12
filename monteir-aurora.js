@@ -11,7 +11,7 @@ fetch("/api/monteir/aurora-theme",{method:"POST",cache:"no-store",credentials:"s
   // Do not alter the page unless the stylesheet reached the client.
   await new Promise((resolve,reject)=>{
     const css=document.createElement("link");
-    css.rel="stylesheet"; css.href="./monteir-aurora.css?v=aurora-2";
+    css.rel="stylesheet"; css.href="./monteir-aurora.css?v=aurora-photo-1";
     const timer=setTimeout(()=>{css.remove();reject();},3000);
     css.onload=()=>{clearTimeout(timer);resolve();};
     css.onerror=()=>{clearTimeout(timer);css.remove();reject();};
@@ -26,6 +26,8 @@ fetch("/api/monteir/aurora-theme",{method:"POST",cache:"no-store",credentials:"s
   label("#view-studio .ms-collection-copy > span","Открыть коллекцию →");
   label("#mo-home-media-title","Зимние премьеры");
   label("#view-image .nx-subhead p","MONTEIR AI / ФОТОСТУДИЯ");
+  label("#view-creations .nx-subhead h2","Мои работы");
+  label("#au-history-note","Готовые фото хранятся на этом устройстве. Ссылки на другие файлы могут истечь.");
   label("#view-reels .nr-hero h3","Северный экспресс");
   label("#nx-splash .ms-kicker","СЕВЕРНОЕ СИЯНИЕ");
   label('.nx-tabbar [data-go="gallery"] span',"Шаблоны");

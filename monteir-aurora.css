@@ -71,3 +71,32 @@ body.monteir-aurora{--au-night:#070c1e;--au-white:#f2f7ff;--au-soft:#adbfdf;--au
 .monteir-aurora .au-start-arrow{display:block;width:8px;height:8px;right:11px;bottom:10px;font-size:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(0deg)}
 .monteir-aurora .au-start-arrow::before{content:"";position:absolute;right:-1px;top:-1px;width:10px;height:1.5px;background:currentColor;transform:rotate(-45deg);transform-origin:right center}
 .monteir-aurora #view-gallery .ms-gallery-feature :is(small,strong,span){color:var(--au-white)}
+
+.monteir-aurora #view-image .nx-media--image{background:transparent!important;box-shadow:none;padding:0;border:0}
+.monteir-aurora #view-image .nx-media-emblem{display:none}
+.monteir-aurora .au-photo-controls{display:grid;gap:8px;margin-bottom:8px}
+.monteir-aurora .au-photo-controls[hidden],.monteir-aurora #au-photo-history[hidden],.monteir-aurora .au-count[hidden]{display:none}
+.monteir-aurora #au-image-picker{border:1px solid #65b5ed83;border-radius:16px;background:#152947;overflow:hidden}
+.monteir-aurora #au-image-picker summary{min-height:53px;padding:12px;list-style:none;display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer}
+.monteir-aurora #au-image-picker summary::marker,.monteir-aurora #au-image-picker summary::-webkit-details-marker{display:none}
+.monteir-aurora #au-image-picker summary::after{content:"";width:8px;height:8px;display:block;margin-left:auto;border:solid #a8e7ff;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:3px}
+.monteir-aurora #au-image-picker[open] summary::after{transform:rotate(225deg)}
+.monteir-aurora #au-model-badge{font-size:10px;border-radius:6px;padding:3px 6px;background:#63d5fc26;color:#b1edff}
+.monteir-aurora #au-image-picker fieldset{margin:0;padding:0;border:0}
+.monteir-aurora #au-image-picker label{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 12px;border-top:1px solid #ffffff20;background:#0d1e38;cursor:pointer}
+.monteir-aurora #au-image-picker label[hidden]{display:none}
+.monteir-aurora #au-image-picker label:has(input:checked){background:#21406d}
+.monteir-aurora #au-image-picker input{accent-color:#74ddff}
+.monteir-aurora #au-image-picker label span{display:grid;gap:3px;font-size:13px}
+.monteir-aurora #au-image-picker label small{color:#c0d7ee;font-size:11px}
+.monteir-aurora .au-photo-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.monteir-aurora .au-photo-spec div{min-width:0;display:grid;gap:4px;padding:8px;border:1px solid #5191bd5b;border-radius:11px;background:#12243e}
+.monteir-aurora .au-photo-spec small,.monteir-aurora .au-count{font-size:11px;color:#b4cbe5;margin:0}
+.monteir-aurora .au-photo-spec strong{font-size:clamp(10px,2.85vw,13px);line-height:1.26;color:#e4faff}
+.monteir-aurora .au-count{text-align:right}
+.monteir-aurora .au-photo-worklist{display:grid;gap:10px;margin:12px 0}
+.monteir-aurora .au-photo-worklist figure{margin:0;padding:10px;border:1px solid #65b5ed65;border-radius:16px;background:#12243e}
+.monteir-aurora .au-photo-worklist img{display:block;width:100%;max-height:300px;object-fit:contain;background:#071225;border-radius:10px}
+.monteir-aurora .au-photo-worklist figcaption{font-size:13px;color:#bbdaf4;margin:8px 0}
+.monteir-aurora .au-photo-worklist a,.monteir-aurora .au-photo-worklist button{margin-right:8px}
+.monteir-aurora #au-photo-history[data-has-photos="true"] + #mx-history > .mx-empty{display:none}

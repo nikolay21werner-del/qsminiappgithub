@@ -39,13 +39,46 @@ function result(form,data){
  host.replaceChildren(element,link);
  window.dispatchEvent(new CustomEvent("nexus:creation",{detail:{kind,url}}));
 }
+const photoForm=document.getElementById("nx-photo-text");
+const photoOwner=form=>form===photoForm&&document.body.classList.contains("monteir-aurora");
+const labels={schnell:["FLUX.1 Schnell","Быстрая","Авто"],klein:["FLUX.2 klein","1024","1:1 · 1024"]};
+function paintPicker(form,flag){
+ if(!photoOwner(form))return;
+ form.querySelector(".au-photo-controls").hidden=false;
+ form.querySelector("[data-au-prompt-step]").textContent="02";
+ form.querySelector("[data-au-idea-step]").textContent="03";
+ const old=form.querySelector("[data-free-image-model]");old.hidden=true;old.querySelector("select").disabled=true;
+ const klein=form.querySelector("#au-klein-option"), controls=form.querySelectorAll("#au-image-picker input");
+ klein.hidden=flag?.mode==="public";
+ for(const input of controls)input.disabled=input.value==="klein"&&klein.hidden;
+ if(klein.hidden)controls[0].checked=true;
+ const model=(form.querySelector("#au-image-picker input:checked")?.value||"schnell");
+ const [name,badge,format]=labels[model];
+ form.querySelector("#au-model-name").textContent=name;
+ form.querySelector("#au-model-badge").textContent=badge;
+ form.querySelector("#au-model-format").textContent=format;
+ form.querySelector("#au-model-price").textContent=flag?.enabled===true?"Бесплатная квота":"Не подключён";
+}
+let lastPhotoFlag;
+if(photoForm){
+ const picker=photoForm.querySelector("#au-image-picker"), prompt=photoForm.querySelector("[name=prompt]"), count=photoForm.querySelector("#au-prompt-count");
+ const update=()=>count.textContent=Array.from(prompt.value).length+" / 600";
+ picker.addEventListener("change",()=>{paintPicker(photoForm,lastPhotoFlag);picker.open=false;picker.querySelector("summary").focus();});
+ prompt.addEventListener("input",update);
+ photoForm.querySelectorAll("[data-polar-prompt]").forEach(b=>b.addEventListener("click",()=>queueMicrotask(update)));
+ window.addEventListener("monteir:aurora-ready",()=>{
+  count.hidden=false;update();paintPicker(photoForm,lastPhotoFlag);
+  if(!photoForm.closest("[data-view]").hidden)void configure(photoForm);
+ });
+}
 async function configure(form){
  try{
   if(form.dataset.media==="image"){
    const flag=await fetch("/api/monteir/free-image",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
    if(sessions.has(form))return;
    const picker=form.querySelector("[data-free-image-model]");
-   if(picker)picker.hidden=flag?.enabled!==true||flag?.mode==="public";
+   if(picker)picker.hidden=photoOwner(form)||flag?.enabled!==true||flag?.mode==="public";
+   lastPhotoFlag=flag;paintPicker(form,flag);
    if(flag?.enabled===true){
     freePilot.add(form);
     freeMode.set(form,flag.mode);
@@ -66,8 +99,9 @@ async function configure(form){
  }catch(_){if(!sessions.get(form)?.job){state(form,"Не удалось проверить доступность генерации.");allow(form,false);}}
 }
 async function previewFree(form,prompt,model){
+ const actualModel=freeMode.get(form)==="public"?"schnell":model;
  const res=await fetch("/api/monteir/free-image",{
-  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,model:freeMode.get(form)==="public"?"schnell":model,initData:tg.initData}),cache:"no-store"
+  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,model:actualModel,initData:tg.initData}),cache:"no-store"
  });
  if(!res.ok){
   const info=await res.json().catch(()=>({}));
@@ -77,7 +111,8 @@ async function previewFree(form,prompt,model){
  const {mimeType,image}=await res.json();
  if(!["image/png","image/jpeg","image/webp"].includes(mimeType)||typeof image!=="string"||image.length>8*1024*1024)throw Error("Некорректный ответ генератора.");
  const bytes=Uint8Array.from(atob(image), ch=>ch.charCodeAt(0));
- const url=URL.createObjectURL(new Blob([bytes],{type:mimeType}));
+ const blob=new Blob([bytes],{type:mimeType});
+ const url=URL.createObjectURL(blob);
  freeUrls.set(form,url);
  const img=document.createElement("img");
  img.src=url;img.alt="Изображение, созданное FLUX";
@@ -85,7 +120,18 @@ async function previewFree(form,prompt,model){
  link.href=url;link.download="MONTEIR."+({"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[mimeType]);
  link.textContent="Скачать изображение";
  const title=document.createElement("h3");title.className="ms-result-title";title.textContent="Результат";
- form.parentElement.querySelector(".nx-media-result").replaceChildren(title,img,link);
+ const host=form.parentElement.querySelector(".nx-media-result");
+ try{await img.decode();}catch{URL.revokeObjectURL(url);freeUrls.delete(form);throw Error("Не удалось открыть полученное изображение.");}
+ host.replaceChildren(title,img,link);
+ if(photoOwner(form)){
+  const saved=await window.MonteirLocalPhotos?.save(blob,actualModel);
+  const local=document.createElement("p");local.className="nx-note";
+  local.textContent=saved?"Фото добавлено в «Мои работы» на этом устройстве.":"Фото не удалось сохранить в приложении. Скачай его сейчас.";
+  const works=document.createElement("button");works.type="button";works.className="nx-shortcut";
+  works.dataset.go="creations";works.textContent="Мои работы";
+  host.append(local,works);
+  host.scrollIntoView({block:"start",behavior:"instant"});
+ }
 }
 function addCheck(form,session){
  const host=form.parentElement.querySelector(".nx-media-result"), b=document.createElement("button");
