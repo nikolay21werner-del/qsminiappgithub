@@ -55,16 +55,22 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const home=q("#view-studio"), create=q("#view-create");
  if(!home||!create)return;
  const section=el("section","mp-home");
- const head=el("header","mp-mast"), mark=el("div","mp-mark"),name=el("div","mp-name","MONTEIR");
- mark.append(art("mark"));name.append(el("span","","PRO"));const label=el("div","mp-brand");label.append(name,el("small","","ТВОРЧЕСКАЯ СТУДИЯ"));
- const profile=button("","mp-me",()=>nav("profile"));profile.setAttribute("aria-label","Профиль");profile.append(svg("user"));
- head.append(mark,label,profile);
- const galleryAll=()=>{nav("gallery");q('#view-gallery [data-mx-filter="all"]')?.click()};
+ const navigatorBar=()=>{
+  const header=el("header","mr-top"), mark=el("b","mr-mark","M"),brand=el("span","mr-brand","MONTEIR");
+  brand.append(el("em","","AI"));
+  const homeKey=button("","mr-brand-button",()=>nav("studio"));homeKey.setAttribute("aria-label","MONTEIR AI: главная");homeKey.append(mark,brand);
+  const items=el("div","mr-head-actions");
+  for(const [text,aria,route] of [["🇷🇺 RU","Язык: русский","studio-language"],["?","Помощь","help"],["🎁","Подарок","winter-event"],["◇ —","Баланс","wallet"]]){
+   const b=button(text,"mr-head-button",()=>nav(route));b.setAttribute("aria-label",aria);items.append(b);
+  }
+  header.append(homeKey,items);return header;
+ };
+ const head=navigatorBar();
  const carousel=el("section","mp-carousel");carousel.setAttribute("aria-label","Баннеры MONTEIR");carousel.setAttribute("aria-roledescription","карусель");
  const slides=[
-  {id:"pro",art:"./assets/monteir-pro/suite.svg",caption:"MONTEIR / STUDIO",title:"Больше,",accent:"чем идея.",cta:"Создать своё",open:()=>showCreate()},
-  {id:"winter",art:"./assets/monteir-holiday/express.webp",caption:"ЗИМНЯЯ КОЛЛЕКЦИЯ",title:"Северное",accent:"сияние",cta:"Открыть ёлку",open:()=>nav("winter-event")},
-  {id:"look",art:"./assets/monteir-holiday/midnight.webp",caption:"СТУДИЯ ОБРАЗОВ",title:"Повтори",accent:"любимый кадр",cta:"В ленту",open:galleryAll},
+  {id:"winter",art:"./assets/monteir-holiday/winter-tree.svg",caption:"ЗИМНЯЯ АКЦИЯ",title:"Наряди ёлку",accent:"MONTEIR",cta:"Участвовать",open:()=>nav("winter-event")},
+  {id:"wheel",art:"./assets/monteir-pro/monteir-wheel.svg",caption:"КОЛЕСО ФОРТУНЫ",title:"Колесо",accent:"фортуны",cta:"Подробнее",open:()=>nav("studio-wheel")},
+  {id:"pro",art:"./assets/monteir-pro/suite.svg",caption:"MONTEIR AI",title:"Создавай",accent:"в студии",cta:"Открыть студию",open:()=>showCreate()},
  ];
  const deck=el("div","mp-carousel-deck"), controls=el("div","mp-carousel-controls"), pager=el("div","mp-carousel-dots");
  const readout=el("span","mp-carousel-count");readout.setAttribute("aria-live","polite");
@@ -101,49 +107,159 @@ window.addEventListener("monteir:aurora-ready",()=>{
  controls.append(previous,pager,next,readout);carousel.append(deck,controls);move(0);
  const heading=(t,m)=>{const bar=el("div","mp-section-head");bar.append(el("h3","",t));if(m)bar.append(el("small","",m));return bar};
  const paths=el("div","mp-flow-paths");
- function path(title,desc,key,img,action){
+ function path(title,desc,key,badge,icon,action){
   const n=button("","mp-flow-path",action);
-  n.dataset.path=key;const text=el("span");
-  text.append(el("strong","",title),el("small","",desc));n.append(art(img),text,arrow("mp-arrow"));return n;
+  n.dataset.path=key;const text=el("span"), top=el("span","mr-card-top");
+  top.append(el("small","mr-path-kicker",badge),svg(icon));
+  text.append(el("strong","",title),el("small","",desc));n.append(top,text);return n;
  }
- paths.append(path("Создать своё","Фото, видео, музыка","create","suite",()=>showCreate()),
- path("Повторить образ","Найти шаблон в ленте","repeat","templates",galleryAll));
- const quick=el("div","mp-flow-quick");
- for(const [text,icon,action] of [
-  ["Фото","star",()=>showCreate("photo")],["Видео","play",()=>showCreate("video")],["Музыка","wave",()=>showCreate("music")],["ИИ-чат","inf",()=>nav("chat")]
- ]){const b=button("","mp-flow-icon",action);b.append(svg(icon),el("span","",text));quick.append(b)}
- const work=el("div","mp-works");work.append(routeRow("Мои работы","Фото, видео, звук и категории","creations","case"),routeRow("Черновики","Вернуться к незаконченной идее","projects","list"));
- section.append(head,carousel,heading("С чего начнём?"),paths,quick,work);home.prepend(section);
- const studio=el("div","mp-studio"), status=el("p","mp-flow-note","В облачных режимах доступность и оценка проверяются до запуска.");
- const rows=el("div","mp-flow-sections");rows.setAttribute("aria-label","Разделы создания");
- const details=new Map();
- for(const group of groups){
-   const item=el("details","mp-flow-group");item.dataset.category=group.id;
-   const summary=el("summary"), icon=el("span","mp-tool-icon");icon.append(svg(group.icon));
-   const words=el("span","mp-flow-title");words.append(el("strong","",group.title),el("small","",group.desc));
-   summary.append(icon,words,arrow("mp-tool-arrow"));
-   const list=el("div","mp-flow-actions");
-   for(const action of group.actions)list.append(routeRow(...action));
-   item.append(summary,list);rows.append(item);details.set(group.id,item);
-   item.addEventListener("toggle",()=>{if(item.open)for(const other of details.values())if(other!==item)other.open=false});
+ paths.append(path("Повторить видео","Выбери пример и добавь фото","repeat","Для новичков","play",()=>nav("studio-repeat-video")),
+ path("Создать своё","Опиши идею для генерации","create","Своя идея","star",()=>showCreate()));
+ const promos=el("div","mr-promos");
+ promos.append(routeRow("Подарок под ёлкой","","winter-event","case"),routeRow("Колесо фортуны","","studio-wheel","inf"));
+ const search=el("form","mr-search"), query=el("input");
+ query.type="search";query.placeholder="Поиск по трендам";query.maxLength=60;query.setAttribute("aria-label","Поиск по трендам");
+ const submit=el("button","","Найти");submit.type="submit";
+ search.append(svg("grid"),query,submit);
+ const feed=el("div","mr-feed"), empty=el("p","mp-count","Ничего не найдено");
+ const feedPresets=[
+  ["holiday-express","Северный экспресс","express"],
+  ["holiday-midnight","Новогодняя полночь","midnight"],
+  ["holiday-tree","У праздничной ёлки","tree"],
+  ["holiday-letter","Письмо из зимы","letter"],
+ ];
+ function makePreset(variant,name,file){
+  const b=button("","mr-tile",()=>{
+   window.dispatchEvent(new CustomEvent("nexus:select-template",{detail:variant}));
+  }), img=el("img");
+  img.src="./assets/monteir-holiday/"+file+".webp";img.alt="";img.loading="lazy";
+  b.append(img,el("span","",name));return b;
  }
- studio.append(rows,status);
- q(".nx-subhead",create).after(studio);
- q(".nx-subhead h2",create).replaceChildren(document.createTextNode("Создать"));
- q(".nx-subhead p",create).textContent="MONTEIR PRO / С НУЛЯ";
- function showCreate(key){
-  for(const entry of details.values())entry.open=false;
-  nav("create");
-  if(key){const item=details.get(key);item.open=true;item.querySelector("summary").focus({preventScroll:true});item.scrollIntoView({block:"nearest"})}
+ function showFeed(){
+  const term=query.value.trim().toLowerCase().replaceAll("ё","е");
+  const matches=feedPresets.filter(([,name])=>name.toLowerCase().replaceAll("ё","е").includes(term));
+  feed.replaceChildren(...matches.map(p=>makePreset(...p)));
+  empty.hidden=matches.length>0;
  }
+ search.addEventListener("submit",e=>{e.preventDefault();showFeed()});
+ query.addEventListener("input",showFeed);showFeed();
+ section.append(head,carousel,heading("С чего начнём?"),paths,promos,search,feed,empty);home.prepend(section);
+ const studio=el("div","mp-studio"), grid=el("div","mr-create-grid");
+ const intro=button("","mr-create-banner",()=>nav("help"));
+ intro.append(el("small","","MONTEIR AI"),el("strong","","Студия под рукой"),el("span","","Как создавать в Telegram"));
+ const creationSearch=el("input","mr-create-query");
+ creationSearch.type="search";creationSearch.maxLength=60;creationSearch.placeholder="Что хотите создать?";creationSearch.setAttribute("aria-label","Что хотите создать?");
+ const pair=[
+  ["image","Картинка","Генерация и редактирование","photo","star",()=>nav("image")],
+  ["video","Видео","Из текста, фото и референсов","video","play",()=>openLab("textvideo")],
+  ["voice","Звук","Речь и прослушивание","sound","mic",()=>nav("voice")],
+  ["music","Музыка","Песни и мелодии","sound","wave",()=>nav("studio-song-editor")],
+  ["tools","Инструменты","Улучшение и обработка","erase","cube",()=>nav("studio-ref-tools")],
+  ["services","Сервисы","Ещё больше возможностей","templates","layers",()=>nav("studio-ref-services")],
+ ];
+ const recommended=[
+  ["Промт по фото","Черновик по фото на устройстве","studio-prompt-photo","list"],
+  ["FLUX.1 Schnell","Модель фото · доступность внутри","image","star"],
+  ["Повторить фото из Pinterest","Фотография и референс","studio-repeat-photo","layers"],
+  ["Карта персонажа","Анфас, профиль и полный рост","studio-card","user"],
+  ["Видеоподкаст","Локальный ролик с репликами","studio-podcast","mic"],
+  ["Биты и лупы","Инструментальный WAV","studio-beats","wave"],
+ ];
+ const shortcuts=el("div","mr-recommended"), recentBlock=el("div","mr-recent");
+ let recent=[];const key="monteir-ref-recent";
+ try{const x=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(x))recent=[...new Set(x.filter(id=>pair.some(p=>p[0]===id)))].slice(0,4)}catch{}
+ function visit(id,open){
+  recent=[id,...recent.filter(x=>x!==id)].slice(0,4);
+  try{localStorage.setItem(key,JSON.stringify(recent))}catch{}
+  paintRecent();open();
+ }
+ function paintRecent(){
+  recentBlock.replaceChildren();
+  recentBlock.hidden=!recent.length;
+  if(recent.length){
+   const b=el("div","mr-recent-buttons");
+   for(const id of recent){const [,name,,,,open]=pair.find(p=>p[0]===id);b.append(button(name,"nx-shortcut",()=>visit(id,open)))}
+   recentBlock.append(heading("Недавно использованные"),b);
+  }
+ }
+ function paintCreate(){
+  const term=creationSearch.value.trim().toLowerCase().replaceAll("ё","е");
+  const matches=(a,b)=>[a,b].join(" ").toLowerCase().replaceAll("ё","е").includes(term);
+  grid.replaceChildren();
+  for(const [id,title,desc,illustration,icon,open] of pair.filter(p=>matches(p[1],p[2]))){
+   const b=button("","mr-create-tile",()=>visit(id,open));b.dataset.entry=id;b.append(art(illustration),svg(icon),el("strong","",title),el("small","",desc));grid.append(b);
+  }
+  shortcuts.replaceChildren(...recommended.filter(t=>matches(t[0],t[1])).map(t=>routeRow(...t)));
+  q(".mr-rec-heading",studio).hidden=!shortcuts.children.length;
+  q(".mr-create-empty",studio).hidden=Boolean(grid.children.length||shortcuts.children.length);
+  recentBlock.hidden=Boolean(term)||!recent.length;
+ }
+ creationSearch.addEventListener("input",paintCreate);
+ const recHeading=heading("Рекомендуемые");recHeading.classList.add("mr-rec-heading");
+ const placeholder=el("p","mr-create-empty mp-count","Ничего не найдено.");
+ studio.append(navigatorBar(),intro,creationSearch,grid,recHeading,shortcuts,placeholder,recentBlock);
+ create.prepend(studio);paintRecent();paintCreate();
+ function showCreate(){creationSearch.value="";paintCreate();nav("create")}
+ function openLab(mode){
+  nav("lab");
+  const control=q('[data-lab-mode="'+mode+'"]');if(!control.disabled)control.click();
+ }
+ function mountOptions(id,group){
+  const panel=q("#"+id);if(!panel)return;
+  const selector=el("details","mr-model-menu");selector.open=true;
+  const list=el("div","mr-option-list");
+  for(const action of group.actions)list.append(routeRow(...action));
+  if(group.id==="tools"){
+   for(const [title,detail] of [["ИИ-улучшение фото","Topaz не подключён"],["ИИ-улучшение видео","Topaz не подключён"]]){
+    const b=el("div","mr-unavailable");b.append(el("strong","",title),el("small","",detail));list.append(b);
+   }
+  }
+  selector.append(el("summary","","Модель или инструмент"),list);panel.replaceChildren(selector);
+ }
+ mountOptions("mr-tools",groups.find(g=>g.id==="tools"));
+ mountOptions("mr-services",groups.find(g=>g.id==="services"));
+ const wheel=q("#mr-wheel"), wheelArt=art("monteir-wheel");
+ wheelArt.classList.add("mr-wheel-art");wheel.prepend(wheelArt);
+ const repeat=q("#mr-repeat-video");
+ const videoSamples=[
+  ["holiday-express","Северный экспресс","express"],
+  ["holiday-midnight","Зимняя полночь","midnight"]
+ ];
+ for(const item of videoSamples)repeat.append(makePreset(...item));
+ const routeLabels={"image":"Изображение","lab":"Видео","gallery":"Лента","creations":"Генерации"};
+ for(const [id,title] of Object.entries(routeLabels)){
+  const h=q("#view-"+id+" .nx-subhead h2");if(h)h.textContent=title;
+ }
+ const lab=q("#view-lab"), videoSelect=el("div","mr-video-select");
+ const model=el("details","mr-model-menu");model.append(el("summary","","Видео · настроенная модель"),el("p","mp-count","Модель используется только после подключения к генератору. Цены не скопированы со скриншотов."));
+ const videoModes=el("div","mr-head-actions");
+ for(const [label,mode] of [["Из текста","textvideo"],["Референсы","refvideo"]])videoModes.append(button(label,"nx-shortcut",()=>openLab(mode)));
+  const frames=el("button","nx-shortcut","Кадры");frames.type="button";frames.disabled=true;frames.title="Первый и последний кадр не подключены";videoModes.insertBefore(frames,videoModes.lastElementChild);
+ videoSelect.append(el("small","mp-count","Модель"),model,videoModes);
+ q(".nx-subhead",lab).after(videoSelect);videoSelect.hidden=true;
+ const modeHeader=q(".nx-subhead h2",lab);
+ function syncLab(){
+  const active=q('#view-lab [data-lab-mode][aria-pressed="true"]')?.dataset.labMode;
+  videoSelect.hidden=!["textvideo","refvideo"].includes(active);
+  modeHeader.textContent=({portrait:"Фото по фото",textimage:"Изображение",music:"Музыка",textvideo:"Видео",refvideo:"Видео"})[active]||"Генерация";
+ }
+ new MutationObserver(syncLab).observe(q('#view-lab .mx-filters'),{attributes:true,subtree:true,attributeFilter:["aria-pressed"]});
+ window.addEventListener("nexus:route",e=>{if(e.detail==="lab")syncLab()});
+ const photoForm=q("#nx-photo-text");
+ const picTools=el("div","mr-picture-links");
+ const tips=el("details","mr-model-menu");tips.append(el("summary","","Какое фото лучше загрузить?"),el("p","mp-count","Выбирай резкий снимок одного человека с хорошо видимым лицом, без сильных теней, фильтров и масок."));
+ picTools.append(tips,button("Карта персонажа","nx-shortcut",()=>nav("studio-card")));
+ photoForm?.insertBefore(picTools,q('label[for="nx-image-prompt"]'));
+ const photoReference=q('#view-image [data-photo-mode="reference"]');
+ photoReference?.addEventListener("click",e=>{e.stopImmediatePropagation();openLab("portrait")},true);
  const mainCenter=q(".nx-tab-core");q("svg",mainCenter)?.replaceWith(art("mark"));
  mainCenter.setAttribute("aria-label","Создать");
  q('.nx-tabbar [data-go="gallery"] span').textContent="Лента";
- mainCenter.addEventListener("click",()=>{for(const entry of details.values())entry.open=false});
- document.body.classList.add("monteir-pro","monteir-suite","monteir-flow");
+ mainCenter.addEventListener("click",()=>{creationSearch.value="";paintCreate()});
+ document.body.classList.add("monteir-pro","monteir-suite","monteir-flow","monteir-reference");
  requestAnimationFrame(()=>{
   for(const method of ["setHeaderColor","setBackgroundColor","setBottomBarColor"]){
-   try{window.Telegram.WebApp[method]?.("#11101b");}catch{}
+   try{window.Telegram.WebApp[method]?.("#10192b");}catch{}
   }
  });
 });

@@ -7,13 +7,27 @@ const models={podcast:"Видеоподкаст MONTEIR",key:"Однотонны
 const category={podcast:"video",key:"image",resize:"image",schnell:"image",klein:"image",portrait:"image",beat:"music",motion:"video"};
 const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","audio/wav":"wav","video/mp4":"mp4","video/webm":"webm"};
 const limit=12;
-let epoch=0, filter="all", folder="all", opening, urls=[];
+let epoch=0, filter="all", folder="all", visibility="all", modelFilter="all", opening, urls=[];
 const folderKey="monteir-work-folders-"+uid;
 const folders=()=>{try{const x=JSON.parse(localStorage.getItem(folderKey)||"[]");return Array.isArray(x)?x.filter(v=>typeof v==="string"&&v.length<=32).slice(0,8):[];}catch{return [];}};
 const addOption=(sel,value,label)=>{const o=document.createElement("option");o.value=value;o.textContent=label;sel.append(o);};
 function strip(text){const p=document.createElement("p");p.className="nx-note";p.textContent=text;return p;}
-function selector(){
+function selector(rows){
  const block=document.createElement("div");block.className="au-folders";
+ const vis=document.createElement("div");vis.className="mx-filters";vis.setAttribute("role","group");vis.setAttribute("aria-label","Видимость файлов");
+ for(const [id,title] of [["all","Все"],["public","Публичные"],["private","Приватные"]]){
+  const b=document.createElement("button");b.type="button";b.textContent=title;b.setAttribute("aria-pressed",String(visibility===id));
+  b.addEventListener("click",()=>{visibility=id;void render()});vis.append(b);
+ }
+ block.append(vis);
+ const modelLabel=document.createElement("label"), modelChoice=document.createElement("select");
+ modelLabel.textContent="Модель или инструмент";modelChoice.className="nx-input";modelChoice.setAttribute("aria-label","Модель или инструмент");
+ addOption(modelChoice,"all","Все модели");
+ const present=new Set(rows.map(r=>r.model).filter(k=>Object.hasOwn(models,k)));
+ if(modelFilter!=="all"&&!present.has(modelFilter))modelFilter="all";
+ for(const k of present)addOption(modelChoice,k,models[k]);
+ modelChoice.value=modelFilter;modelChoice.addEventListener("change",()=>{modelFilter=modelChoice.value;void render()});
+ modelLabel.append(modelChoice);block.append(modelLabel);
  const label=document.createElement("label"), pick=document.createElement("select");
  label.textContent="Категория";pick.className="nx-input";pick.setAttribute("aria-label","Категория работ");
  const names=folders();
@@ -87,9 +101,11 @@ async function render(){
   });
   if(mine!==epoch)return;
   const heading=document.createElement("h3");heading.textContent="Файлы на этом устройстве";
+  const controls=selector(rows);
   const note=document.createElement("p");note.className="nx-note";note.textContent="До 12 работ. Не публикуются и не синхронизируются.";
   const list=document.createElement("div");list.className="au-photo-worklist";
   for(const record of rows.reverse()){
+   if(visibility==="public"||(modelFilter!=="all"&&record.model!==modelFilter))continue;
    if(!(record.blob instanceof Blob)||!ext[record.blob.type]||!Object.hasOwn(models,record.model))continue;
    const kind=category[record.model];if(!kind||(filter!=="all"&&filter!==kind))continue;
    if(folder==="trash"?record.trashed!==true:record.trashed===true)continue;
@@ -124,8 +140,8 @@ async function render(){
    list.append(item);
   }
   box.dataset.hasPhotos=String(Boolean(list.childElementCount));
-  if(!list.childElementCount)note.textContent=folder==="trash"?"Корзина пуста.":folder==="all"?"Здесь появятся созданные файлы. Ничего не публикуется автоматически.":"В этой категории пока нет работ.";
-  box.replaceChildren(heading,selector(),note,list);
+  if(!list.childElementCount)note.textContent=visibility==="public"?"Публикация личных файлов в ленту пока не подключена.":modelFilter!=="all"?"Нет подходящих работ для выбранной модели.":folder==="trash"?"Корзина пуста.":folder==="all"?"Здесь появятся созданные файлы. Ничего не публикуется автоматически.":"В этой категории пока нет работ.";
+  box.replaceChildren(heading,controls,note,list);
  }catch{
   if(mine===epoch){const p=document.createElement("p");p.className="nx-note";p.textContent="Хранилище недоступно. После генерации скачай файл сразу.";box.replaceChildren(p);}
  }

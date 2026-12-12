@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" fill="none">
+<defs><radialGradient id="a"><stop stop-color="#894dff"/><stop offset="1" stop-color="#171334" stop-opacity="0"/></radialGradient><linearGradient id="rim" x1="390" y1="30" x2="680" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#acf5ff"/><stop offset=".46" stop-color="#7471ff"/><stop offset="1" stop-color="#e39afa"/></linearGradient></defs>
+<ellipse cx="550" cy="197" rx="220" ry="192" fill="url(#a)"/>
+<g transform="translate(550 199)">
+<circle r="150" fill="#14132f" stroke="#4831a1" stroke-width="14" opacity=".8"/>
+<circle r="145" stroke="url(#rim)" stroke-width="8"/>
+<g stroke="#c6bbff" stroke-width="1.5">
+<path d="M0 0V-133a133 133 0 0 1 94 39Z" fill="#5147b4"/>
+<path d="M0 0L94-94a133 133 0 0 1 39 94Z" fill="#2c5dad"/>
+<path d="M0 0H133a133 133 0 0 1-39 94Z" fill="#64388a"/>
+<path d="M0 0L94 94a133 133 0 0 1-94 39Z" fill="#26465e"/>
+<path d="M0 0V133a133 133 0 0 1-94-39Z" fill="#58458d"/>
+<path d="M0 0L-94 94a133 133 0 0 1-39-94Z" fill="#245e93"/>
+<path d="M0 0H-133a133 133 0 0 1 39-94Z" fill="#46377f"/>
+<path d="M0 0L-94-94a133 133 0 0 1 94-39Z" fill="#246091"/>
+</g>
+<circle r="42" fill="#161a49" stroke="url(#rim)" stroke-width="4"/><path d="M-21 17v-34h7l14 17 14-17h7v34h-8V-3L0 13-13-3v20Z" fill="#ccf8ff"/>
+<path d="M-13-153H13L0-127Z" fill="#bceedf" stroke="#e9ffff" stroke-width="2"/>
+</g>
+<path d="M372 99v24m-12-12h24m309 206v22m-11-11h22m-19-174v17m-8-8h16" stroke="#d7ddff" stroke-width="2"/>
+</svg>
