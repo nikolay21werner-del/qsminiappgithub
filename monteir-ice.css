@@ -47,3 +47,9 @@ body.monteir-ice{--ms-bg:#061126;--ms-surface:#102c58;--ms-layer:#18437a;--ms-te
 .monteir-ice .mi-welcome p{margin:3px 0 12px;color:#c5e0fc}
 .monteir-ice .mi-soon{display:inline-block;padding:6px 9px;border-radius:20px;background:#205589;color:#dcf7ff;font-size:12px}
 @media(max-width:350px){.monteir-ice .nx-main{padding-inline:9px}.monteir-ice #view-studio .ms-quick-row{gap:4px}.monteir-ice #view-studio .ms-collection-banner{min-height:147px}}
+
+/* Use the Ice M consistently on the launch, studio and Create controls. */
+.monteir-ice .nx-splash svg,.monteir-ice .nx-login svg{filter:drop-shadow(0 0 18px #42c9fcac)}
+.monteir-ice #view-studio .ms-wordmark svg{height:42px;width:42px;flex:none}
+.monteir-ice .nx-tab-core svg{height:33px;width:33px}
+@media(max-width:350px){.monteir-ice #view-studio .ms-wordmark svg{height:35px;width:35px}}

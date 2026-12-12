@@ -21,8 +21,10 @@ test("production server serves both Ice stylesheets and hero in correct content 
   }
   assert.equal(home?.status,200);
   const html=await home.text();
-  assert.match(html,/monteir-ice\.css\?v=ice-1/);
+  assert.match(html,/monteir-ice\.css\?v=ice-m-2/);
   assert.match(html,/Твоя зимняя студия/);
+  assert.match(html,/id="mi-mark-ice"/);
+  assert.ok((html.match(/href="#i-polar-m"/g)||[]).length >= 3);
   for(const name of ["monteir-studio-theme.css","monteir-ice.css"]){
     const r=await fetch(base+"/"+name+"?v=ice-1");
     assert.equal(r.status,200);
