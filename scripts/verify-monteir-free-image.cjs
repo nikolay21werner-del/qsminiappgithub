@@ -69,7 +69,7 @@ test("photo screen shows a downloadable raster on the mock response and no paid 
  let enabled=false,route;
  vm.runInNewContext(fs.readFileSync(require.resolve("../nexus-studio.js"),"utf8"),{
   window:{Telegram:{WebApp:{initData:"signed-fixture"}},addEventListener(_,fn){route=fn;}},
-  document:{querySelectorAll:s=>s===".nx-media-form"?[form]:[],getElementById:()=>({addEventListener(){}}),createElement:tag=>({tag})},
+  document:{querySelectorAll:s=>s==="form.nx-media-form[data-media]"?[form]:s===".nx-media-form"?[{},form]:[],getElementById:()=>({addEventListener(){}}),createElement:tag=>({tag})},
   location:{href:"https://fixture.invalid/?screen=image"},URL,Blob,atob,Uint8Array,
   FormData:class{get(k){return k==="prompt"?"Зимний лес":null;}},
   fetch:async(from,opts)=>{

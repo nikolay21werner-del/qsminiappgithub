@@ -1,7 +1,7 @@
 (()=>{
 "use strict";
 const tg=window.Telegram?.WebApp;
-const forms=[...document.querySelectorAll(".nx-media-form")];
+const forms=[...document.querySelectorAll("form.nx-media-form[data-media]")];
 const shared={cap:null, capAt:0, request:null};
 const sessions=new Map();
 const freePilot=new WeakSet(), freeUrls=new WeakMap();
