@@ -100,3 +100,31 @@ body.monteir-aurora{--au-night:#070c1e;--au-white:#f2f7ff;--au-soft:#adbfdf;--au
 .monteir-aurora .au-photo-worklist figcaption{font-size:13px;color:#bbdaf4;margin:8px 0}
 .monteir-aurora .au-photo-worklist a,.monteir-aurora .au-photo-worklist button{margin-right:8px}
 .monteir-aurora #au-photo-history[data-has-photos="true"] + #mx-history > .mx-empty{display:none}
+
+.monteir-aurora .au-workspace{display:grid;gap:14px}
+.monteir-aurora .au-workspace h3,.monteir-aurora .au-workspace p{margin:0}
+.monteir-aurora .au-workspace p{line-height:1.45}
+.monteir-aurora .au-workspace-search{display:grid;gap:6px;color:#d4edf9}
+.monteir-aurora .au-workspace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.monteir-aurora .au-workspace-tile{min-width:0;display:grid;gap:7px;align-content:start;text-align:left;min-height:123px;padding:12px;border:1px solid #6cc9fb84;border-radius:17px;color:#f4fbff;background:radial-gradient(ellipse at 98% 5%,#2b65a8a0,transparent 68%),linear-gradient(130deg,#142240,#111b37)}
+.monteir-aurora .au-workspace-tile:hover{border-color:#a9f4ff}
+.monteir-aurora .au-workspace-tile strong{font:800 clamp(14px,4vw,20px)/1.15 system-ui,sans-serif}
+.monteir-aurora .au-workspace-tile small{font-size:11px;line-height:1.35;color:#c3d9ee}
+.monteir-aurora .au-workspace-tile .nx-icon{color:#8de9ff;width:22px;height:22px}
+.monteir-aurora .au-workspace-tile[data-art="photo"]{background:linear-gradient(110deg,#11233ae8,#18395d8c),url("./assets/monteir-holiday/ice-hero.webp") 70% center/cover}
+.monteir-aurora .au-workspace-tile[data-art="video"]{background:linear-gradient(110deg,#101e35f5,#264b835c),url("./assets/monteir-holiday/express.webp") 64% center/cover}
+.monteir-aurora #view-create:has(.au-workspace) .ms-workspace-group{display:none}
+.monteir-aurora .au-workspace-details{border:1px solid #509ed46e;border-radius:14px;padding:11px;color:#d0dfef}
+.monteir-aurora .au-workspace-details summary{cursor:pointer;color:#a8efff}
+.monteir-aurora .au-workspace-details p{margin-top:8px}
+.monteir-aurora .au-local-fields{display:grid;gap:10px;margin:12px 0}
+.monteir-aurora .au-local-fields label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#d6edff}
+.monteir-aurora .au-local-fields input[type=file]{min-width:0;max-width:100%;font-size:12px}
+.monteir-aurora .au-local-note{margin:8px 0;color:#aacee6;font-size:13px;line-height:1.4}
+.monteir-aurora .au-local-result{display:grid;gap:9px}
+.monteir-aurora .au-local-result :is(img,video,audio),.monteir-aurora .au-photo-worklist :is(video,audio){display:block;width:100%;max-height:300px;object-fit:contain}
+.monteir-aurora .au-local-actions{display:flex;flex-wrap:wrap;gap:8px}
+.monteir-aurora .au-local-actions button{flex:1}
+.monteir-aurora #view-voice .au-system-voice{margin-bottom:12px}
+.monteir-aurora .au-workspace [hidden]{display:none}
+.au-local-lock{padding:10px;margin:0;color:inherit}
