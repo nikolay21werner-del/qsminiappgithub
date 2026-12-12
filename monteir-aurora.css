@@ -68,3 +68,6 @@ body.monteir-aurora{--au-night:#070c1e;--au-white:#f2f7ff;--au-soft:#adbfdf;--au
 .monteir-aurora #view-materials :is(.mo-garland,.mo-media-filters,#mo-media-status,#mo-media-grid,#mo-media-more),
 .monteir-aurora #view-gallery [data-mx-filter="music"]{display:none!important}
 .monteir-aurora .au-clean-gallery{margin-top:12px}
+.monteir-aurora .au-start-arrow{display:block;width:8px;height:8px;right:11px;bottom:10px;font-size:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(0deg)}
+.monteir-aurora .au-start-arrow::before{content:"";position:absolute;right:-1px;top:-1px;width:10px;height:1.5px;background:currentColor;transform:rotate(-45deg);transform-origin:right center}
+.monteir-aurora #view-gallery .ms-gallery-feature :is(small,strong,span){color:var(--au-white)}
