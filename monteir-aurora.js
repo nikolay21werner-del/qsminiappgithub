@@ -11,7 +11,7 @@ fetch("/api/monteir/aurora-theme",{method:"POST",cache:"no-store",credentials:"s
   // Do not alter the page unless the stylesheet reached the client.
   await new Promise((resolve,reject)=>{
     const css=document.createElement("link");
-    css.rel="stylesheet"; css.href="./monteir-aurora.css?v=aurora-workspace-1";
+    css.rel="stylesheet"; css.href="./monteir-aurora.css?v=aurora-winter-account-1";
     const timer=setTimeout(()=>{css.remove();reject();},3000);
     css.onload=()=>{clearTimeout(timer);resolve();};
     css.onerror=()=>{clearTimeout(timer);css.remove();reject();};
