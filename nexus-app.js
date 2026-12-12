@@ -233,6 +233,61 @@ function installMonterPhotoPresets(){
  form.insertBefore(panel,form.firstChild);
 }
 installMonterPhotoPresets();
+function installPhotoReferencePreview(){
+ const modes=Array.from(document.querySelectorAll("[data-photo-mode]"));
+ const text=document.getElementById("nx-photo-text");
+ const reference=document.getElementById("nx-photo-reference");
+ const input=document.getElementById("nx-reference-file");
+ const image=document.getElementById("nx-reference-preview");
+ const remove=document.getElementById("nx-reference-remove");
+ const status=document.getElementById("nx-reference-status");
+ if(!modes.length||!text||!reference||!input||!image||!remove||!status)return;
+ let activeUrl="";
+ const reset=()=>{
+  if(activeUrl)URL.revokeObjectURL(activeUrl);
+  activeUrl="";
+  image.removeAttribute("src");
+  image.hidden=true;
+  remove.hidden=true;
+ };
+ const showReference=(on)=>{
+  text.hidden=on;
+  reference.hidden=!on;
+  modes.forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.photoMode==="reference")===on)));
+ };
+ modes.forEach(b=>b.addEventListener("click",()=>showReference(b.dataset.photoMode==="reference")));
+ input.addEventListener("change",()=>{
+  reset();
+  const file=input.files&&input.files[0];
+  if(!file){status.textContent="JPG, PNG или WebP до 8 МБ.";return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size<=0||file.size>8*1024*1024){
+   input.value="";
+   status.textContent="Не получилось открыть файл. Выбери JPG, PNG или WebP до 8 МБ.";
+   return;
+  }
+  activeUrl=URL.createObjectURL(file);
+  image.src=activeUrl;
+  remove.hidden=false;
+  status.textContent="Открываем предпросмотр…";
+ });
+ image.addEventListener("load",()=>{
+  if(!activeUrl)return;
+  image.hidden=false;
+  status.textContent="Фото готово к предпросмотру. Оно никуда не отправлено.";
+ });
+ image.addEventListener("error",()=>{
+  if(!activeUrl)return;
+  reset();
+  input.value="";
+  status.textContent="Файл не открылся. Выбери другое фото.";
+ });
+ remove.addEventListener("click",()=>{
+  reset();input.value="";status.textContent="Фото убрано.";input.focus();
+ });
+ window.addEventListener("pagehide",e=>{if(!e.persisted){reset();input.value="";}});
+}
+installPhotoReferencePreview();
+
 const user=t?.initDataUnsafe?.user;
 if(t?.initData&&user){
  document.getElementById("nx-login-state").textContent="Вы открыли Mini App из Telegram.";
