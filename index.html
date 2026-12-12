@@ -6,7 +6,7 @@
 <title>MONTEIR AI · Новогодняя студия</title>
 <link rel="preload" href="./assets/nexus-art.webp" as="image">
 <link rel="preload" href="./assets/monteir-holiday/polar-hero.webp" as="image"><link rel="stylesheet" href="./nexus-singularity.css?v=monteir-2027">
-<link rel="stylesheet" href="./nexus-winter.css?v=2027-gallery3"><link rel="stylesheet" href="./monteir-studio-theme.css?v=polar-1"></head><body class="qn-winter monteir-holiday"><a class="nx-skip" href="#nx-main">К основному содержимому</a><div id="app">
+<link rel="stylesheet" href="./nexus-winter.css?v=2027-gallery3"><link rel="stylesheet" href="./monteir-studio-theme.css?v=polar-layout-2"></head><body class="qn-winter monteir-holiday"><a class="nx-skip" href="#nx-main">К основному содержимому</a><div id="app">
 <svg xmlns="http://www.w3.org/2000/svg" class="nx-symbols" aria-hidden="true"><defs>
 <symbol id="i-polar-m" viewBox="0 0 64 64"><path d="M32 2v10m0 40v10M2 32h10m40 0h10" stroke="currentColor" stroke-width="1.2"/><circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="1" opacity=".58"/><path d="M8 46 21 22l10 12 10-17 15 29-15-9-9 12-10-12z" fill="#b8f1db" fill-opacity=".24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 46 13-9 10-3m1 15-1-15 10-17m0 20 15 9M21 22l1 15" stroke="currentColor" stroke-width="1.15"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M5 5.2l.8 4.1-4 .9m16.4 4.5-4 .9.8 4.2M19 5.2l-.8 4.1 4 .9m-16.4 4.5 4 .9-.8 4.2"/></symbol>
 <symbol id="i-inf" viewBox="0 0 32 20"><path d="M16 10c-3-4-5.3-7-8.5-7a7 7 0 0 0 0 14c3.2 0 5.5-3 8.5-7s5.3-7 8.5-7a7 7 0 0 1 0 14c-3.2 0-5.5-3-8.5-7Z"/></symbol>
@@ -99,22 +99,24 @@
 <button type="button" class="nx-shortcut" data-go="invite">Поделиться студией <span aria-hidden="true">›</span></button>
 <button type="button" class="nx-shortcut" data-go="help">Помощь <span aria-hidden="true">›</span></button>
 <button type="button" class="nx-shortcut" id="mo-login-button" data-go="login">Открыть через Telegram <span aria-hidden="true">›</span></button>
-</div></section><section class="nx-view" id="view-studio" data-view="studio" hidden><header class="mx-header"><div class="nx-brand"><svg class="nx-icon" aria-hidden="true"><use href="#i-polar-m"></use></svg><b>MONTEIR <em>AI</em></b><small>ПОЛЯРНАЯ СТУДИЯ</small></div><div class="mx-header-actions"><button type="button" class="nx-round" data-go="help" aria-label="Помощь">?</button><button type="button" class="nx-round" data-mx-collection="winter" aria-label="Новогодняя подборка">🎁</button><button type="button" class="mx-wallet" data-go="wallet">◇ Баланс</button></div></header>
-<div class="qw-hero">
- <img class="mo-hero-image" src="./assets/monteir-holiday/polar-hero.webp" alt="" width="1120" height="747" fetchpriority="high">
- <div class="qw-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
- <div class="qw-hero-copy"><span>✦ ЗИМНЯЯ КОЛЛЕКЦИЯ</span><h2 tabindex="-1">Зимняя<br>мастерская</h2><p>Преврати идею в кадр или выбери сюжет в галерее.</p><button type="button" class="mo-hero-cta" data-go="image">Создать фото <b aria-hidden="true">→</b></button></div>
+</div></section><section class="nx-view ms-home-grid" id="view-studio" data-view="studio" hidden>
+<header class="ms-topbar"><div class="ms-wordmark"><svg class="nx-icon" aria-hidden="true"><use href="#i-polar-m"></use></svg><span><b>MONTEIR <em>AI</em></b><small>ПОЛЯРНАЯ СТУДИЯ</small></span></div><div class="ms-top-actions"><button type="button" class="nx-round" data-go="help" aria-label="Помощь">?</button><button type="button" class="nx-round" data-go="profile" aria-label="Профиль"><svg class="nx-icon" aria-hidden="true"><use href="#i-user"></use></svg></button></div></header>
+<div class="ms-home-heading"><p><span aria-hidden="true">✦</span> ЗИМНЯЯ СЕРИЯ</p><h2 tabindex="-1">Что создадим?</h2></div>
+<form class="qw-search" id="qw-search-form" role="search"><label for="qw-search" class="qw-sr">Поиск по трендам</label><span aria-hidden="true">⌕</span><input id="qw-search" type="search" enterkeyhint="search" maxlength="60" placeholder="Найти идею или стиль"><button type="submit">Найти</button></form>
+<div class="ms-quick-row" aria-label="Быстрые действия">
+<button type="button" data-go="image"><svg class="nx-icon" aria-hidden="true"><use href="#i-star"></use></svg><span>Создать фото</span></button>
+<button type="button" data-go="gallery"><svg class="nx-icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Шаблоны</span></button>
+<button type="button" data-go="chat"><svg class="nx-icon" aria-hidden="true"><use href="#i-inf"></use></svg><span>ИИ-чат</span></button>
+<button type="button" data-go="projects"><svg class="nx-icon" aria-hidden="true"><use href="#i-case"></use></svg><span>Проекты</span></button>
 </div>
+<button type="button" class="ms-collection-banner" data-mo-open="photo" aria-label="Открыть зимнюю фотоколлекцию">
+<img src="./assets/monteir-holiday/polar-hero.webp" alt="" width="1120" height="747" fetchpriority="high"><span class="ms-collection-copy"><small>ПОЛЯРНАЯ КОЛЛЕКЦИЯ</small><strong>Свет<br>севера</strong><span>К шаблонам →</span></span></button>
 <section class="mo-home-media" aria-labelledby="mo-home-media-title">
  <header><div><small>ПОЛЯРНАЯ КОЛЛЕКЦИЯ</small><h3 id="mo-home-media-title">Шаблоны и стили</h3></div><button type="button" class="mo-home-media-all" data-mo-open="all">Смотреть все →</button></header>
  <p id="mo-home-media-status" class="mx-note" role="status">Загружаем коллекции…</p>
  <div class="mo-home-media-grid" id="mo-home-media-grid"></div>
  <div class="mo-home-media-actions"><button type="button" class="nx-shortcut" data-mo-open="photo">Все фото <span aria-hidden="true">›</span></button><button type="button" class="nx-shortcut" data-mo-open="video">Все видео <span aria-hidden="true">›</span></button></div>
 </section>
-<section class="qw-start" aria-labelledby="qw-start-title"><h3 id="qw-start-title">С чего начнём? <span aria-hidden="true">❅</span></h3><div>
-<button type="button" data-mx-collection="videos"><span>По шаблону</span><i aria-hidden="true">▶</i><strong>Повторить видео</strong><small>Выбери идею и добавь свои фото</small></button>
-<button type="button" data-go="create"><span>Своя идея</span><i aria-hidden="true">✦</i><strong>Создать своё</strong><small>Опиши, что хочешь получить</small></button></div></section>
-<form class="qw-search" id="qw-search-form" role="search"><label for="qw-search" class="qw-sr">Поиск по трендам</label><span aria-hidden="true">⌕</span><input id="qw-search" type="search" enterkeyhint="search" maxlength="60" placeholder="Поиск по трендам"><button type="submit">Найти</button></form>
 <p id="qw-empty" class="qw-empty" hidden>Ничего не нашли. Попробуй другое слово.</p>
 <div id="mx-home-trends" hidden></div><div id="qw-collections"></div>
 <div hidden><div class="qx-deck" id="qx-deck" data-scene="0" aria-label="Режимы творческой студии">
