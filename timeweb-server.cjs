@@ -12,6 +12,7 @@ const monteirChat = require("./api/monteir/chat").create();
 const routes = new Map([
   ["/api/monteir/chat", monteirChat.chat],
   ["/api/monteir/free-image", require("./api/monteir/free-image")],
+  ["/api/monteir/aurora-theme", require("./api/monteir/aurora-theme")],
   ["/api/monteir/health", monteirChat.health],
   ["/api/ai/chat", require("./api/ai/chat")],
   ["/api/ai/health", require("./api/ai/health")],
@@ -30,7 +31,7 @@ const publicRootFiles = new Set([
   "premium-theme.css", "nexus-singularity.css", "nexus-terminal.css",
   "api.js", "app.js", "i18n.js", "nexus-app.js", "nexus-film-home.js",
   "nexus-lab.js", "nexus-reels.js", "nexus-studio.js", "nexus-terminal.js",
-  "nexus-trends.js", "nexus-winter.css", "monteir-gallery.js", "monteir-studio-theme.css", "monteir-ice.css",
+  "nexus-trends.js", "nexus-winter.css", "monteir-gallery.js", "monteir-studio-theme.css", "monteir-ice.css", "monteir-aurora.css", "monteir-aurora.js",
 ]);
 const types = {
   ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".json":"application/json; charset=utf-8",

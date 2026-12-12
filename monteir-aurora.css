@@ -1,0 +1,55 @@
+/* Owner's Aurora preview. All overrides are scoped; without verified permission the old UI is unchanged. */
+body.monteir-aurora{--au-night:#070c1e;--au-white:#f2f7ff;--au-soft:#adbfdf;--au-cyan:#9aecff;--au-edge:#a8dcff48;--au-panel:#142440;--ms-bg:var(--au-night);--ms-surface:#142440;--ms-layer:#20385d;--ms-text:var(--au-white);--ms-muted:var(--au-soft);--ms-gold:var(--au-cyan);--ms-border:var(--au-edge);--ms-ink:#081529;--qw-text:var(--au-white);--qw-dim:var(--au-soft);--qw-gold:var(--au-cyan);--qw-line:var(--au-edge);--line:var(--au-edge);color:var(--au-white);accent-color:#83e5ff;background:#070c1e}
+.monteir-aurora #app{background:radial-gradient(circle,#d2eeff70 0.6px,transparent 1.15px) 7px 22px/49px 67px,radial-gradient(ellipse at 86% 0%,#26498188,transparent 43%),radial-gradient(ellipse at 1% 55%,#2c24833d,transparent 62%),linear-gradient(180deg,#0b142c,#080e21);min-height:100svh}
+.monteir-aurora .nx-main{width:100%;max-width:476px;margin-inline:auto;padding-inline:clamp(12px,4.6vw,19px)}
+.monteir-aurora :is(.nx-subhead h2,.ms-home-heading h2,.mo-home-media h3,.qw-shelf h3,.nx-heading h1,.mx-page h3){color:var(--au-white);font-family:system-ui,-apple-system,sans-serif;letter-spacing:-.044em}
+.monteir-aurora :is(.nx-subhead p,.qw-search input::placeholder,.mx-search input::placeholder,.nx-input::placeholder,.mx-note,.mx-card-txt small,.mo-profile-top p,.nr-privacy){color:var(--au-soft)}
+.monteir-aurora :is(.ms-room-icon,.nx-subhead svg,.mx-kicker,.mo-home-media header small,.nd-label,.ms-step-label span,.ms-wordmark em,.nr-badge){color:var(--au-cyan)}
+.monteir-aurora :is(.nx-media-panel,.nr-panel,.mx-template-card,.mo-media-card,.mx-prompt-card,.mx-row-history,.qx-draft,.ms-screen-intro,.bubble,.setting,.nx-shortcut,.ms-tile,.mo-profile-icon,.nx-media-emblem,.nx-round,.mx-wallet,.mx-link,.qw-shelf header button,.mo-home-media-all,.mo-media-filters button,.mx-fave,.mo-media-play,.nr-step,.nr-modes button){border-color:var(--au-edge);background:linear-gradient(150deg,#1d3355,#14233e);color:var(--au-white);box-shadow:none}
+.monteir-aurora :is(.nx-input,.qw-search,.mx-search,.nx-media-form input:not([type=file]),.nx-media-form select,.nx-media-form textarea){background:#111e39;border-color:var(--au-edge);color:var(--au-white)}
+.monteir-aurora :is(.mx-card-txt,.mo-media-card img){background:#142445;color:var(--au-white)}
+.monteir-aurora .mx-card-txt strong{color:var(--au-white)}
+.monteir-aurora :is(.mx-filters,.mo-media-filters,.nr-modes,.nx-media--image) button[aria-pressed=true],.monteir-aurora .nr-step[aria-current=step],.monteir-aurora .mx-fave[aria-pressed=true]{background:#98eaff;color:#081529;border-color:#c8faff;box-shadow:none}
+.monteir-aurora :is(.mx-filters button,.mx-fave,.nx-media--image .nx-shortcut){border:1px solid var(--au-edge);background:#172b4c;color:#dcecff;box-shadow:none}
+.monteir-aurora :is(.nx-studio-action,.nr-confirm,.nx-login-cta){background:linear-gradient(145deg,#c8ffff,#7ce8ff 55%,#5fbefe);color:#061529;border-color:#b3f4ff99;box-shadow:0 0 16px #4cdafa41}
+.monteir-aurora :is(.nx-studio-action,.nr-confirm):disabled{background:#1b3150;color:#aabed8;border-color:#86b0d46b;box-shadow:none}
+.monteir-aurora .nx-tabbar{width:min(100%,476px);border:1px solid #9be2ff55;background:#0d1832ed;box-shadow:0 -10px 40px #071029a0;border-radius:21px 21px 0 0;backdrop-filter:blur(16px)}
+.monteir-aurora .nx-tabbar button{color:#b1c6e7;font-size:clamp(8px,2.1vw,10px);text-transform:none;letter-spacing:0;border-radius:13px}
+.monteir-aurora .nx-tabbar button:is(.active,.is-active,[aria-current=page],[aria-selected=true]){color:var(--au-cyan);background:#24446c9c}
+.monteir-aurora .nx-tabbar .nx-tab-core{background:radial-gradient(circle at 50% 12%,#a7f9ff,#236bc3 68%,#142756);border:1px solid #c2faff;box-shadow:0 0 22px #55cfff75;border-radius:50%}
+.monteir-aurora #view-studio .ms-home-heading{margin:8px 0 2px}
+.monteir-aurora #view-studio .ms-home-heading p{letter-spacing:.18em;color:var(--au-cyan)}
+.monteir-aurora #view-studio .ms-home-heading h2{font-size:clamp(31px,9vw,45px);line-height:1.04;text-wrap:balance;letter-spacing:-.064em}
+.monteir-aurora #view-studio .qw-search{border-radius:16px;min-height:47px}
+.monteir-aurora #view-studio .qw-search button{background:#203c66;color:var(--au-white);border-color:var(--au-edge)}
+.monteir-aurora #view-studio .ms-collection-banner{position:relative;min-height:clamp(232px,65vw,276px);padding:17px;border-radius:26px;border-color:#9de9ff9a;background:#09152d;box-shadow:0 10px 35px #123e8350}
+.monteir-aurora #view-studio .ms-collection-banner img{object-position:58% center}
+.monteir-aurora #view-studio .ms-collection-banner::before{background:linear-gradient(90deg,#050c1fed,#071329aa 36%,transparent 86%)}
+.monteir-aurora #view-studio .ms-collection-copy{width:min(72%,245px);position:relative;z-index:1;gap:8px}
+.monteir-aurora #view-studio .ms-collection-copy small{color:var(--au-cyan);letter-spacing:.16em}
+.monteir-aurora #view-studio .ms-collection-copy strong{font:800 clamp(30px,8.7vw,43px)/1.01 system-ui,-apple-system,sans-serif;letter-spacing:-.055em;color:white;text-wrap:balance}
+.monteir-aurora #view-studio .au-hero-note{margin:0;color:#d8e6ff;font-size:12px;line-height:1.35;max-width:24ch}
+.monteir-aurora #view-studio .ms-collection-copy>span{display:inline-flex;align-items:center;justify-content:center;justify-self:start;border-radius:13px;padding:8px 10px;min-height:36px;background:linear-gradient(145deg,#c8ffff,#7ce8ff,#5fbefe);color:#061529;font-weight:840;box-shadow:0 0 16px #4cdafa42}
+.monteir-aurora #view-studio .ms-quick-row button{min-height:72px;border:1px solid var(--au-edge);border-radius:17px;background:linear-gradient(145deg,#233d64,#13213e);color:#e8f4ff;box-shadow:none}
+.monteir-aurora #view-studio .ms-quick-row svg{color:var(--au-cyan)}
+.monteir-aurora #view-studio #mo-home-media-grid{display:none}
+.monteir-aurora .au-feature-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.monteir-aurora .au-feature-row button{min-width:0;display:grid;overflow:hidden;text-align:left;border:1px solid var(--au-edge);border-radius:15px;background:#142445;color:var(--au-white);padding:0}
+.monteir-aurora .au-feature-row img{display:block;width:100%;aspect-ratio:1/1.05;object-fit:cover}
+.monteir-aurora .au-feature-row b{display:block;font-size:clamp(9px,2.6vw,12px);padding:7px 5px}
+.monteir-aurora :is(.nx-login,.mo-profile-top,.mx-gallery-hero,.mo-create-feature){background:linear-gradient(90deg,#081127ed,#101c4358),url("./assets/monteir-holiday/ice-hero.webp") 62% center/cover;border-color:var(--au-edge)}
+.monteir-aurora :is(.nx-login h3,.mo-profile-top h3,.mo-profile-links h3){color:var(--au-white)}
+.monteir-aurora .nr-hero{min-height:180px;background:linear-gradient(90deg,#081127ed,#101c4358),url("./assets/monteir-holiday/express.webp") center 48%/cover;border-color:var(--au-edge)}
+.monteir-aurora .nr-upload{background:#132440;border-color:#88c7f88e;color:var(--au-cyan)}
+.monteir-aurora .nx-media-emblem{border-color:var(--au-edge);background:radial-gradient(circle,#224989,#0f2040 73%);box-shadow:0 0 18px #57c4ff55}
+.monteir-aurora .ms-generating::before{border-color:#90eaff6c;border-top-color:#c8faff;border-right-color:#64dcff;box-shadow:0 0 29px #57c4ff72,inset 0 0 25px #77d7ff50}
+.monteir-aurora :is(.ms-result-title,.nx-media-result a,.nr-result a){color:var(--au-cyan)}
+.monteir-aurora #nx-splash{background:linear-gradient(180deg,#070e23a0,transparent 24%,#070d21 87%),url("./assets/monteir-holiday/ice-hero.webp") 62% center/cover}
+.monteir-aurora #nx-splash .ms-kicker{color:var(--au-cyan)}
+.monteir-aurora :focus-visible{outline:2px solid #adf1ff;outline-offset:3px}
+
+.monteir-aurora #mo-home-media-status{display:none}
+.monteir-aurora #view-studio .ms-quick-row button:first-child{border-color:var(--au-edge);background:linear-gradient(145deg,#233d64,#13213e);color:#e8f4ff;box-shadow:none}
+.monteir-aurora .nx-tabbar.mx-tabbar{width:min(calc(100% - 14px),476px);background:#0d1832ed;border-color:#9be2ff55;box-shadow:0 -10px 40px #071029a0}
+.monteir-aurora .nx-tabbar.mx-tabbar button[aria-current=page]{color:var(--au-cyan);background:#24446c9c;text-shadow:none}
+.monteir-aurora .nx-tabbar.mx-tabbar button[aria-current=page] svg{color:var(--au-cyan);filter:drop-shadow(0 0 7px #5ecbff6b)}
