@@ -7,9 +7,10 @@ let opener=null;
 const ownerStudio=()=>document.body.classList.contains("monteir-aurora");
 const prefix="/assets/monteir-gallery/";
 const sources=new Set(["matrix","goddess"]);
+const ownPhotos=["express","tree","midnight","letter"].map(id=>({id,source:"monteir",kind:"photo"}));
 let catalogue=null, kind="photo", visible=24, inflight=false;
 const valid=i=>i&&sources.has(i.source)&&/^[1-9]\d{0,7}-[1-9]\d{0,2}$/.test(i.id)&&["photo","video"].includes(i.kind);
-function mediaPath(i,poster=false){return prefix+i.source+"/"+i.id+(poster&&i.kind==="video"?"-poster.webp":i.kind==="video"?".mp4":".webp?v=5");}
+function mediaPath(i,poster=false){if(i.source==="monteir")return "./assets/monteir-holiday/"+i.id+".webp";return prefix+i.source+"/"+i.id+(poster&&i.kind==="video"?"-poster.webp":i.kind==="video"?".mp4":".webp?v=5");}
 function open(i,from){
  opener=from;
  const image=i.kind==="photo";
@@ -45,7 +46,13 @@ function renderHome(){
  homeStatus.textContent=catalogue.filter(i=>i.kind==="photo").length+" фото и "+catalogue.filter(i=>i.kind==="video").length+" видео";
 }
 function render(){
- if(!catalogue||ownerStudio())return;
+ if(ownerStudio()){
+  const cards=kind==="photo"?ownPhotos:[];
+  grid.replaceChildren(...cards.map(makeCard));
+  status.textContent=cards.length?"Авторская подборка MONTEIR":"В этой подборке пока нет видео.";
+  more.hidden=true;return;
+ }
+ if(!catalogue)return;
  renderHome();
  const items=catalogue.filter(i=>i.kind===kind);
  const active=items.slice(0,visible);
@@ -54,7 +61,7 @@ function render(){
  more.hidden=active.length>=items.length;
 }
 async function load(){
- if(ownerStudio())return;
+ if(ownerStudio()){if(!q("view-materials").hidden)render();return;}
  if(catalogue){render();return;}if(inflight)return;
  inflight=true;status.textContent="Загружаем коллекции…";
  try{
@@ -84,6 +91,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  if(dialog.open)dismiss();
  grid.replaceChildren();
  homeGrid.replaceChildren();
+ if(!q("view-materials").hidden)render();
 });
 window.addEventListener("nexus:route",e=>{
  if(dialog.open)dismiss();

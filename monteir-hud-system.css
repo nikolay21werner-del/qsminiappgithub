@@ -1,0 +1,137 @@
+/* Complete MONTEIR HUD system. Scoped to the signed studio, no action or layout changes. */
+body.px-enabled{
+ --hud-fg:#e9f8ff;--hud-sub:#b5cbd7;--hud-cyan:#8beaff;--hud-key:#67d8ef;
+ --hud-edge:#44869d;--hud-faint:#2a5265;--hud-flat:#081923;--hud-dark:#031016;
+ --hud-panel:linear-gradient(151deg,#112a37,#071823 60%,#0a1e2a);
+ --hud-active:linear-gradient(151deg,#216278,#0b3042 75%);
+ --hud-rim:inset 0 1px 0 #c6f7ff27,0 6px 13px #0007;
+ --hud-glow:0 0 9px #57d8f250,inset 0 0 9px #62d8ef24;
+ --au-white:var(--hud-fg);--au-soft:var(--hud-sub);--au-edge:var(--hud-edge);
+ --px-dark:var(--hud-dark);--px-surface:var(--hud-flat);--px-muted:var(--hud-sub);--px-stroke:var(--hud-edge);
+ --nx-accent:var(--hud-cyan);--nx-text:var(--hud-fg);--nx-muted:var(--hud-sub);
+ color-scheme:dark;
+}
+body.px-enabled #app .nx-view{color:var(--hud-fg)}
+/* Surface and frame primitives shared by photo / video / music / tools / account. */
+body.px-enabled #app .nx-view :is(.nx-media-panel,.nr-upload,.mr-model-menu,.mr-model-panel,.nf-lab,.ms-screen-intro,.au-account-facts,.au-winter-panel,.au-local-panel,.mp-card,.px-astro-card,.px-astro-cover,.mxp-intro,.mxp-preview,.mxp-vault-row,.qx-project-intro,.au-workspace-details,.nr-result) {
+ color:var(--hud-fg);
+ border-color:var(--hud-edge);
+ border-radius:11px;
+ background-color:var(--hud-flat);
+}
+body.px-enabled #app .nx-view :is(.nx-media-panel,.mr-model-menu,.mr-model-panel,.nf-lab,.au-winter-panel,.au-local-panel,.px-astro-card,.qx-project-intro,.au-workspace-details):not(.mo-profile-top) {
+ background:linear-gradient(100deg,#74e2f45d,#82dcf30b 74%,transparent) 0 0/100% 1px no-repeat,var(--hud-panel);
+ box-shadow:var(--hud-rim);
+}
+body.px-enabled #app .nx-view .ms-screen-intro{
+ background:url('./assets/monteir-hud/field.svg') right center/auto 144% no-repeat,var(--hud-panel);
+ border-color:#4b9db6;
+ box-shadow:var(--hud-rim);
+}
+body.px-enabled #app .nx-view .ms-screen-intro>.nx-icon{color:var(--hud-cyan);filter:drop-shadow(0 0 5px #5feaff68)}
+body.px-enabled #app .nx-view :is(.ms-screen-intro small,.mxp-intro small,.mp-kicker,.mp-count,.mr-kicker){color:#a6eafa}
+body.px-enabled #app .nx-view :is(.nx-note,.mx-note,.au-local-note,.au-local-lock,.px-muted,.mr-plain-note){color:var(--hud-sub)}
+body.px-enabled #app .nx-view :is(.mxp-intro,.px-astro-cover){
+ background:url('./assets/monteir-hud/field.svg') right center/auto 135% no-repeat,var(--hud-panel);
+ box-shadow:var(--hud-rim);
+}
+/* Forms retain their exact controls and file inputs. */
+body.px-enabled #app .nx-view :is(.nx-input,input[type="search"],textarea,input[type="text"],input[type="number"],select){
+ color:var(--hud-fg);border-color:#4b91a8;
+ accent-color:var(--hud-cyan);
+}
+body.px-enabled #app .nx-view :is(.nx-input,textarea,input[type="text"],input[type="number"],select){
+ background:linear-gradient(180deg,#06131c,#0d2533);
+ border-radius:8px;
+ box-shadow:inset 0 1px 5px #0008;
+}
+body.px-enabled #app .nx-view :is(input,textarea)::placeholder{color:#9cb7c6;opacity:1}
+body.px-enabled #app .nx-view :is(input,textarea,select,button):focus-visible{
+ outline:2px solid #9af4ff;outline-offset:2px;
+}
+body.px-enabled #app .nx-view input[type="range"]{accent-color:#66dff4}
+body.px-enabled #app .nx-view .nr-upload{
+ border-color:#64bdd3;background:radial-gradient(ellipse at 87% -27%,#1d6b8950,transparent 58%),linear-gradient(154deg,#102a37,#06151f);
+ box-shadow:inset 0 0 18px #3ab4d223;
+}
+body.px-enabled #app .nx-view .nr-upload :is(strong,b,.nx-icon){color:#b4f4ff}
+body.px-enabled #app .nx-view .nr-upload small{color:#b4c8d3}
+body.px-enabled #app .nx-view .mr-model-menu summary{
+ color:#d5f7ff;background:#0e2836;border-radius:8px;border-color:#509eb6;
+}
+body.px-enabled #app .nx-view :is(.nx-shortcut,.mr-tool,.mp-tool,.nx-row,.ms-tile,.mp-model-option,.mp-flow-tiers button,.au-local-pills button,.mx-filters button,.mxp-tile,.px-card,.px-btn,.px-chip,.nx-round){
+ color:var(--hud-fg);
+ border-color:#477f93;
+}
+body.px-enabled #app .nx-view :is(.nx-shortcut,.mp-tool,.ms-tile,.mp-model-option,.mp-flow-tiers button,.au-local-pills button,.mx-filters button,.mxp-tile,.px-card,.px-btn,.px-chip):not([aria-pressed=true]){
+ background-color:#0d2431;border-radius:8px;
+}
+body.px-enabled #app .nx-view :is(.nx-shortcut,.mp-tool,.ms-tile,.mp-flow-tiers button,.au-local-pills button,.mx-filters button,.px-card,.px-btn,.px-chip):not([aria-pressed=true]):not(:disabled){
+ background-image:linear-gradient(150deg,#14313f,#08151f);
+}
+body.px-enabled #app .nx-view :is(.nx-shortcut,.nx-round,.mx-filters button,.mp-flow-tiers button,.px-btn,.px-chip)[aria-pressed=true]{
+ color:#dcfbff;border-color:#7ce6f6;background:var(--hud-active);box-shadow:var(--hud-glow)
+}
+body.px-enabled #app .nx-view :is(.nx-studio-action,.mp-primary,.px-gold,.nr-confirm,.nx-enter){
+ border:1px solid #8eebff;
+ border-radius:9px;color:#edfcff;background:var(--hud-active);
+ box-shadow:var(--hud-glow);
+}
+body.px-enabled #app .nx-view :is(button,input,select,textarea):disabled{
+ background-color:#14252e;color:#a6becb;border-color:#4b6572;box-shadow:none;
+}
+body.px-enabled #app .nx-view :is(.nx-studio-action,.mp-primary,.px-gold,.nr-confirm,.nx-enter):disabled{
+ background:linear-gradient(151deg,#1d3540,#11232e);border-color:#496b7b;color:#b1c7d3;opacity:1;
+}
+@media (hover:hover){
+ body.px-enabled #app .nx-view :is(.nx-studio-action,.mp-primary,.px-gold,.nr-confirm,.nx-shortcut):hover:not(:disabled){border-color:#abf4ff;box-shadow:0 0 12px #63e7fc62}
+}
+body.px-enabled #app .nx-view :is(.mp-tool-icon,.px-symbol,.mxp-tile small,.px-astro-row b,.mr-create-query::placeholder){color:#96e9fa}
+body.px-enabled #app .nx-view :is(.nr-result img,.nr-result video,.mxp-cover,.mxp-preview img,.mo-media-card,.mxp-tile){border-color:#4d9db4}
+body.px-enabled #app .nx-view .mo-media-card{box-shadow:var(--hud-rim)}
+body.px-enabled #app .nx-view .mxp-vault-row{border:1px solid #3e7d93}
+body.px-enabled #app .nx-view details[open]>.nx-media-panel{border-color:#5a9daf}
+/* Dialogs use the same material; only modal CSS changes, no focus/close behavior. */
+body.px-enabled #mo-media-dialog[open]{
+ color:var(--hud-fg);background:var(--hud-panel);
+ border:1px solid #6ccada;border-radius:12px;
+ box-shadow:var(--hud-glow),0 25px 85px #000c;
+}
+body.px-enabled #mo-media-dialog::backdrop{background:#010a12c9;backdrop-filter:blur(4px)}
+body.px-enabled #mo-media-dialog :is(.mo-media-view-head,.nx-round){
+ border-color:#5cbed6;color:var(--hud-fg);background:#0d2635;
+}
+body.px-enabled dialog.mo-cinematic-intro[open]{
+ background:radial-gradient(ellipse at 50% 43%,#164358 0%,#061a28 53%,#030a13 83%);
+}
+body.px-enabled .mo-cinematic-halo{
+ background:url('./assets/monteir-hud/field.svg') center 43%/min(100%,520px) auto no-repeat,radial-gradient(ellipse at 49% 44%,#3dcffc39,transparent 69%);
+}
+body.px-enabled .mo-cinematic-word em,body.px-enabled .mo-cinematic-pct{color:#94efff}
+body.px-enabled .mo-cinematic-rule{background:#78dff0;box-shadow:0 0 9px #50dfff}
+body.px-enabled .mo-cinematic-skip{border-color:#6dd9ef;background:#0d2b37;color:#effcfe}
+body.px-enabled .mo-cinematic-progress::-webkit-progress-value{background:linear-gradient(90deg,#2c8a9e,#9befff)}
+body.px-enabled .mo-cinematic-progress::-webkit-progress-bar{background:#173e4d}
+body.px-enabled .mo-cinematic-progress::-moz-progress-bar{background:linear-gradient(90deg,#2c8a9e,#9befff)}
+body.px-enabled .mo-cinematic-orbit{border-color:#55bac77a;box-shadow:0 0 19px #48cfff36}
+@media (forced-colors:active){
+ body.px-enabled #app .nx-view :is(button,input,select,textarea):focus-visible{outline:2px solid Highlight}
+}
+body.px-enabled #app .nx-view :is(.settings,.setting,.nf-portrait-only,.nf-ref-only) {
+ color:var(--hud-fg);border-color:#46879e;
+}
+body.px-enabled #app .nx-view .settings{
+ background:linear-gradient(100deg,#74e2f45d,#82dcf30b 74%,transparent) 0 0/100% 1px no-repeat,var(--hud-panel);
+ border:1px solid var(--hud-edge);border-radius:11px;box-shadow:var(--hud-rim);
+}
+body.px-enabled #app .nx-view .settings #save-memory,
+body.px-enabled #app .nx-view input[type=file]::file-selector-button{
+ background:var(--hud-active);color:var(--hud-fg);border:1px solid #6abace;border-radius:7px;
+}
+body.px-enabled #app .nx-view input[type=file]::file-selector-button{padding:5px 8px;margin-inline-end:7px}
+body.px-enabled #app .nx-view .settings .switch{accent-color:var(--hud-cyan)}
+/* Only the authenticated owner's original preview set appears in this screen. */
+body.px-enabled #app #view-materials .mo-media-filters{display:flex!important}
+body.px-enabled #app #view-materials #mo-media-status:not([hidden]){display:block!important}
+body.px-enabled #app #view-materials #mo-media-grid{display:grid!important}
+body.px-enabled #app #view-materials #mo-media-grid .mo-media-card{display:block}

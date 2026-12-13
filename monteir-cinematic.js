@@ -1,6 +1,6 @@
 (()=>{
 "use strict";
-const launchArt="./assets/monteir-premium-pro/cinematic-m.webp";
+const launchArt="./assets/monteir-aperture/reactor.webp";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const seen="monteir-cinematic-v2";
 const SCENE_MS=7000;
@@ -9,8 +9,8 @@ const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return 
 const home=()=>document.getElementById("view-studio");
 function prepareHome(){
  const urls=[...new Set([
-  "./assets/monteir-premium-pro/winter.svg",
-  "./assets/monteir-premium-pro/signature.svg",
+  "./assets/monteir-hud/field.svg",
+  "./assets/monteir-aperture/emblem.svg",
   ...[...home().querySelectorAll(".mr-feed img")].map(img=>img.getAttribute("src")).filter(Boolean),
  ])];
  return urls.map(src=>()=>{
