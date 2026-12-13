@@ -1,6 +1,6 @@
 (()=>{
 "use strict";
-const launchArt="./assets/monteir-aperture/reactor.webp";
+const launchArt="./assets/monteir-forge/portal.webp";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const seen="monteir-cinematic-v2";
 const SCENE_MS=7000;

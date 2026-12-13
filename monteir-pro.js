@@ -68,7 +68,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const head=navigatorBar();
  const carousel=el("section","mp-carousel");carousel.setAttribute("aria-label","Баннеры MONTEIR");carousel.setAttribute("aria-roledescription","карусель");
  const slides=[
-  {id:"pro",art:"./assets/monteir-aperture/reactor.webp",caption:"ТВОРЧЕСКАЯ СТУДИЯ",title:"MONTEIR",accent:"AI",cta:"Открыть студию",open:()=>showCreate()},
+  {id:"pro",art:"./assets/monteir-forge/portal.webp",caption:"ТВОРЧЕСКАЯ СТУДИЯ",title:"MONTEIR",accent:"AI",cta:"Открыть студию",open:()=>showCreate()},
   {id:"winter",art:"./assets/monteir-holiday/winter-tree.svg",caption:"ЗИМНЯЯ АКЦИЯ",title:"Наряди ёлку",accent:"MONTEIR",cta:"Участвовать",open:()=>nav("winter-event")},
   {id:"wheel",art:"./assets/monteir-pro/monteir-wheel.svg",caption:"КОЛЕСО ФОРТУНЫ",title:"Колесо",accent:"фортуны",cta:"Подробнее",open:()=>nav("studio-wheel")},
  ];
@@ -189,7 +189,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
   for(const [id,title,desc,,,open] of pair.filter(p=>matches(p[1],p[2]))){
    const b=button("","mr-create-tile",()=>visit(id,open));b.dataset.entry=id;
    const picture=el("img","mr-card-visual"),copy=el("span","mr-card-copy"), arrow=svg("arrow");
-   picture.src="./assets/monteir-studio-cards/"+id+".svg";picture.alt="";picture.decoding="async";
+   picture.src="./assets/monteir-forge/"+id+".webp";picture.alt="";picture.decoding="async";
    arrow.classList.add("mr-card-arrow");arrow.setAttribute("aria-hidden","true");
    copy.append(el("strong","",title),el("small","",desc));b.append(picture,arrow,copy);grid.append(b);
   }

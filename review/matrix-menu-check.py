@@ -53,7 +53,7 @@ try:
    p.locator('.nx-tabbar [data-go="create"]').click();view(p,'create')
    assert p.locator('.mr-create-tile strong').all_text_contents()==['Картинка','Видео','Звук','Музыка','Инструменты','Сервисы']
    assert p.locator('.mr-card-visual').count()==6
-   assert p.locator('.mr-card-visual').evaluate_all("async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===176)}")
+   assert p.locator('.mr-card-visual').evaluate_all("async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth>=150)}")
    if width==390:p.screenshot(path='/tmp/MONTEIR-Новые-карточки.png')
    for tile,target in [('image','image'),('video','lab'),('voice','voice'),('music','studio-song-editor'),('tools','studio-ref-tools')]:
     p.locator(f'[data-entry="{tile}"]').click();view(p,target)

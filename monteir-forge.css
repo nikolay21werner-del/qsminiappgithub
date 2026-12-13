@@ -1,0 +1,81 @@
+/* Forge direction: bright light in the real objects and the current controls only. */
+body.px-enabled #app {
+ background:radial-gradient(ellipse at 63% 3%,#11273580,transparent 58%),linear-gradient(180deg,#040b10,#06131a 45%,#02070b)!important;
+}
+body.px-enabled #app::before{opacity:.33}
+body.px-enabled #app :is(.mr-top,.nx-subhead,.mr-search,.mr-create-query,.mr-tool,.mr-tile,.mp-flow-paths .mp-flow-path,.mr-promos button){
+ border-color:#426775;box-shadow:inset 0 1px 0 #c6f7ff18,0 5px 12px #0008;
+}
+body.px-enabled #app .mp-flow-paths [data-path=repeat]{
+ border-color:#508294;background:linear-gradient(155deg,#133140,#0a1823 79%);
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro]{
+ min-height:clamp(298px,91vw,362px);
+ border-color:#426878;
+ background:radial-gradient(ellipse at 60% 51%,#145b756e,#071823 51%,#020910 94%);
+ box-shadow:inset 0 1px 0 #d9fbff20,0 10px 24px #0009;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro]::before{
+ background:url('./assets/monteir-hud/field.svg') center 53%/100% 100% no-repeat;
+ opacity:.30;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro]::after{
+ opacity:.45;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro]>.mp-art{
+ top:0%;left:5%;right:auto;width:92%;height:86%;
+ filter:drop-shadow(0 11px 8px #000f) drop-shadow(0 0 9px #0f9fcd35);
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro] .mp-hero-copy{
+ background:linear-gradient(0deg,#030b13 0%,#030b13f3 67%,transparent 100%);
+ padding:17px 12px 12px;box-shadow:0 1px 0 #0009;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro] .mp-kicker{
+ top:12px;left:12px;background:#061521df;border-color:#416879;
+ font-size:clamp(8px,2.4vw,10px);
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro] .mp-primary{
+ background:linear-gradient(155deg,#124765,#071f30);
+ border-color:#7beaff;color:#e3fbff;box-shadow:inset 0 1px 0 #9bf4ff84,0 0 10px #50d5ff43;
+}
+body.px-enabled #app #view-create .mr-create-tile {
+ min-height:clamp(126px,35.8vw,171px);
+ border-color:#3e6577;
+ background:linear-gradient(155deg,#101f2a,#07151f);
+ box-shadow:inset 0 1px 0 #9bcce627,0 5px 13px #000a;
+}
+body.px-enabled #app #view-create .mr-create-tile::before{
+ z-index:-1;background:radial-gradient(ellipse at 64% 35%,#1d6b87ac,#102836 53%,transparent 80%);
+}
+body.px-enabled #app #view-create .mr-create-tile::after{
+ z-index:-1;inset:auto 0 0;height:39%;opacity:1;
+ background:linear-gradient(180deg,transparent 0%,#06131df0 34%,#06131d 100%);
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-visual{
+ width:91%;height:72%;right:2px;top:3px;object-fit:contain;object-position:55% 40%;
+ filter:drop-shadow(0 6px 6px #000c);
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-arrow{
+ color:#9cc0cf;border-color:#365b6b;background:#05121c;
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-copy strong{
+ font-size:clamp(14px,4.35vw,19px);font-weight:770;
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-copy small{
+ color:#c6d6de;font-size:clamp(10px,2.83vw,12px);line-height:1.22;
+}
+body.px-enabled #app :is(.nx-tabbar.mx-tabbar,.nx-tabbar.mx-tabbar button:not([aria-current=page]),.nx-tabbar.mx-tabbar .nx-tab-core:not([aria-current=page])){
+ border-color:#426f83!important;
+}
+body.px-enabled #app .nx-tabbar.mx-tabbar .nx-tab-core:not([aria-current=page]){
+ background:linear-gradient(150deg,#143447,#081924)!important;box-shadow:inset 0 1px 0 #8accdf62;
+}
+body.px-enabled #app .nx-tabbar.mx-tabbar .nx-tab-core:not([aria-current=page]) img{
+ filter:none!important;
+}
+@media (hover:hover){
+ body.px-enabled #app #view-create .mr-create-tile:hover{border-color:#81e7fb}
+}
+body.px-enabled #app #view-create .mr-create-tile:focus-visible{
+ outline-color:#a9efff;border-color:#81e7fb;
+}
