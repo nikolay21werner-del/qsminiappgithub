@@ -68,7 +68,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const head=navigatorBar();
  const carousel=el("section","mp-carousel");carousel.setAttribute("aria-label","Баннеры MONTEIR");carousel.setAttribute("aria-roledescription","карусель");
  const slides=[
-  {id:"pro",art:"./assets/monteir-forge/portal.webp",caption:"ТВОРЧЕСКАЯ СТУДИЯ",title:"MONTEIR",accent:"AI",cta:"Открыть студию",open:()=>showCreate()},
+  {id:"pro",art:"./assets/monteir-prism/winter-ribbon.webp",caption:"ЗИМНЯЯ СТУДИЯ",title:"Новый год",accent:"в MONTEIR",cta:"Открыть студию",open:()=>showCreate()},
   {id:"winter",art:"./assets/monteir-holiday/winter-tree.svg",caption:"ЗИМНЯЯ АКЦИЯ",title:"Наряди ёлку",accent:"MONTEIR",cta:"Участвовать",open:()=>nav("winter-event")},
   {id:"wheel",art:"./assets/monteir-pro/monteir-wheel.svg",caption:"КОЛЕСО ФОРТУНЫ",title:"Колесо",accent:"фортуны",cta:"Подробнее",open:()=>nav("studio-wheel")},
  ];
@@ -189,7 +189,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
   for(const [id,title,desc,,,open] of pair.filter(p=>matches(p[1],p[2]))){
    const b=button("","mr-create-tile",()=>visit(id,open));b.dataset.entry=id;
    const picture=el("img","mr-card-visual"),copy=el("span","mr-card-copy"), arrow=svg("arrow");
-   picture.src="./assets/monteir-forge/"+id+".webp";picture.alt="";picture.decoding="async";
+   picture.src="./assets/monteir-prism/"+id+".webp";picture.alt="";picture.decoding="async";
    arrow.classList.add("mr-card-arrow");arrow.setAttribute("aria-hidden","true");
    copy.append(el("strong","",title),el("small","",desc));b.append(picture,arrow,copy);grid.append(b);
   }
@@ -256,7 +256,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  photoForm?.insertBefore(picTools,q('label[for="nx-image-prompt"]'));
  const photoReference=q('#view-image [data-photo-mode="reference"]');
  photoReference?.addEventListener("click",e=>{e.stopImmediatePropagation();openLab("portrait")},true);
- const mainCenter=q(".nx-tab-core");const navMark=el("img","mp-art");navMark.src="./assets/monteir-aperture/emblem.svg";navMark.alt="";q("svg",mainCenter)?.replaceWith(navMark);
+ const mainCenter=q(".nx-tab-core");const navMark=el("img","mp-art");navMark.src="./assets/monteir-prism/emblem.svg";navMark.alt="";q("svg",mainCenter)?.replaceWith(navMark);
  mainCenter.setAttribute("aria-label","Создать");
  q('.nx-tabbar [data-go="gallery"] span').textContent="Лента";
  q('.nx-tabbar [data-go="chat"] span').textContent="ИИ Чат";
