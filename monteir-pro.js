@@ -68,9 +68,9 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const head=navigatorBar();
  const carousel=el("section","mp-carousel");carousel.setAttribute("aria-label","Баннеры MONTEIR");carousel.setAttribute("aria-roledescription","карусель");
  const slides=[
+  {id:"pro",art:"./assets/monteir-aperture/reactor.webp",caption:"ТВОРЧЕСКАЯ СТУДИЯ",title:"MONTEIR",accent:"AI",cta:"Открыть студию",open:()=>showCreate()},
   {id:"winter",art:"./assets/monteir-holiday/winter-tree.svg",caption:"ЗИМНЯЯ АКЦИЯ",title:"Наряди ёлку",accent:"MONTEIR",cta:"Участвовать",open:()=>nav("winter-event")},
   {id:"wheel",art:"./assets/monteir-pro/monteir-wheel.svg",caption:"КОЛЕСО ФОРТУНЫ",title:"Колесо",accent:"фортуны",cta:"Подробнее",open:()=>nav("studio-wheel")},
-  {id:"pro",art:"./assets/monteir-pro/suite.svg",caption:"MONTEIR AI",title:"Создавай",accent:"в студии",cta:"Открыть студию",open:()=>showCreate()},
  ];
  const deck=el("div","mp-carousel-deck"), controls=el("div","mp-carousel-controls"), pager=el("div","mp-carousel-dots");
  const readout=el("span","mp-carousel-count");readout.setAttribute("aria-live","polite");
@@ -256,7 +256,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  photoForm?.insertBefore(picTools,q('label[for="nx-image-prompt"]'));
  const photoReference=q('#view-image [data-photo-mode="reference"]');
  photoReference?.addEventListener("click",e=>{e.stopImmediatePropagation();openLab("portrait")},true);
- const mainCenter=q(".nx-tab-core");q("svg",mainCenter)?.replaceWith(art("mark"));
+ const mainCenter=q(".nx-tab-core");const navMark=el("img","mp-art");navMark.src="./assets/monteir-aperture/emblem.svg";navMark.alt="";q("svg",mainCenter)?.replaceWith(navMark);
  mainCenter.setAttribute("aria-label","Создать");
  q('.nx-tabbar [data-go="gallery"] span').textContent="Лента";
  q('.nx-tabbar [data-go="chat"] span').textContent="ИИ Чат";
