@@ -62,7 +62,7 @@ function catalog(){
  }
  for(const category of ["Все","Зима","Кино","Портреты"]){
   const b=btn(category,()=>{filter=category;for(const x of group.children)x.setAttribute("aria-pressed",String(x===b));render()});
-  b.setAttribute("aria-pressed",String(category===filter));group.append(b);
+  b.setAttribute("aria-pressed",String(category===filter));b.dataset.presetCategory=category;group.append(b);
  }
  search.addEventListener("input",render);
  root.replaceChildren(hero,search,group,grid,empty,btn("Мои референсы",()=>nav("studio-references")));render();
@@ -147,6 +147,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const uid=window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
  if(!Number.isSafeInteger(uid)||!q("mxp-catalog"))return;
  vault=store(uid);catalog();
+ window.MonteirPresets=Object.freeze({list:()=>presets.map(({id,title,cat})=>({id,title,cat})),select:id=>{const p=presets.find(x=>x.id===id);if(p)show(p)},catalog:cat=>{q("mxp-catalog").querySelector("input").value="";[...q("mxp-catalog").querySelectorAll("[data-preset-category]")].find(b=>b.dataset.presetCategory===(cat||"Все"))?.click();nav("studio-presets")}});
  const profile=q("view-profile");
  const b=btn("Мои референсы",()=>nav("studio-references"),"nx-shortcut mxp-profile");profile?.querySelector(".nx-subhead")?.after(b);
  window.addEventListener("nexus:route",e=>{if(e.detail==="studio-references")void renderVault()});
