@@ -8,9 +8,12 @@ const navEntry=performance.getEntriesByType("navigation")[0];
 const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n};
 const home=()=>document.getElementById("view-studio");
 function prepareHome(){
- const urls=[...new Set([
-  "./assets/monteir-prism/winter-ribbon.webp",
-  "./assets/monteir-prism/emblem.svg",
+ const landing=home().querySelector(".ml-landing");
+ const urls=[...new Set(landing?[
+  matchMedia("(min-width:860px)").matches?"./assets/monteir-landing/hero-wide.webp":"./assets/monteir-prism/winter-ribbon.webp",
+  "./assets/monteir-prism/emblem.svg"
+ ]:[
+  "./assets/monteir-prism/winter-ribbon.webp", "./assets/monteir-prism/emblem.svg",
   ...[...home().querySelectorAll(".mr-feed img")].map(img=>img.getAttribute("src")).filter(Boolean),
  ])];
  return urls.map(src=>()=>{
