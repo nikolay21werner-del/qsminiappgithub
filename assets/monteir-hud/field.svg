@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="340" viewBox="0 0 440 340" fill="none">
+<defs>
+ <linearGradient id="frame" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#7cdff6" stop-opacity=".85"/><stop offset="1" stop-color="#2e6078" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#1fa1ca" stop-opacity=".37"/><stop offset="1" stop-color="#1b5b79" stop-opacity="0"/></radialGradient>
+ <pattern id="cells" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M.5 0v14M0 .5h14" stroke="#52b2ce" stroke-opacity=".15" stroke-width=".5"/></pattern>
+</defs>
+<ellipse cx="227" cy="145" rx="211" ry="129" fill="url(#halo)"/>
+<path d="M12 32h416v254H12z" fill="url(#cells)" opacity=".55"/>
+<g stroke="url(#frame)" stroke-width=".85">
+ <path d="M13 68h59l10 10v50l-8 8H13zM18 146h40v45H18zM18 204h63l9 9v43H18z"/>
+ <path d="M355 55h60l11 11v48h-71zM373 129h49v55h-49zM362 196h60v54l-9 9h-51z"/>
+ <path d="M89 78h17l14 14m-30 139h24l12 12m227-149h-20l-12 12m40 128h-21l-10 10M18 56h92m171 221h128"/>
+ <path d="M102 154h30M320 154h32M220 26v28m0 226v34"/>
+ <path d="M13 14h27m-27 0v23m414 320h-24m24 0v-24M13 322h23m-23 0v-23m414-277h-24m24 0v23" stroke="#a2e8fc" stroke-opacity=".6"/>
+ <path d="M4 292h101l16-10h195l16 10h104M12 313h96l13-10h206l12 10h96"/>
+</g>
+<g stroke="#48d6fa" stroke-width=".8" opacity=".58">
+ <path d="M25 117h44m-43-4v-5m6 5v-15m6 15v-9m6 9v-16m6 16v-24m6 24v-17m6 17v-21m6 21v-13"/>
+ <circle cx="38" cy="166" r="13"/><circle cx="38" cy="166" r="8" stroke-dasharray="3 4"/>
+ <path d="M28 220h32m-32 6h21m-21 6h37m-37 6h24"/>
+ <path d="M363 94h54m-53-4 9-7 6 6 9-12 8 10 5-6 7 11 8-7"/>
+ <path d="M382 170h33m-31-5v-7m6 7v-14m6 14v-12m6 12v-18m6 18v-24m6 24v-13"/>
+ <circle cx="392" cy="225" r="14"/><circle cx="392" cy="225" r="10"/><path d="M392 208v34m-17-17h34"/>
+ <ellipse cx="224" cy="269" rx="99" ry="22"/><ellipse cx="224" cy="269" rx="120" ry="29" opacity=".37"/>
+</g>
+<g fill="#79e5ff">
+ <circle cx="99" cy="136" r="1.5"/><circle cx="343" cy="118" r="1.5"/><circle cx="335" cy="242" r="1.4"/>
+ <path d="M139 313h60v2h-60zM244 313h59v2h-59z" opacity=".58"/>
+</g>
+</svg>
