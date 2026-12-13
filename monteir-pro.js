@@ -69,8 +69,8 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const carousel=el("section","mp-carousel");carousel.setAttribute("aria-label","Баннеры MONTEIR");carousel.setAttribute("aria-roledescription","карусель");
  const slides=[
   {id:"pro",art:"./assets/monteir-prism/winter-ribbon.webp",caption:"ЗИМНЯЯ СТУДИЯ",title:"Новый год",accent:"в MONTEIR",cta:"Открыть студию",open:()=>showCreate()},
-  {id:"winter",art:"./assets/monteir-holiday/winter-tree.svg",caption:"ЗИМНЯЯ АКЦИЯ",title:"Наряди ёлку",accent:"MONTEIR",cta:"Участвовать",open:()=>nav("winter-event")},
-  {id:"wheel",art:"./assets/monteir-pro/monteir-wheel.svg",caption:"КОЛЕСО ФОРТУНЫ",title:"Колесо",accent:"фортуны",cta:"Подробнее",open:()=>nav("studio-wheel")},
+  {id:"winter",art:"./assets/monteir-editorial/tree.webp",caption:"ЗИМНЯЯ АКЦИЯ",title:"Наряди ёлку",accent:"MONTEIR",cta:"Участвовать",open:()=>nav("winter-event")},
+  {id:"wheel",art:"./assets/monteir-editorial/wheel.webp",caption:"КОЛЕСО ФОРТУНЫ",title:"Колесо",accent:"фортуны",cta:"Подробнее",open:()=>nav("studio-wheel")},
  ];
  const deck=el("div","mp-carousel-deck"), controls=el("div","mp-carousel-controls"), pager=el("div","mp-carousel-dots");
  const readout=el("span","mp-carousel-count");readout.setAttribute("aria-live","polite");
@@ -222,7 +222,8 @@ window.addEventListener("monteir:aurora-ready",()=>{
  }
  mountOptions("mr-tools",groups.find(g=>g.id==="tools"));
  mountOptions("mr-services",groups.find(g=>g.id==="services"));
- const wheel=q("#mr-wheel"), wheelArt=art("monteir-wheel");
+ const wheel=q("#mr-wheel"), wheelArt=el("img","mp-art");
+ wheelArt.src="./assets/monteir-editorial/wheel.webp";wheelArt.alt="";wheelArt.decoding="async";
  wheelArt.classList.add("mr-wheel-art");wheel.prepend(wheelArt);
  const repeat=q("#mr-repeat-video");
  const videoSamples=[

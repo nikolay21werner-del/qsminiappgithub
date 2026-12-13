@@ -50,8 +50,11 @@ try:
     if route=='create':expect(p.locator('.mr-card-visual')).to_have_count(6)
     if width==390 and os.environ.get('MONTEIR_CAPTURE'):p.screenshot(path=f'/tmp/ap-screen/{i:02} MONTEIR - {title}.png',animations='disabled')
    p.locator('.nx-tabbar [data-go="studio"]').click()
-   p.get_by_role('button',name='Следующий баннер').click();expect(visible).to_have_attribute('data-slide','winter')
-   p.get_by_role('button',name='Следующий баннер').click();expect(visible).to_have_attribute('data-slide','wheel')
+   for key,title in [('winter','Ёлка'),('wheel','Колесо')]:
+    p.get_by_role('button',name='Следующий баннер').click();expect(visible).to_have_attribute('data-slide',key)
+    assert visible.locator('img').evaluate('async img=>{await img.decode();return img.naturalWidth>300}')
+    if width==390 and os.environ.get('MONTEIR_CAPTURE'):
+     p.locator('.mp-carousel').screenshot(path=f'/tmp/ap-screen/Баннер — {title}.png',animations='disabled')
    p.get_by_role('button',name='Следующий баннер').click();expect(visible).to_have_attribute('data-slide','pro')
    p.get_by_role('button',name='Открыть студию',exact=True).click();view(p,'create')
    print(width,'all five routes and 3 banners',flush=True)
