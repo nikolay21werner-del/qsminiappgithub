@@ -16,7 +16,7 @@ def context(browser,uid,width,*,route="studio",motion="no-preference",record=Fal
   c.add_init_script("""(() => {
     const orig=HTMLImageElement.prototype.decode;
     HTMLImageElement.prototype.decode=function(){
-     const delay=this.src.includes('winter.svg')?1400:this.src.includes('signature.svg')?500:0;
+     const delay=this.src.includes('monteir-hud/field.svg')?1400:this.src.includes('monteir-aperture/emblem.svg')?500:0;
      return orig.call(this).then(()=>delay?new Promise(r=>setTimeout(r,delay)):undefined);
     }
   })()""")
