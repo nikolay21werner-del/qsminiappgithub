@@ -90,7 +90,7 @@ try:
   p.goto(BASE+'/',wait_until='domcontentloaded')
   expect(p.locator('dialog.mo-cinematic-intro')).to_be_visible()
   expect(p.locator('.mo-cinematic-pct')).to_have_text('100%')
-  p.wait_for_function("getComputedStyle(document.querySelector('.mo-cinematic-m')).opacity==='1'")
+  expect(p.locator(".mo-cinematic-m")).to_have_css("opacity","1",timeout=2500)
   # Do not finish animations when taking this screenshot: the 7s exit has an opacity:0 end state.
   p.screenshot(path=str(out/f'{len(notes)+1:02d}.png'));notes.append('Заставка и загрузка')
   p.get_by_role('button',name='Пропустить').click()
