@@ -1,0 +1,83 @@
+/* CRYSTAL: exact visual ingredients of the winter brief; existing layout and routes. */
+body.px-enabled{
+ --crystal-border:#e1c4f18c;
+ --crystal-text:#fff6ff;
+ --crystal-apricot:#ffd3ae;
+ --crystal-tint:#e7b6ff;
+ --crystal-glass:radial-gradient(ellipse at 2% 110%,#ffb57635 0%,transparent 55%),radial-gradient(ellipse at 91% -14%,#8d7ce34c,transparent 58%),linear-gradient(148deg,#3b2b48,#2b2443 58%,#29223a);
+ --crystal-depth:inset 0 1px 0 #f8e9ff45,inset 0 -12px 28px #20112d36,0 6px 21px #12091e85;
+ --hud-fg:var(--crystal-text);--pris-ink:var(--crystal-text);--hud-edge:#b998cb;--hud-panel:var(--crystal-glass);
+}
+body.px-enabled #app{
+ background:
+ radial-gradient(ellipse at 83% 0%,#8c5c936e,transparent 42%),
+ radial-gradient(ellipse at 0% 40%,#4b35847f,transparent 50%),
+ radial-gradient(ellipse at 91% 100%,#6a32436e,transparent 56%),
+ linear-gradient(172deg,#242047,#171426 56%,#19142b)!important;
+}
+body.px-enabled #app :is(.mr-top,.nx-subhead){
+ background:linear-gradient(101deg,#51446d83,#302344d9 58%,#4e325bdb);
+ border-color:#dfbaff7c;box-shadow:0 6px 18px #120d26ad,inset 0 1px 0 #ffedff45;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro]{
+ min-height:clamp(308px,92vw,362px);
+ background:#2b2041;border-color:#e4caffb2;border-radius:20px;
+ box-shadow:inset 0 1px 0 #fcf2ff91,0 7px 22px #090719a9;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro]>.mp-art{object-position:center 42%}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro]::before{
+ background:linear-gradient(180deg,#14112828,transparent 31%,transparent 45%,#22122c66 66%,#180f2bf2 99%);
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro] .mp-hero-copy{
+ gap:9px;padding:13px 15px 15px;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro] h2{
+ font-size:clamp(29px,8.2vw,40px);line-height:.96;font-weight:815;letter-spacing:-.043em;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro] h2 em{
+ display:block;margin:4px 0 0;color:#eabeff;
+ font-size:.81em;line-height:1.04;font-weight:790;
+}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero[data-slide=pro] .mp-primary{
+ background:#fff6ff;color:#24172f;border:1px solid #fff9ff;
+ box-shadow:0 4px 16px #2b153555;border-radius:99px;min-height:37px;
+ padding:7px 13px;
+}
+body.px-enabled #app .mp-carousel .mp-hero[data-slide=pro] .mp-kicker{
+ letter-spacing:.135em;border-color:#e8c7fb88;background:#291b43aa;
+}
+body.px-enabled #app :is(.mp-flow-paths .mp-flow-path,.mr-promos button,.mr-tool,.mr-search,.mr-create-query){
+ background:var(--crystal-glass);border-color:var(--crystal-border);box-shadow:var(--crystal-depth);
+}
+body.px-enabled #app .mr-create-banner{
+ border-color:var(--crystal-border);
+ background:linear-gradient(90deg,#2c1b42ea,#4a296577 61%,#77365941),url('./assets/monteir-prism/winter-ribbon.webp') center 53%/cover;
+}
+body.px-enabled #app #view-create .mr-create-tile {
+ min-height:clamp(128px,36.4vw,168px);
+ overflow:hidden;border:1px solid var(--crystal-border);border-radius:16px;
+ background:var(--crystal-glass);
+ box-shadow:var(--crystal-depth);
+}
+body.px-enabled #app #view-create .mr-create-tile::before{
+ background:
+ radial-gradient(ellipse at 1% 99%,#ffc09268 0%,#ff987026 26%,transparent 49%),
+ radial-gradient(ellipse at 88% 11%,#a595e95e,transparent 73%);
+}
+body.px-enabled #app #view-create .mr-create-tile::after{
+ height:38%;background:linear-gradient(180deg,transparent 0%,#20132cc9 82%);
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-visual{
+ width:91%;height:72%;right:2px;top:3px;object-position:55% 40%;
+ filter:drop-shadow(0 6px 6px #160c2b9c) drop-shadow(0 0 8px #f4a8d238);
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-copy strong{
+ color:#fff9ff;font-weight:790;
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-copy small{color:#ebdbe9}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-arrow{
+ color:#fae3ff;border-color:#e3c3f1a9;background:#513f72ab;box-shadow:inset 0 1px 0 #f6e1ff45;
+}
+body.px-enabled #app :is(.mr-tile,#view-gallery .mx-tile,#view-gallery .mx-card,.mo-media-card){border-color:#d6b7ed7f;box-shadow:var(--crystal-depth)}
+body.px-enabled #app :is(#view-profile .mo-profile-top,#view-gallery .ms-gallery-feature,#view-chat .nx-chat){border-color:var(--crystal-border);box-shadow:var(--crystal-depth)}
+body.px-enabled #app .nx-tabbar.mx-tabbar{border-color:var(--crystal-border)!important;}

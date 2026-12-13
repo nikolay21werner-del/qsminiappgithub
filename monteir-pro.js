@@ -189,7 +189,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
   for(const [id,title,desc,,,open] of pair.filter(p=>matches(p[1],p[2]))){
    const b=button("","mr-create-tile",()=>visit(id,open));b.dataset.entry=id;
    const picture=el("img","mr-card-visual"),copy=el("span","mr-card-copy"), arrow=svg("arrow");
-   picture.src="./assets/monteir-prism/"+id+".webp";picture.alt="";picture.decoding="async";
+   picture.src="./assets/monteir-crystal/"+id+".webp";picture.alt="";picture.decoding="async";
    arrow.classList.add("mr-card-arrow");arrow.setAttribute("aria-hidden","true");
    copy.append(el("strong","",title),el("small","",desc));b.append(picture,arrow,copy);grid.append(b);
   }
