@@ -113,7 +113,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
   top.append(el("small","mr-path-kicker",badge),svg(icon));
   text.append(el("strong","",title),el("small","",desc));n.append(top,text);return n;
  }
- paths.append(path("Повторить видео","Выбери пример и добавь фото","repeat","Для новичков","play",()=>nav("studio-repeat-video")),
+ paths.append(path("По шаблону","Выбери образ и добавь своё фото","presets","Без промпта","grid",()=>nav("studio-presets")),path("Повторить видео","Выбери пример и добавь фото","repeat","Для новичков","play",()=>nav("studio-repeat-video")),
  path("Создать своё","Опиши идею для генерации","create","Своя идея","star",()=>showCreate()));
  const promos=el("div","mr-promos");
  promos.append(routeRow("Подарок под ёлкой","","winter-event","case"),routeRow("Колесо фортуны","","studio-wheel","inf"));

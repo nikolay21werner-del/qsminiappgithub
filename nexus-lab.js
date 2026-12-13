@@ -153,6 +153,18 @@ q("nf-submit").addEventListener("click",async()=>{
 for(const b of document.querySelectorAll("[data-lab-pick],[data-lab-mode]"))b.addEventListener("click",()=>pick(b.dataset.labPick||b.dataset.labMode));
 form.querySelectorAll("textarea,select,input[type=checkbox]").forEach(e=>e.addEventListener("input",()=>cancelQuote()));
 window.NexusLabDraft=Object.freeze({
+  prepareTemplate:async(file,prompt,ratio)=>{
+   if(busy||job)throw Error("Дождись завершения текущего задания.");
+   if(!["9:16","1:1","16:9"].includes(ratio))throw Error("Выбери формат кадра.");
+   const seq=(jobs.photos||0)+1;jobs.photos=seq;preparing++;controls();
+   try{
+    const img=await jpeg(file);
+    if(jobs.photos!==seq||busy||job)throw Error("Данные изменились. Подготовь фото ещё раз.");
+    pick("portrait");q("nf-photos").value="";photos=[img];
+    q("nf-model").value="nano";q("nf-format").value=ratio;q("nf-prompt").value=String(prompt||"").slice(0,450);
+    text("nf-photos-note","Подготовлено фото: 1. Отправки не было.");
+   }finally{preparing--;controls();}
+  },
   preparePortrait:async(files,prompt)=>{
    if(busy||job)throw Error("Дождись завершения текущего задания.");
    if(!Array.isArray(files)||files.length<2||files.length>3)throw Error("Нужны референс и одно или два своих фото.");
