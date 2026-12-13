@@ -96,3 +96,10 @@ body.px-enabled .nx-view :is(.au-profile-tabs,.mx-filters) button[aria-pressed=t
 }
 body.px-enabled :is(.px-content,.px-profile-links) :is(.px-card,.px-astro-card,.px-feed-state){background:linear-gradient(150deg,#122e3e,#081b28);border-color:#397e98;color:#e8faff}
 body.px-enabled :is(button,input,select,textarea):focus-visible{outline:2px solid #82edff;outline-offset:2px}
+body.px-enabled .mr-create-banner::after{display:none}
+body.px-enabled .mr-create-banner small{color:#86eaff}
+body.px-enabled #view-chat :is(.nx-row,.compose,.bubble.ai,.nf-roles,.compose textarea){
+ background:linear-gradient(150deg,#112c3c,#091b28);border-color:#468ca69d;color:#e4f8ff
+}
+body.px-enabled #view-chat :is(.nx-row,.compose) .nx-icon{color:#9fefff}
+body.px-enabled #view-chat .compose :is(.mic,#send){background:#17475a;border-color:#65c8e793;color:#c5f9ff}
