@@ -150,12 +150,12 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const creationSearch=el("input","mr-create-query");
  creationSearch.type="search";creationSearch.maxLength=60;creationSearch.placeholder="Что хотите создать?";creationSearch.setAttribute("aria-label","Что хотите создать?");
  const pair=[
-  ["image","Картинка","Генерация и редактирование","photo","star",()=>nav("image")],
-  ["video","Видео","Из текста, фото и референсов","video","play",()=>openLab("textvideo")],
+  ["image","Картинка","Создание и правка фото","photo","star",()=>nav("image")],
+  ["video","Видео","Текст, фото, референсы","video","play",()=>openLab("textvideo")],
   ["voice","Звук","Речь и прослушивание","sound","mic",()=>nav("voice")],
   ["music","Музыка","Песни и мелодии","sound","wave",()=>nav("studio-song-editor")],
   ["tools","Инструменты","Улучшение и обработка","erase","cube",()=>nav("studio-ref-tools")],
-  ["services","Сервисы","Ещё больше возможностей","templates","layers",()=>nav("studio-ref-services")],
+  ["services","Сервисы","Шаблоны и астрология","templates","layers",()=>nav("studio-ref-services")],
  ];
  const recommended=[
   ["Промт по фото","Черновик по фото на устройстве","studio-prompt-photo","list"],
@@ -186,8 +186,12 @@ window.addEventListener("monteir:aurora-ready",()=>{
   const term=creationSearch.value.trim().toLowerCase().replaceAll("ё","е");
   const matches=(a,b)=>[a,b].join(" ").toLowerCase().replaceAll("ё","е").includes(term);
   grid.replaceChildren();
-  for(const [id,title,desc,illustration,icon,open] of pair.filter(p=>matches(p[1],p[2]))){
-   const b=button("","mr-create-tile",()=>visit(id,open));b.dataset.entry=id;b.append(art(illustration),svg(icon),el("strong","",title),el("small","",desc));grid.append(b);
+  for(const [id,title,desc,,,open] of pair.filter(p=>matches(p[1],p[2]))){
+   const b=button("","mr-create-tile",()=>visit(id,open));b.dataset.entry=id;
+   const picture=el("img","mr-card-visual"),copy=el("span","mr-card-copy"), arrow=svg("arrow");
+   picture.src="./assets/monteir-studio-cards/"+id+".svg";picture.alt="";picture.decoding="async";
+   arrow.classList.add("mr-card-arrow");arrow.setAttribute("aria-hidden","true");
+   copy.append(el("strong","",title),el("small","",desc));b.append(picture,arrow,copy);grid.append(b);
   }
   shortcuts.replaceChildren(...recommended.filter(t=>matches(t[0],t[1])).map(t=>routeRow(...t)));
   q(".mr-rec-heading",studio).hidden=!shortcuts.children.length;
