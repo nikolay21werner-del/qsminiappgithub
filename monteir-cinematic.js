@@ -9,7 +9,7 @@ const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return 
 const home=()=>document.getElementById("view-studio");
 function prepareHome(){
  const urls=[...new Set([
-  "./assets/monteir-prism/winter-ribbon.webp",
+  "./assets/monteir-soft/blue-hour.webp",
   "./assets/monteir-prism/emblem.svg",
   ...[...home().querySelectorAll(".mr-feed img")].map(img=>img.getAttribute("src")).filter(Boolean),
  ])];

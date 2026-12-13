@@ -68,7 +68,7 @@ window.addEventListener("monteir:aurora-ready",()=>{
  const head=navigatorBar();
  const carousel=el("section","mp-carousel");carousel.setAttribute("aria-label","Баннеры MONTEIR");carousel.setAttribute("aria-roledescription","карусель");
  const slides=[
-  {id:"pro",art:"./assets/monteir-prism/winter-ribbon.webp",caption:"ЗИМНЯЯ СТУДИЯ",title:"Новый год",accent:"в MONTEIR",cta:"Открыть студию",open:()=>showCreate()},
+  {id:"pro",art:"./assets/monteir-soft/blue-hour.webp",caption:"ЗИМНЯЯ СТУДИЯ",title:"Новый год",accent:"в MONTEIR",cta:"Открыть студию",open:()=>showCreate()},
   {id:"winter",art:"./assets/monteir-editorial/tree.webp",caption:"ЗИМНЯЯ АКЦИЯ",title:"Наряди ёлку",accent:"MONTEIR",cta:"Участвовать",open:()=>nav("winter-event")},
   {id:"wheel",art:"./assets/monteir-editorial/wheel.webp",caption:"КОЛЕСО ФОРТУНЫ",title:"Колесо",accent:"фортуны",cta:"Подробнее",open:()=>nav("studio-wheel")},
  ];

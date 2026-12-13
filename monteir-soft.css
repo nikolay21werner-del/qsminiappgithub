@@ -1,0 +1,96 @@
+/*
+ * BLUE HOUR
+ * Quiet winter photographic grade. Existing menus, sizing and routes stay intact.
+ */
+body.px-enabled{
+ --bh-text:#fbf7fb;--bh-muted:#d8d1df;--bh-line:#b8a9c276;--bh-plum:#cbb6df;
+ --bh-peach:#edd3c3;--bh-bg:#191723;
+ --bh-panel:radial-gradient(ellipse at 2% 110%,#c88a6f1c,transparent 58%),linear-gradient(150deg,#352c40,#272333 65%,#292434);
+ --bh-control:linear-gradient(145deg,#443750,#32283e);
+ --bh-edge:inset 0 1px 0 #f1e6f028,0 6px 17px #100c2088;
+ --hud-fg:var(--bh-text);--hud-sub:var(--bh-muted);--hud-panel:var(--bh-panel);--hud-active:var(--bh-control);--hud-edge:#9f8cae;
+ --au-white:var(--bh-text);--au-soft:var(--bh-muted);--px-muted:var(--bh-muted);
+ --pris-ink:var(--bh-text);--pris-sub:var(--bh-muted);--pris-edge:var(--bh-line);--pris-glow:none;
+ --edit-ink:var(--bh-text);--edit-violet:var(--bh-plum);--edit-peach:var(--bh-peach);
+ --edit-fine:var(--bh-line);--edit-panel:var(--bh-panel);--edit-rim:var(--bh-edge);
+}
+body.px-enabled #app{
+ background:radial-gradient(ellipse at 82% 7%,#51415e50,transparent 54%),
+ linear-gradient(174deg,#282439,#191723 61%,#1c1725)!important;
+}
+body.px-enabled #app #view-studio .mp-home::before{
+ opacity:.31;filter:blur(16px);
+ background:linear-gradient(180deg,#1d182d70,transparent 35%,#1d1727df 82%,#1d1728),url('./assets/monteir-soft/blue-hour.webp') center 53%/cover;
+}
+body.px-enabled #app :is(.mr-top,.nx-subhead){
+ background:linear-gradient(120deg,#393147,#2b2638);border-color:#b8a9c26e;box-shadow:var(--bh-edge);
+}
+body.px-enabled .mr-top::after{display:none}
+body.px-enabled #app :is(.mr-head-button,.mr-head-button[aria-label="Баланс"],.nx-subhead .nx-round){
+ background:#342d42;border-color:#a592b867;box-shadow:none;
+}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero{
+ border-color:#c5b7d584;box-shadow:var(--bh-edge);background:#292131;
+}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero>.mp-art{object-position:center 42%;filter:saturate(.89)}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero:is([data-slide=winter],[data-slide=wheel])>.mp-art{
+ filter:saturate(.71) brightness(.93);
+}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero::before{
+ background:linear-gradient(180deg,#21192730,transparent 35%,#1d162436 57%,#1a1424c9 82%,#1a1424f5 100%);
+}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero .mp-kicker{
+ background:#2b2235c4;border-color:#d4c6de68;color:#faf0f9;
+}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero .mp-kicker::before{background:#e8c1a8;box-shadow:none}
+body.px-enabled #app #view-studio .mp-carousel .mp-hero .mp-primary{
+ background:#f7edef;color:#302437;border-color:#fff1f2;box-shadow:0 3px 10px #24192a61;
+}
+body.px-enabled #app #view-studio .mp-carousel-dot[aria-current=true]::after{background:#e3c9e6;box-shadow:none}
+body.px-enabled #app :is(.mp-flow-paths .mp-flow-path,.mr-promos button,.mr-tool,.mr-search,.mr-create-query){
+ background:var(--bh-panel);border-color:var(--bh-line);box-shadow:var(--bh-edge);
+}
+body.px-enabled #app .mp-flow-paths .nx-icon{color:#d9c6eb;filter:none}
+body.px-enabled #app .mr-create-banner{
+ border-color:var(--bh-line);
+ background:linear-gradient(90deg,#2c213ddf,#392a4d76 65%,#48304419),url('./assets/monteir-soft/blue-hour.webp') center 47%/cover;
+}
+body.px-enabled #app #view-create .mr-create-banner::after{filter:none;opacity:.93}
+body.px-enabled #app #view-create .mr-create-tile{
+ border-color:var(--bh-line);background:var(--bh-panel);box-shadow:var(--bh-edge);
+}
+body.px-enabled #app #view-create .mr-create-tile::before{
+ background:radial-gradient(ellipse at 1% 96%,#e0a48636,transparent 54%),radial-gradient(ellipse at 91% 11%,#a28abe45,transparent 68%);
+}
+body.px-enabled #app #view-create .mr-create-tile::after{background:linear-gradient(180deg,transparent 0%,#231a29ae 78%)}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-visual{
+ filter:saturate(.72) drop-shadow(0 5px 5px #1710247d);
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-arrow{
+ background:#362b45db;border-color:#bca2ca7d;color:#e8d7f0;box-shadow:none;
+}
+body.px-enabled #app #view-create .mr-create-tile .mr-card-copy small{color:var(--bh-muted)}
+body.px-enabled #app #view-gallery .ms-gallery-feature{
+ border-color:var(--bh-line);box-shadow:var(--bh-edge);
+ background:linear-gradient(90deg,#272033f0,#322846bc 57%,#36294610),url('./assets/monteir-soft/blue-hour.webp') center 45%/cover;
+}
+body.px-enabled #app #view-profile .mo-profile-top{
+ border-color:var(--bh-line);box-shadow:var(--bh-edge);
+ background:linear-gradient(90deg,#2c2439f0,#392f46cc 62%,#44354b51),url('./assets/monteir-soft/blue-hour.webp') center 66%/cover;
+}
+body.px-enabled #app #view-profile .mo-profile-icon{box-shadow:none;border-color:#b19bb578}
+body.px-enabled #app .nx-tabbar.mx-tabbar{
+ background:linear-gradient(168deg,#372d42f6,#262033fa)!important;
+ border-color:#b7a3c180!important;box-shadow:0 -6px 19px #160f2288;
+}
+body.px-enabled #app .nx-tabbar.mx-tabbar button:not(.nx-tab-core){
+ background:#382e44;border-color:#b7a4c440!important;
+}
+body.px-enabled #app .nx-tabbar.mx-tabbar button[aria-current=page]{
+ color:#fff6ff!important;background:#49394f!important;border-color:#dac3e194!important;box-shadow:none;
+}
+body.px-enabled #app .nx-tabbar.mx-tabbar button[aria-current=page] .nx-icon,
+body.px-enabled #app .nx-tabbar.mx-tabbar .nx-tab-core img{filter:none!important}
+body.px-enabled dialog.mo-cinematic-intro[open]{
+ background:linear-gradient(0deg,#181122 1%,#241c3545 70%,#2c214478),url('./assets/monteir-soft/blue-hour.webp') center center/cover no-repeat;
+}

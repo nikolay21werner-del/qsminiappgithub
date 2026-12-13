@@ -16,7 +16,7 @@ def context(browser,uid,width,*,route="studio",motion="no-preference",record=Fal
   c.add_init_script("""(() => {
     const orig=HTMLImageElement.prototype.decode;
     HTMLImageElement.prototype.decode=function(){
-     const delay=this.src.includes('monteir-prism/winter-ribbon.webp')?1400:0;
+     const delay=this.src.includes('monteir-soft/blue-hour.webp')?1400:0;
      return orig.call(this).then(()=>delay?new Promise(r=>setTimeout(r,delay)):undefined);
     }
   })()""")
