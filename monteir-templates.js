@@ -149,7 +149,8 @@ window.addEventListener("monteir:aurora-ready",()=>{
  vault=store(uid);catalog();
  window.MonteirPresets=Object.freeze({list:()=>presets.map(({id,title,cat})=>({id,title,cat})),select:id=>{const p=presets.find(x=>x.id===id);if(p)show(p)},catalog:cat=>{q("mxp-catalog").querySelector("input").value="";[...q("mxp-catalog").querySelectorAll("[data-preset-category]")].find(b=>b.dataset.presetCategory===(cat||"Все"))?.click();nav("studio-presets")}});
  const profile=q("view-profile");
- const b=btn("Мои референсы",()=>nav("studio-references"),"nx-shortcut mxp-profile");profile?.querySelector(".nx-subhead")?.after(b);
+ const b=btn("Мои референсы",()=>nav("studio-references"),"nx-shortcut mxp-profile");const work=profile?.querySelector(".au-profile-panel");
+ if(work){const ref=document.createElement("div");ref.className="px-profile-links";ref.append(b);work.append(ref)}else profile?.querySelector(".nx-subhead")?.after(b);
  window.addEventListener("nexus:route",e=>{if(e.detail==="studio-references")void renderVault()});
  if(!q("view-studio-references").hidden)void renderVault();
 },{once:true});

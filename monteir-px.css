@@ -1,6 +1,5 @@
 body.px-enabled{--px-dark:#0c1a14;--px-surface:#143125;--px-stroke:#c9ae7252;--px-gold:#f0d699;--px-muted:#b7c8ad;background:#091710!important;color:#fff4db}
 body.px-enabled .nx-view{background:transparent}
-body.px-enabled #view-studio>*:not(#px-main),body.px-enabled #view-create>.mp-studio{display:none!important}
 .px-enabled .nx-tabbar{background:#10241a!important;border-color:var(--px-stroke)!important}
 .px-enabled .nx-tabbar button[aria-current=page]{color:#ffe8b1!important;background:#35513b!important}
 .px-enabled .nx-tabbar button .nx-icon{width:20px;height:20px}
@@ -64,14 +63,13 @@ body.px-enabled #view-studio>*:not(#px-main),body.px-enabled #view-create>.mp-st
  .px-sidebar .px-card small,.px-sidebar .px-chevron{display:none}
  .px-sidebar .px-card{min-height:44px;background:transparent;border-color:transparent}
  .px-sidebar .px-card[aria-current=page]{color:#1e1d0c;background:#e6c77e}
- body.px-enabled .nx-tabbar{display:none}
- body.px-enabled main{margin-left:192px!important;max-width:calc(100% - 192px)!important;width:auto!important}
+
+
  .px-home,.px-content,.px-create,.px-profile-links{max-width:1160px;margin:auto;padding-inline:20px}
  .px-banner{height:250px}
  .px-start{grid-template-columns:repeat(3,minmax(0,1fr))}
  .px-quick{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-body.px-enabled #view-studio>#px-main,body.px-enabled #view-create>.px-create{display:grid!important}
 @media(min-width:1000px){
  .px-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
  .px-dots{display:none}
@@ -84,3 +82,16 @@ body.px-enabled #app{background:radial-gradient(ellipse at 38% -9%,#1e4533,trans
  .px-start .px-card small{font-size:.64rem}
  .px-start .px-card strong{font-size:.76rem}
 }
+
+/* MatrixAI navigation order, using only the MONTEIR palette and assets. */
+body.px-enabled .mr-top{border-color:var(--px-stroke);background:linear-gradient(145deg,#244634,#132c21)}
+body.px-enabled .mr-head-button{border-color:var(--px-stroke);background:#19362a;color:#fff4db}
+body.px-enabled .mp-flow-paths [data-path=repeat],body.px-enabled .mr-create-banner{background:linear-gradient(155deg,#365c41,#192f24);border-color:#e4c3788f}
+body.px-enabled .mp-flow-paths [data-path=create],body.px-enabled .mr-promos button,body.px-enabled .mr-search,
+body.px-enabled .mr-create-query,body.px-enabled .mr-create-tile,body.px-enabled .mr-tile{
+ background-color:#152e23;border-color:var(--px-stroke)
+}
+body.px-enabled .nx-tabbar .nx-tab-core{background:linear-gradient(145deg,#463a21,#173127)!important;border-color:#e6c981!important}
+.px-service-extras{margin:11px 0}
+body.px-enabled .mxp-profile{margin:0;width:100%;min-width:0}
+
