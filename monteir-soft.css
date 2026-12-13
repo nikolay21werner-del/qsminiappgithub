@@ -19,8 +19,8 @@ body.px-enabled #app{
  linear-gradient(174deg,#282439,#191723 61%,#1c1725)!important;
 }
 body.px-enabled #app #view-studio .mp-home::before{
- opacity:.31;filter:blur(16px);
- background:linear-gradient(180deg,#1d182d70,transparent 35%,#1d1727df 82%,#1d1728),url('./assets/monteir-soft/blue-hour.webp') center 53%/cover;
+ opacity:.45;filter:none;
+ background:radial-gradient(ellipse at 63% 28%,#62708350,transparent 65%),radial-gradient(ellipse at 82% 50%,#9876712b,transparent 75%);
 }
 body.px-enabled #app :is(.mr-top,.nx-subhead){
  background:linear-gradient(120deg,#393147,#2b2638);border-color:#b8a9c26e;box-shadow:var(--bh-edge);
